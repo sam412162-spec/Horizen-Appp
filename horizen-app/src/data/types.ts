@@ -1,4 +1,4 @@
-import type { ImageSourcePropType } from 'react-native';
+import type { ImageSource } from 'expo-image';
 
 /**
  * Domain types used by the UI. They're kept independent of any backend so the
@@ -6,7 +6,8 @@ import type { ImageSourcePropType } from 'react-native';
  * `src/data/index.ts` without touching screens.
  */
 
-export type ImageRef = ImageSourcePropType;
+/** A bundled image (`require(...)`) or a remote/local source, as accepted by expo-image. */
+export type ImageRef = ImageSource | number;
 
 export interface Member {
   id: string;

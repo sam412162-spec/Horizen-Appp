@@ -17,7 +17,7 @@ const TABS: { name: string; label: string; icon: IconName }[] = [
 ];
 
 /** Floating frosted pill tab bar. */
-export function TabBar({ state, navigation }: BottomTabBarProps) {
+export function TabBar({ state, emitter, navigateToTab }: BottomTabBarProps) {
   const insets = useSafeAreaInsets();
   const activeName = state.routes[state.index]?.name;
 
@@ -50,10 +50,9 @@ export function TabBar({ state, navigation }: BottomTabBarProps) {
               onPress={() => {
                 tapFeedback();
                 const route = state.routes.find((r) => r.name === tab.name);
-                const event = route
-                  ? navigation.emit({ type: 'tabPress', target: route.key, canPreventDefault: true })
-                  : undefined;
-                if (!focused && !event?.defaultPrevented) navigation.navigate(tab.name);
+                if (!route) return;
+                const event = emitter.emit({ type: 'tabPress', target: route.key, canPreventDefault: true });
+                if (!focused && !event.defaultPrevented) navigateToTab(route.key);
               }}
               style={{ flex: 1, alignItems: 'center', gap: 4, minHeight: 48, paddingTop: 7 }}
               pressedStyle={{ opacity: 0.6 }}
