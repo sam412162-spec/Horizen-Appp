@@ -1,9 +1,16 @@
 {
   "expo": {
     "name": "Horizen Gym",
-    "slug": "horizen-gym",
+    "slug": "horizen-app",
+    "owner": "hlahla",
     "scheme": "horizen",
     "version": "1.0.0",
+    "runtimeVersion": {
+      "policy": "sdkVersion"
+    },
+    "updates": {
+      "url": "https://u.expo.dev/415a5870-9607-4a9d-adc0-16bf5ed96e46"
+    },
     "orientation": "portrait",
     "icon": "./assets/icon.png",
     "userInterfaceStyle": "light",
@@ -47,6 +54,11 @@
     ],
     "experiments": {
       "typedRoutes": true
+    },
+    "extra": {
+      "eas": {
+        "projectId": "415a5870-9607-4a9d-adc0-16bf5ed96e46"
+      }
     }
   }
 }

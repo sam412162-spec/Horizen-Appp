@@ -140,6 +140,17 @@ To preview the **expired membership** state with sample data, set `EXPO_PUBLIC_M
 
 ---
 
+## Sharing a test version (Expo Go)
+
+Testers can open the latest version in **Expo Go** (Android and iPhone) without your computer running. It's published with EAS Update to the `preview` channel of the Expo project `@hlahla/horizen-app`, and it's free (no EAS Build).
+
+- Link (always the newest update on `preview`):
+  `exp://u.expo.dev/415a5870-9607-4a9d-adc0-16bf5ed96e46?runtime-version=exposdk%3A58.0.0&channel-name=preview`
+- Send testers a new version after making changes: `npm run send-test`
+- `runtimeVersion` uses the `sdkVersion` policy (`exposdk:58.0.0`), which is what Expo Go loads. After upgrading to a new Expo SDK, the `runtime-version` in the link changes too, so make a new link and QR code.
+
+---
+
 ## Shipping to the App Store and Google Play
 
 The app uses Continuous Native Generation (no `ios/` or `android/` folders in the repo), and EAS builds it in the cloud. You don't need Xcode or Android Studio.
