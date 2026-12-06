@@ -1,7 +1,6 @@
 import type { BookingFilter, ClassSession, GymService, Invoice, Member, Visit } from '../types';
 import { addDays, startOfDay, toDateKey } from '../../utils/date';
 import {
-  classTemplates,
   coaches,
   currency,
   currentPlanId,
@@ -18,44 +17,73 @@ import {
   seededVisits,
   todayOverview,
   workouts,
-  type ClassTemplate,
 } from './sampleData';
+import { photoFor, timetable, type TimetableClass } from './timetable';
 
 /** Small artificial delay so loading states are exercised during development. */
 const delay = (ms = 250) => new Promise((resolve) => setTimeout(resolve, ms));
 
-function sessionId(templateId: string, date: Date) {
-  return `${templateId}_${toDateKey(date)}`;
+function sessionId(classId: string, date: Date) {
+  return `${classId}_${toDateKey(date)}`;
 }
 
-function buildSession(t: ClassTemplate, day: Date): ClassSession {
+function buildSession(t: TimetableClass, day: Date): ClassSession {
   const [h, m] = t.time.split(':').map(Number);
   const startsAt = new Date(day);
   startsAt.setHours(h, m, 0, 0);
+  const tags = [t.durationMin ? `${t.durationMin} Min` : null, t.isNew ? 'New' : null].filter(
+    (tag): tag is string => !!tag,
+  );
   return {
     id: sessionId(t.id, day),
     name: t.name,
     startsAt: startsAt.toISOString(),
     durationMin: t.durationMin,
-    levelLabel: t.levelLabel,
-    tags: t.tags,
+    tags,
     description: t.description,
-    coach: coaches[t.coachId],
-    photo: t.photo,
-    spotsLeft: 8,
+    coach: t.coachId ? coaches[t.coachId] : undefined,
+    photo: photoFor(t.name),
+    isNew: t.isNew,
   };
 }
 
 function sessionFromId(id: string): ClassSession | null {
-  const [templateId, dateKey] = id.split('_');
-  const t = classTemplates.find((c) => c.id === templateId);
+  const [classId, dateKey] = id.split('_');
+  const t = timetable.find((c) => c.id === classId);
   if (!t || !dateKey) return null;
   const [y, mo, d] = dateKey.split('-').map(Number);
-  return buildSession(t, new Date(y, mo - 1, d));
+  const day = new Date(y, mo - 1, d);
+  // The class only runs on its own weekday.
+  if (Number.isNaN(day.getTime()) || day.getDay() !== t.weekday) return null;
+  return buildSession(t, day);
 }
 
-function offsetToSessionId([templateId, offset]: [string, number]) {
-  return sessionId(templateId, addDays(startOfDay(new Date()), offset));
+/** Sessions of a timetable class over the next/previous `days` days, nearest first. */
+function occurrences(classId: string, direction: 1 | -1, days = 14): ClassSession[] {
+  const t = timetable.find((c) => c.id === classId);
+  if (!t) return [];
+  const today = startOfDay(new Date());
+  const out: ClassSession[] = [];
+  for (let i = 0; i <= days; i++) {
+    const day = addDays(today, i * direction);
+    if (day.getDay() === t.weekday) out.push(buildSession(t, day));
+  }
+  return out;
+}
+
+/** Id of the next session of a class that hasn't started yet. */
+function nextSessionId(classId: string) {
+  return occurrences(classId, 1).find((s) => new Date(s.startsAt).getTime() > Date.now())?.id;
+}
+
+/** Id of the most recent session of a class that has already started. */
+function lastSessionId(classId: string) {
+  return occurrences(classId, -1).find((s) => new Date(s.startsAt).getTime() < Date.now())?.id;
+}
+
+/** True until the class ends (or, while its length is unknown, until it starts). */
+function notOverYet(s: ClassSession, now = Date.now()) {
+  return new Date(s.startsAt).getTime() + (s.durationMin ?? 0) * 60_000 > now;
 }
 
 function seedVisits(): Visit[] {
@@ -93,8 +121,10 @@ function seedInvoices(): Invoice[] {
 
 export function createMockGymService(): GymService {
   // In-memory state; resets whenever the app reloads.
-  const booked = new Set<string>(seededBookings.map(offsetToSessionId));
-  const attended = seededPastClasses.map(offsetToSessionId);
+  const booked = new Set<string>(seededBookings.map(nextSessionId).filter((id): id is string => !!id));
+  const attended = seededPastClasses.map(lastSessionId).filter((id): id is string => !!id);
+  // Saturdays (yyyy-mm-dd) the member has RSVP'd to the Trail Run Club for.
+  const trailRunRsvps = new Set<string>();
   let calorieGoal = defaultCalorieGoal;
   let member: Member | null = null;
   const visits = seedVisits();
@@ -141,23 +171,32 @@ export function createMockGymService(): GymService {
 
     async getNextClass() {
       await delay();
-      // The next HIIT Strength session that hasn't started yet.
-      const featured = classTemplates.find((c) => c.id === 'hiitstr')!;
+      const now = Date.now();
+      // The member's next booked class, or else the next class on the timetable.
+      const nextBooked = [...booked]
+        .map(sessionFromId)
+        .filter((s): s is ClassSession => !!s && new Date(s.startsAt).getTime() > now)
+        .sort(byStart)[0];
+      if (nextBooked) return nextBooked;
       const today = startOfDay(new Date());
-      for (let offset = 0; offset < 14; offset++) {
-        if (!featured.runsOn(offset)) continue;
-        const session = buildSession(featured, addDays(today, offset));
-        if (new Date(session.startsAt).getTime() > Date.now()) return session;
+      for (let offset = 0; offset <= 7; offset++) {
+        const day = addDays(today, offset);
+        const next = timetable
+          .filter((t) => t.weekday === day.getDay())
+          .map((t) => buildSession(t, day))
+          .sort(byStart)
+          .find((s) => new Date(s.startsAt).getTime() > now);
+        if (next) return next;
       }
       return null;
     },
 
     async getClassesForDay(date) {
       await delay(150);
-      const offset = Math.round((startOfDay(date).getTime() - startOfDay(new Date()).getTime()) / 86_400_000);
-      return classTemplates
-        .filter((t) => t.runsOn(offset))
-        .map((t) => buildSession(t, startOfDay(date)))
+      const day = startOfDay(date);
+      return timetable
+        .filter((t) => t.weekday === day.getDay())
+        .map((t) => buildSession(t, day))
         .sort(byStart);
     },
 
@@ -177,18 +216,30 @@ export function createMockGymService(): GymService {
       const now = Date.now();
       return [...booked]
         .map(sessionFromId)
-        .filter((s): s is ClassSession => !!s && new Date(s.startsAt).getTime() + s.durationMin * 60_000 > now)
+        .filter((s): s is ClassSession => !!s && notOverYet(s, now))
         .sort(byStart);
     },
 
     async bookClass(_memberId, id) {
       await delay(300);
+      if (!sessionFromId(id)) throw new Error('This class could not be found.');
       booked.add(id);
     },
 
     async cancelBooking(_memberId, id) {
       await delay(300);
       booked.delete(id);
+    },
+
+    async getTrailRunRsvp(_memberId, date) {
+      await delay(100);
+      return trailRunRsvps.has(date);
+    },
+
+    async setTrailRunRsvp(_memberId, date, going) {
+      await delay(300);
+      if (going) trailRunRsvps.add(date);
+      else trailRunRsvps.delete(date);
     },
 
     async getRecommendedProgram() {

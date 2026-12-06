@@ -111,6 +111,7 @@ export function CtaButton({
   variant = 'pink',
   loading = false,
   compact = false,
+  disabled = false,
   style,
 }: {
   label: string;
@@ -118,6 +119,8 @@ export function CtaButton({
   variant?: CtaVariant;
   loading?: boolean;
   compact?: boolean;
+  /** Greyed out and not tappable. */
+  disabled?: boolean;
   style?: StyleProp<ViewStyle>;
 }) {
   const dark = variant === 'dark';
@@ -127,15 +130,17 @@ export function CtaButton({
         tapFeedback();
         onPress();
       }}
-      disabled={loading}
+      disabled={loading || disabled}
       accessibilityRole="button"
       accessibilityLabel={label}
+      accessibilityState={{ disabled: loading || disabled, busy: loading }}
       style={[
         styles.cta,
         compact && { paddingVertical: 15 },
         dark
           ? { backgroundColor: colors.inkSoft, boxShadow: '0 14px 18px rgba(23,18,15,0.25)' }
           : { backgroundColor: colors.pinkButton, borderWidth: 1, borderColor: 'rgba(255,255,255,0.35)' },
+        disabled && { opacity: 0.5 },
         style,
       ]}
     >
@@ -307,6 +312,27 @@ export function ErrorState({ error, onRetry }: { error: Error; onRetry?: () => v
         </Touchable>
       )}
     </Glass>
+  );
+}
+
+/** Small "NEW" label for class rows, in the date-tile colours. */
+export function NewBadge() {
+  return (
+    <View
+      accessibilityLabel="New"
+      style={{
+        borderRadius: radius.pill,
+        borderWidth: 1,
+        borderColor: 'rgba(255,255,255,0.6)',
+        backgroundColor: colors.pinkTile,
+        paddingHorizontal: 7,
+        paddingVertical: 2,
+      }}
+    >
+      <Txt weight="extrabold" size={9} tracking={1.2} color={colors.roseDeep}>
+        NEW
+      </Txt>
+    </View>
   );
 }
 

@@ -38,19 +38,25 @@ export interface Coach {
   photo?: ImageRef;
 }
 
+/**
+ * One scheduled class. Coach, length, level and description are optional: the
+ * screens hide them until the gym provides them.
+ */
 export interface ClassSession {
   id: string;
   name: string;
   /** ISO timestamp */
   startsAt: string;
-  durationMin: number;
+  durationMin?: number;
   /** Short label shown in lists, e.g. "All levels" or "Intense". */
-  levelLabel: string;
+  levelLabel?: string;
   /** Chips shown on the class detail screen, e.g. ["45 Min", "High Intensity", "All levels"]. */
   tags: string[];
-  description: string;
-  coach: Coach;
+  description?: string;
+  coach?: Coach;
   photo: ImageRef;
+  /** Shows a "New" label on the class. */
+  isNew?: boolean;
   spotsLeft?: number;
 }
 
@@ -199,6 +205,10 @@ export interface GymService {
   getBookings(memberId: string, filter: BookingFilter): Promise<ClassSession[]>;
   bookClass(memberId: string, sessionId: string): Promise<void>;
   cancelBooking(memberId: string, sessionId: string): Promise<void>;
+
+  // Trail Run Club (Saturdays). `date` is the Saturday's yyyy-mm-dd.
+  getTrailRunRsvp(memberId: string, date: string): Promise<boolean>;
+  setTrailRunRsvp(memberId: string, date: string, going: boolean): Promise<void>;
 
   // Workouts
   getRecommendedProgram(memberId: string): Promise<WorkoutProgram>;

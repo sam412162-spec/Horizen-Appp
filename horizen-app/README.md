@@ -68,8 +68,8 @@ Enter **any email and password**, or tap **Continue with Google**. Both sign you
 | `/onboarding` | **Onboarding**: 3 intro slides (classes, progress, check-in) | `src/app/onboarding.tsx` |
 | `/login` | **Login**: email/password, show/hide, validation, Google | `src/app/login.tsx` |
 | `/home` | **Home**: check-in QR, membership, today's overview, upcoming class | `src/app/(tabs)/home.tsx` |
-| `/classes` | **Classes**: 5-day picker, morning/evening timetable, bookmarks | `src/app/(tabs)/classes.tsx` |
-| `/class/[id]` | **Class detail**: full-bleed photo, tags, coach, book/cancel | `src/app/class/[id].tsx` |
+| `/classes` | **Classes**: 7-day picker, morning/evening timetable, bookmarks, Trail Run Club card on Saturdays | `src/app/(tabs)/classes.tsx` |
+| `/class/[id]` | **Class detail**: full-bleed photo, tags, coach (when known), book/cancel | `src/app/class/[id].tsx` |
 | `/schedule` | **My schedule**: upcoming/past bookings | `src/app/(tabs)/schedule.tsx` |
 | `/progress` | **My progress**: weekly calories vs goal, rings, monthly trend | `src/app/(tabs)/progress.tsx` |
 | `/workouts` | **Workouts**: search, category filters, recommended, popular | `src/app/(tabs)/workouts.tsx` |
@@ -93,7 +93,9 @@ src/
   data/
     types.ts           Domain types + the GymService interface
     index.ts           Picks the data source → exports `gym`
+    trailRunClub.ts    Trail Run Club card text + WhatsApp group link
     mock/              Sample data + in-memory mock service
+      timetable.ts     Horizen's real weekly class timetable
     api/               HTTP client for the Horizen backend + secure token storage
   state/               AppProvider (session, bookings, bookmarks, calorie goal), useAsync, usePayment
   theme/               Colours, radii, fonts, shadows from the design
@@ -172,3 +174,5 @@ npm run lint         # expo lint
 - Sample data: payments always succeed instantly, and prices are placeholders in ZAR.
 - The *Workouts* progress tab hides the calorie card. The *Body* tab shows a placeholder until body-assessment data exists.
 - Push notifications (bell icon) and class filters (filter icon) aren't wired up yet.
+- Class timetable: coaches, class lengths and descriptions aren't set yet, so the screens leave them out. Add them in `src/data/mock/timetable.ts` (coaches go in `coaches` in `sampleData.ts`). The backend's seed data (`horizen-backend/src/seed.ts`) still has the old sample classes.
+- Trail Run Club: the WhatsApp group link isn't set yet (the button shows "Link coming soon"). Put it in `whatsappUrl` in `src/data/trailRunClub.ts`. RSVPs only work with the bundled data; the backend doesn't take them yet.

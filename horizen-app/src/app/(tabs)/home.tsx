@@ -189,9 +189,11 @@ export default function HomeScreen() {
               <Txt weight="medium" size={12.5} color={colors.onDarkMuted}>
                 {relativeDayLabel(new Date(nextClass.startsAt))} • {formatTime(new Date(nextClass.startsAt))}
               </Txt>
-              <Txt weight="medium" size={12} color={colors.onDarkFaint}>
-                with Coach {nextClass.coach.firstName}
-              </Txt>
+              {nextClass.coach && (
+                <Txt weight="medium" size={12} color={colors.onDarkFaint}>
+                  with Coach {nextClass.coach.firstName}
+                </Txt>
+              )}
             </View>
             <View
               style={{

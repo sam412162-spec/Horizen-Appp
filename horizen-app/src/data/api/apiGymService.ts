@@ -129,6 +129,12 @@ export function createApiGymService(): GymService {
     bookClass: (_m, id) => post<void>(`/classes/${encodeURIComponent(id)}/booking`),
     cancelBooking: (_m, id) => request<void>('DELETE', `/classes/${encodeURIComponent(id)}/booking`),
 
+    // The backend doesn't take Trail Run Club RSVPs yet.
+    getTrailRunRsvp: async () => false,
+    setTrailRunRsvp: async () => {
+      throw new Error('Trail Run Club RSVPs aren’t connected to the Horizen backend yet.');
+    },
+
     getRecommendedProgram: () => get<WorkoutProgram>('/me/recommended-program'),
     getWorkouts: () => get<Workout[]>('/workouts'),
 

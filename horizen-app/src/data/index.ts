@@ -3,6 +3,7 @@ import { createMockGymService } from './mock/mockGymService';
 import type { GymService } from './types';
 
 export * from './types';
+export { trailRunClub } from './trailRunClub';
 
 /**
  * The single data source used by the app. Screens only talk to `gym`, never to

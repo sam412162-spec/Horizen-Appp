@@ -7,7 +7,24 @@ import { dayShort, formatTime } from '@/utils/date';
 import { Glass } from './Glass';
 import { Icon } from './Icon';
 import { Txt } from './Txt';
-import { tapFeedback, Touchable } from './ui';
+import { NewBadge, tapFeedback, Touchable } from './ui';
+
+/** "45 min • All levels" from whatever the class has; empty when neither is known. */
+function lengthAndLevel(session: ClassSession) {
+  return [session.durationMin ? `${session.durationMin} min` : null, session.levelLabel].filter(Boolean).join(' • ');
+}
+
+/** Class name with the "NEW" label beside it when applicable. */
+function ClassName({ session }: { session: ClassSession }) {
+  return (
+    <View style={{ flexDirection: 'row', alignItems: 'center', gap: 7 }}>
+      <Txt weight="extrabold" size={15} numberOfLines={1} style={{ flexShrink: 1 }}>
+        {session.name}
+      </Txt>
+      {session.isNew && <NewBadge />}
+    </View>
+  );
+}
 
 /** Timetable row on the Classes screen. */
 export function ClassRow({
@@ -21,6 +38,7 @@ export function ClassRow({
   onToggleBookmark: () => void;
   onPress: () => void;
 }) {
+  const details = lengthAndLevel(session);
   return (
     <Glass
       elevated="soft"
@@ -32,19 +50,21 @@ export function ClassRow({
       </Txt>
       <Touchable
         onPress={onPress}
-        style={{ flex: 1, gap: 2 }}
+        style={{ flex: 1, gap: 2, alignSelf: 'stretch', justifyContent: 'center' }}
         accessibilityRole="button"
-        accessibilityLabel={`${session.name} class details`}
+        accessibilityLabel={`${session.name}${session.isNew ? ', new' : ''} class details`}
       >
-        <Txt weight="extrabold" size={15} numberOfLines={1}>
-          {session.name}
-        </Txt>
-        <Txt weight="semibold" size={12} color={colors.muted}>
-          {session.durationMin} min • {session.levelLabel}
-        </Txt>
-        <Txt weight="semibold" size={11.5} color={colors.faint}>
-          Coach {session.coach.firstName}
-        </Txt>
+        <ClassName session={session} />
+        {!!details && (
+          <Txt weight="semibold" size={12} color={colors.muted}>
+            {details}
+          </Txt>
+        )}
+        {session.coach && (
+          <Txt weight="semibold" size={11.5} color={colors.faint}>
+            Coach {session.coach.firstName}
+          </Txt>
+        )}
       </Touchable>
       <View style={{ width: 76, height: 66, borderRadius: radius.md, borderCurve: 'continuous', overflow: 'hidden', backgroundColor: '#161211' }}>
         <Image source={session.photo} style={{ width: '100%', height: '100%' }} contentFit="cover" />
@@ -81,8 +101,18 @@ export function ClassRow({
 /** Row on the My schedule screen with a date tile. */
 export function BookingRow({ session, onPress }: { session: ClassSession; onPress: () => void }) {
   const start = new Date(session.startsAt);
+  const details = [
+    session.coach ? `Coach ${session.coach.firstName}` : null,
+    session.durationMin ? `${session.durationMin} min` : null,
+  ]
+    .filter(Boolean)
+    .join(' • ');
   return (
-    <Touchable onPress={onPress} accessibilityRole="button" accessibilityLabel={`${session.name} class details`}>
+    <Touchable
+      onPress={onPress}
+      accessibilityRole="button"
+      accessibilityLabel={`${session.name}${session.isNew ? ', new' : ''} class details`}
+    >
       <Glass
         elevated="soft"
         rounded={radius.card}
@@ -111,12 +141,12 @@ export function BookingRow({ session, onPress }: { session: ClassSession; onPres
           <Txt weight="bold" size={12} color={colors.muted}>
             {formatTime(start)}
           </Txt>
-          <Txt weight="extrabold" size={15} numberOfLines={1}>
-            {session.name}
-          </Txt>
-          <Txt weight="semibold" size={11.5} color={colors.faint}>
-            Coach {session.coach.firstName} • {session.durationMin} min
-          </Txt>
+          <ClassName session={session} />
+          {!!details && (
+            <Txt weight="semibold" size={11.5} color={colors.faint}>
+              {details}
+            </Txt>
+          )}
         </View>
         <Image
           source={session.photo}

@@ -3,6 +3,7 @@ import { useMemo, useState } from 'react';
 import { View } from 'react-native';
 
 import { ClassRow } from '@/components/ClassRow';
+import { TrailRunClubCard } from '@/components/TrailRunClubCard';
 import { Txt } from '@/components/Txt';
 import {
   EmptyState,
@@ -14,13 +15,14 @@ import {
   tapFeedback,
   Touchable,
 } from '@/components/ui';
-import { gym, type ClassSession } from '@/data';
+import { gym, trailRunClub, type ClassSession } from '@/data';
 import { useApp } from '@/state/AppState';
 import { useAsync } from '@/state/useAsync';
 import { colors } from '@/theme';
 import { addDays, dayShort, startOfDay } from '@/utils/date';
 
-const DAYS_SHOWN = 5;
+/** A full week, so every day of the weekly timetable (and Saturday's run club) is reachable. */
+const DAYS_SHOWN = 7;
 
 export default function ClassesScreen() {
   const { bookmarks, toggleBookmark } = useApp();
@@ -32,6 +34,7 @@ export default function ClassesScreen() {
   const day = days[dayIndex];
 
   const classes = useAsync(() => gym.getClassesForDay(day), [day.getTime()]);
+  const isRunClubDay = day.getDay() === trailRunClub.weekday;
   const morning = classes.data?.filter((c) => new Date(c.startsAt).getHours() < 12) ?? [];
   const evening = classes.data?.filter((c) => new Date(c.startsAt).getHours() >= 12) ?? [];
 
@@ -134,6 +137,9 @@ export default function ClassesScreen() {
           )}
         </View>
       )}
+
+      {/* Separate from the gym classes: a free community run, open to non-members. */}
+      {isRunClubDay && <TrailRunClubCard key={day.getTime()} date={day} style={{ marginTop: 26 }} />}
     </Screen>
   );
 }

@@ -37,107 +37,19 @@ export const sampleMembership: Membership = {
   checkInCode: 'HORIZEN:MEMBER:HZ-004218',
 };
 
-export const coaches: Record<string, Coach> = {
-  lindiwe: {
-    id: 'lindiwe',
-    firstName: 'Lindiwe',
-    fullName: 'Lindiwe Dlamini',
-    title: 'HIIT Specialist',
-    photo: photos.coach,
-  },
-  siya: { id: 'siya', firstName: 'Siya', fullName: 'Siya Nkosi', title: 'Strength Coach', photo: photos.coach },
-  zoe: { id: 'zoe', firstName: 'Zoe', fullName: 'Zoe Adams', title: 'Yoga Instructor', photo: photos.gym },
-  sarah: { id: 'sarah', firstName: 'Sarah', fullName: 'Sarah Botha', title: 'Pilates Instructor', photo: photos.gym },
-};
+/**
+ * Horizen's coaches, by id. Empty until the gym confirms who teaches what; then
+ * add them here and set `coachId` on classes in timetable.ts.
+ */
+export const coaches: Record<string, Coach> = {};
 
-export interface ClassTemplate {
-  id: string;
-  name: string;
-  time: string; // HH:mm
-  durationMin: number;
-  levelLabel: string;
-  tags: string[];
-  description: string;
-  coachId: keyof typeof coaches;
-  photo: number;
-  /** Which day offsets (0 = today) the class runs on. */
-  runsOn: (dayOffset: number) => boolean;
-}
+// The class timetable itself lives in timetable.ts.
 
-export const classTemplates: ClassTemplate[] = [
-  {
-    id: 'str',
-    name: 'Strength',
-    time: '06:00',
-    durationMin: 45,
-    levelLabel: 'All levels',
-    tags: ['45 Min', 'Strength', 'All levels'],
-    description: 'Compound lifts and accessory work to build total-body strength with proper technique.',
-    coachId: 'siya',
-    photo: photos.coach,
-    runsOn: () => true,
-  },
-  {
-    id: 'yoga',
-    name: 'Yoga Flow',
-    time: '07:15',
-    durationMin: 60,
-    levelLabel: 'All levels',
-    tags: ['60 Min', 'Low Intensity', 'All levels'],
-    description: 'A flowing vinyasa practice to improve mobility, balance and breath control.',
-    coachId: 'zoe',
-    photo: photos.gym,
-    runsOn: () => true,
-  },
-  {
-    id: 'hiit',
-    name: 'HIIT',
-    time: '08:30',
-    durationMin: 45,
-    levelLabel: 'Intense',
-    tags: ['45 Min', 'High Intensity', 'Intermediate'],
-    description: 'Short, sharp intervals that push your heart rate up and torch calories.',
-    coachId: 'lindiwe',
-    photo: photos.coach,
-    runsOn: (d) => d % 2 === 0,
-  },
-  {
-    id: 'pil',
-    name: 'Pilates',
-    time: '17:30',
-    durationMin: 45,
-    levelLabel: 'All levels',
-    tags: ['45 Min', 'Core', 'All levels'],
-    description: 'Controlled mat-based movements to strengthen your core and improve posture.',
-    coachId: 'sarah',
-    photo: photos.gym,
-    runsOn: () => true,
-  },
-  {
-    id: 'hiitstr',
-    name: 'HIIT Strength',
-    time: '18:00',
-    durationMin: 45,
-    levelLabel: 'High Intensity',
-    tags: ['45 Min', 'High Intensity', 'All levels'],
-    description: 'A high-energy full-body workout designed to build strength, increase endurance and burn fat.',
-    coachId: 'lindiwe',
-    photo: photos.coach,
-    runsOn: (d) => d % 2 === 0,
-  },
-];
+/** Classes the sample member starts with booked: the next session of each (timetable ids). */
+export const seededBookings: string[] = ['wed-1800', 'sat-0900'];
 
-/** Bookings the sample member starts with, as [templateId, dayOffset]. */
-export const seededBookings: [string, number][] = [
-  ['yoga', 2],
-  ['pil', 4],
-];
-
-export const seededPastClasses: [string, number][] = [
-  ['str', -4],
-  ['hiit', -6],
-  ['yoga', -8],
-];
+/** Classes the sample member attended: the most recent past session of each (timetable ids). */
+export const seededPastClasses: string[] = ['mon-0530', 'tue-0700', 'thu-0600'];
 
 export const todayOverview: TodayOverview = {
   workoutsThisWeek: 5,

@@ -10,7 +10,7 @@ import { Glass } from '@/components/Glass';
 import { Icon } from '@/components/Icon';
 import { Txt } from '@/components/Txt';
 import { CtaButton, IconButton, Loading, tapFeedback, Touchable } from '@/components/ui';
-import { gym } from '@/data';
+import { gym, type Coach } from '@/data';
 import { useApp } from '@/state/AppState';
 import { useAsync } from '@/state/useAsync';
 import { colors, radius } from '@/theme';
@@ -113,70 +113,20 @@ export default function ClassDetailScreen() {
               {session.name.replace(' ', '\n')}
             </Txt>
 
-            <View style={{ marginTop: 16, flexDirection: 'row', flexWrap: 'wrap', gap: 8 }}>
-              {session.tags.map((tag) => (
-                <Glass
-                  key={tag}
-                  tone="onPhoto"
-                  blur={25}
-                  fill="rgba(255,255,255,0.12)"
-                  borderColor="rgba(255,255,255,0.18)"
-                  rounded={radius.pill}
-                  style={{ paddingVertical: 8, paddingHorizontal: 15 }}
-                >
-                  <Txt weight="bold" size={11.5} color={colors.cream}>
-                    {tag}
-                  </Txt>
-                </Glass>
-              ))}
-            </View>
+            {session.tags.length > 0 && <TagChips tags={session.tags} />}
 
-            <Txt weight="extrabold" size={16} color={colors.cream} style={{ marginTop: 24 }}>
-              About this class
-            </Txt>
-            <Txt weight="medium" size={13.5} color={colors.onDarkMuted} style={{ marginTop: 8, lineHeight: 22 }}>
-              {session.description}
-            </Txt>
+            {!!session.description && (
+              <>
+                <Txt weight="extrabold" size={16} color={colors.cream} style={{ marginTop: 24 }}>
+                  About this class
+                </Txt>
+                <Txt weight="medium" size={13.5} color={colors.onDarkMuted} style={{ marginTop: 8, lineHeight: 22 }}>
+                  {session.description}
+                </Txt>
+              </>
+            )}
 
-            <Glass
-              tone="onPhoto"
-              blur={30}
-              fill="rgba(255,255,255,0.08)"
-              borderColor="rgba(255,255,255,0.14)"
-              rounded={22}
-              style={{
-                marginTop: 20,
-                flexDirection: 'row',
-                alignItems: 'center',
-                gap: 14,
-                paddingVertical: 14,
-                paddingHorizontal: 16,
-              }}
-            >
-              <Image
-                source={session.coach.photo}
-                style={{
-                  width: 46,
-                  height: 46,
-                  borderRadius: 23,
-                  borderWidth: 1,
-                  borderColor: 'rgba(255,255,255,0.3)',
-                }}
-                contentFit="cover"
-                contentPosition={{ top: '15%', left: '50%' }}
-              />
-              <View style={{ gap: 1 }}>
-                <Txt weight="bold" size={10.5} tracking={1} color={colors.onDarkFaint}>
-                  COACH
-                </Txt>
-                <Txt weight="extrabold" size={15} color={colors.cream}>
-                  {session.coach.fullName}
-                </Txt>
-                <Txt weight="medium" size={12} color={colors.onDarkMuted}>
-                  {session.coach.title}
-                </Txt>
-              </View>
-            </Glass>
+            {session.coach && <CoachCard coach={session.coach} />}
 
             {isPast && !booked ? (
               <Txt weight="bold" size={12.5} color={colors.onDarkFaint} style={{ marginTop: 24, textAlign: 'center' }}>
@@ -205,6 +155,73 @@ export default function ClassDetailScreen() {
         )}
       </ScrollView>
     </View>
+  );
+}
+
+/** Frosted chips under the class name, e.g. "45 Min", "New". */
+function TagChips({ tags }: { tags: string[] }) {
+  return (
+    <View style={{ marginTop: 16, flexDirection: 'row', flexWrap: 'wrap', gap: 8 }}>
+      {tags.map((tag) => (
+        <Glass
+          key={tag}
+          tone="onPhoto"
+          blur={25}
+          fill="rgba(255,255,255,0.12)"
+          borderColor="rgba(255,255,255,0.18)"
+          rounded={radius.pill}
+          style={{ paddingVertical: 8, paddingHorizontal: 15 }}
+        >
+          <Txt weight="bold" size={11.5} color={colors.cream}>
+            {tag}
+          </Txt>
+        </Glass>
+      ))}
+    </View>
+  );
+}
+
+function CoachCard({ coach }: { coach: Coach }) {
+  return (
+    <Glass
+      tone="onPhoto"
+      blur={30}
+      fill="rgba(255,255,255,0.08)"
+      borderColor="rgba(255,255,255,0.14)"
+      rounded={22}
+      style={{
+        marginTop: 20,
+        flexDirection: 'row',
+        alignItems: 'center',
+        gap: 14,
+        paddingVertical: 14,
+        paddingHorizontal: 16,
+      }}
+    >
+      <Image
+        source={coach.photo}
+        style={{
+          width: 46,
+          height: 46,
+          borderRadius: 23,
+          borderWidth: 1,
+          borderColor: 'rgba(255,255,255,0.3)',
+        }}
+        contentFit="cover"
+        contentPosition={{ top: '15%', left: '50%' }}
+      />
+      <View style={{ gap: 1 }}>
+        <Txt weight="bold" size={10.5} tracking={1} color={colors.onDarkFaint}>
+          COACH
+        </Txt>
+        <Txt weight="extrabold" size={15} color={colors.cream}>
+          {coach.fullName}
+        </Txt>
+        <Txt weight="medium" size={12} color={colors.onDarkMuted}>
+          {coach.title}
+        </Txt>
+      </View>
+    </Glass>
   );
 }
 
