@@ -154,6 +154,8 @@ Expo Go opens an EAS Update link only for people signed in to Expo Go with an ac
 
 ### 1. Web link (anyone, no account)
 
+**Automatic:** every push that changes `horizen-app/` runs the GitHub Actions workflow *Publish test version* (`.github/workflows/publish-test-version.yml`). It updates the web link, and also the Expo Go link once the `EXPO_TOKEN` repository secret is set (Settings → Secrets and variables → Actions). You can also run it by hand from the **Actions** tab.
+
 **GitHub Pages: no Expo account or token needed.**
 Testers link: **https://sam412162-spec.github.io/Horizen-Appp/**
 ```bash
