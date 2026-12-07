@@ -3,9 +3,10 @@ import { photos } from './sampleData';
 /**
  * Horizen's real weekly class timetable, used by the bundled (mock) data source.
  *
- * Coaches, class lengths and descriptions aren't known yet, so they're left
- * out and the screens hide them. Add `durationMin`, `coachId` (see `coaches` in
- * sampleData.ts) or `description` to a class once the gym confirms them.
+ * Where the gym has confirmed them, classes have their club, coach, length and
+ * description (Tuesday so far). The rest are left out and the screens hide them
+ * until the gym confirms them: add `club`, `durationMin`, `coachId` (see
+ * `coaches` in sampleData.ts) or `description` to a class.
  */
 
 /** 0 = Sunday … 6 = Saturday, as returned by `Date.getDay()`. */
@@ -19,12 +20,29 @@ export interface TimetableClass {
   time: string;
   name: string;
   isNew?: boolean;
+  /** Which club the class is at. */
+  club?: Club;
   durationMin?: number;
   coachId?: string;
   description?: string;
 }
 
-const MON = 1, TUE = 2, WED = 3, THU = 4, FRI = 5, SAT = 6;
+export type Club = 'Sea Point' | 'Gardens';
+
+/** Class descriptions, as the gym writes them. */
+const STRONG =
+  'Horizen Strong group classes are designed to build strength around three key compound lifts: the bench press, deadlift, and squat. These classes follow a structured 4–6 week cycle with three training days per week, focusing on strength progression and form proficiency. Each workout can be scaled to suit individual needs, and the classes aim to foster a supportive community where participants encourage one another’s progress.';
+const MOBILITY =
+  "Through a combination of mobility drills and controlled movements, participants will work to increase range of motion and enhance overall movement efficiency. Whether you're looking to relieve tension, improve posture, or build better movement habits, this class provides a comprehensive approach to keeping your body agile and resilient. Suitable for all levels, this class is perfect for anyone seeking to move better and feel more at ease in daily activities.";
+const FULL_BODY_STRENGTH =
+  'The Full-Body Strength class combines all major strength movements that were performed within the week, bringing them all together with a well rounded full body workout. Testing both your lower and upper body strength.';
+
+const MON = 1,
+  TUE = 2,
+  WED = 3,
+  THU = 4,
+  FRI = 5,
+  SAT = 6;
 
 const DAY_IDS = ['sun', 'mon', 'tue', 'wed', 'thu', 'fri', 'sat'];
 
@@ -39,10 +57,38 @@ export const timetable: TimetableClass[] = [
   cls(MON, '07:30', 'Lower Body Strength'),
   cls(MON, '18:00', 'Lower Body Strength'),
 
-  // Tuesday
-  cls(TUE, '07:00', 'Conditioning'),
-  cls(TUE, '08:15', 'Upper Body'),
-  cls(TUE, '17:00', 'Mobility'),
+  // Tuesday (confirmed: clubs, coaches, lengths and descriptions)
+  cls(TUE, '06:00', 'Horizen Full-Body Strength', {
+    club: 'Sea Point',
+    coachId: 'matthew',
+    durationMin: 60,
+    description: FULL_BODY_STRENGTH,
+  }),
+  cls(TUE, '06:30', 'Horizen Strong (Upper)', {
+    club: 'Gardens',
+    coachId: 'connor',
+    durationMin: 60,
+    description: STRONG,
+  }),
+  cls(TUE, '07:00', 'Horizen Full-Body Conditioning', { club: 'Sea Point', coachId: 'ntsika', durationMin: 60 }),
+  cls(TUE, '08:15', 'Horizen Strong (Upper)', {
+    club: 'Sea Point',
+    coachId: 'matthew',
+    durationMin: 60,
+    description: STRONG,
+  }),
+  cls(TUE, '17:00', 'Horizen Mobility Class', {
+    club: 'Sea Point',
+    coachId: 'tavia',
+    durationMin: 60,
+    description: MOBILITY,
+  }),
+  cls(TUE, '17:30', 'Horizen Strong (Upper)', {
+    club: 'Gardens',
+    coachId: 'jayde',
+    durationMin: 60,
+    description: STRONG,
+  }),
 
   // Wednesday
   cls(WED, '05:30', 'Conditioning'),
@@ -70,5 +116,5 @@ export const timetable: TimetableClass[] = [
 
 /** Photo shown for a class: the gym-floor shot for strength work, the coach shot otherwise. */
 export function photoFor(name: string): number {
-  return /strength|upper body|lower body/i.test(name) ? photos.gym : photos.coach;
+  return /strength|strong|upper body|lower body/i.test(name) ? photos.gym : photos.coach;
 }

@@ -32,7 +32,7 @@ function buildSession(t: TimetableClass, day: Date): ClassSession {
   const [h, m] = t.time.split(':').map(Number);
   const startsAt = new Date(day);
   startsAt.setHours(h, m, 0, 0);
-  const tags = [t.durationMin ? `${t.durationMin} Min` : null, t.isNew ? 'New' : null].filter(
+  const tags = [t.club ?? null, t.durationMin ? `${t.durationMin} Min` : null, t.isNew ? 'New' : null].filter(
     (tag): tag is string => !!tag,
   );
   return {
@@ -43,6 +43,7 @@ function buildSession(t: TimetableClass, day: Date): ClassSession {
     tags,
     description: t.description,
     coach: t.coachId ? coaches[t.coachId] : undefined,
+    club: t.club,
     photo: photoFor(t.name),
     isNew: t.isNew,
   };

@@ -55,6 +55,8 @@ export interface ClassSession {
   description?: string;
   coach?: Coach;
   photo: ImageRef;
+  /** Which Horizen club it's at, e.g. "Sea Point" or "Gardens". */
+  club?: string;
   /** Shows a "New" label on the class. */
   isNew?: boolean;
   spotsLeft?: number;

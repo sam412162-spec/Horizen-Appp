@@ -37,11 +37,14 @@ export const sampleMembership: Membership = {
   checkInCode: 'HORIZEN:MEMBER:HZ-004218',
 };
 
-/**
- * Horizen's coaches, by id. Empty until the gym confirms who teaches what; then
- * add them here and set `coachId` on classes in timetable.ts.
- */
-export const coaches: Record<string, Coach> = {};
+/** Horizen's coaches, by id. Set `coachId` on classes in timetable.ts. */
+export const coaches: Record<string, Coach> = {
+  matthew: { id: 'matthew', firstName: 'Matthew', fullName: 'Matthew Gordon', title: 'Coach' },
+  connor: { id: 'connor', firstName: 'Connor', fullName: 'Connor Andrew', title: 'Coach' },
+  ntsika: { id: 'ntsika', firstName: 'Ntsika', fullName: 'Ntsika Nqebe', title: 'Coach' },
+  tavia: { id: 'tavia', firstName: 'Tavia', fullName: 'Tavia Quarmby', title: 'Coach' },
+  jayde: { id: 'jayde', firstName: 'Jayde', fullName: 'Jayde Scagell', title: 'Coach' },
+};
 
 // The class timetable itself lives in timetable.ts.
 
