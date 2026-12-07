@@ -4,7 +4,7 @@ import { photos } from './sampleData';
  * Horizen's real weekly class timetable, used by the bundled (mock) data source.
  *
  * Where the gym has confirmed them, classes have their club, coach, length and
- * description (Tuesday so far). The rest are left out and the screens hide them
+ * description (Tuesday to Thursday so far). The rest are left out and the screens hide them
  * until the gym confirms them: add `club`, `durationMin`, `coachId` (see
  * `coaches` in sampleData.ts) or `description` to a class.
  */
@@ -90,17 +90,30 @@ export const timetable: TimetableClass[] = [
     description: STRONG,
   }),
 
-  // Wednesday
-  cls(WED, '05:30', 'Conditioning'),
-  cls(WED, '06:30', 'Run Strong'),
-  cls(WED, '07:30', 'Conditioning'),
+  // Wednesday (confirmed, except 18:00)
+  cls(WED, '05:30', 'Horizen Full-Body Conditioning', { club: 'Sea Point', coachId: 'demi', durationMin: 60 }),
+  cls(WED, '06:00', 'RunStrong Group Class', { club: 'Gardens', coachId: 'devilliers', durationMin: 60 }),
+  cls(WED, '06:30', 'RunStrong Group Class', { club: 'Sea Point', coachId: 'gideon', durationMin: 60 }),
+  cls(WED, '07:00', 'Horizen Full-Body Conditioning', { club: 'Gardens', coachId: 'devilliers', durationMin: 60 }),
+  cls(WED, '07:30', 'Horizen Full-Body Conditioning', { club: 'Sea Point', coachId: 'demi', durationMin: 60 }),
   cls(WED, '18:00', 'Conditioning'),
 
-  // Thursday
-  cls(THU, '06:00', 'Full Body Strength'),
-  cls(THU, '07:00', 'Run Strong'),
-  cls(THU, '08:15', 'Lower Body'),
-  cls(THU, '17:00', 'Mobility'),
+  // Thursday (confirmed, except 18:00)
+  cls(THU, '06:00', 'Horizen Full-Body Strength', {
+    club: 'Sea Point',
+    coachId: 'maeve',
+    durationMin: 60,
+    description: FULL_BODY_STRENGTH,
+  }),
+  cls(THU, '06:30', 'Horizen Strong (Lower)', { club: 'Gardens', coachId: 'hayden', durationMin: 60 }),
+  cls(THU, '07:00', 'RunStrong Group Class', { club: 'Sea Point', coachId: 'maria', durationMin: 60 }),
+  cls(THU, '08:15', 'Horizen Strong (Lower)', { club: 'Sea Point', coachId: 'matthew', durationMin: 60 }),
+  cls(THU, '17:00', 'Horizen Mobility Class', {
+    club: 'Sea Point',
+    coachId: 'tavia',
+    durationMin: 60,
+    description: MOBILITY,
+  }),
   cls(THU, '18:00', 'Lower Body Strength'),
 
   // Friday

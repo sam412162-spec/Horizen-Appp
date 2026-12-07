@@ -44,6 +44,12 @@ export const coaches: Record<string, Coach> = {
   ntsika: { id: 'ntsika', firstName: 'Ntsika', fullName: 'Ntsika Nqebe', title: 'Coach' },
   tavia: { id: 'tavia', firstName: 'Tavia', fullName: 'Tavia Quarmby', title: 'Coach' },
   jayde: { id: 'jayde', firstName: 'Jayde', fullName: 'Jayde Scagell', title: 'Coach' },
+  demi: { id: 'demi', firstName: 'Demi', fullName: 'Demi Bento', title: 'Coach' },
+  devilliers: { id: 'devilliers', firstName: 'De Villiers', fullName: 'De Villiers Visser', title: 'Coach' },
+  gideon: { id: 'gideon', firstName: 'Gideon', fullName: 'Gideon Cohen', title: 'Coach' },
+  maeve: { id: 'maeve', firstName: 'Maeve', fullName: "Maeve O'Brien", title: 'Coach' },
+  hayden: { id: 'hayden', firstName: 'Hayden', fullName: 'Hayden Byrne', title: 'Coach' },
+  maria: { id: 'maria', firstName: 'Maria', fullName: 'Maria Jacobs', title: 'Coach' },
 };
 
 // The class timetable itself lives in timetable.ts.
