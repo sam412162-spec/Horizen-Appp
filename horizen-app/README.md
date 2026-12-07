@@ -153,6 +153,15 @@ Expo Go opens an EAS Update link only for people signed in to Expo Go with an ac
 | **4. Invite to the Expo organization** | A few trusted people | Free Expo account, signed in to Expo Go | Free |
 
 ### 1. Web link (anyone, no account)
+
+**GitHub Pages: no Expo account or token needed.**
+Testers link: **https://sam412162-spec.github.io/Horizen-Appp/**
+```bash
+npm run send-test-pages
+```
+This builds the web version and pushes it to the `gh-pages` branch. GitHub updates the link about a minute later. One-time setup: on GitHub, open **Horizen-Appp → Settings → Pages**, set **Source** to *Deploy from a branch*, choose branch **gh-pages** and folder **/ (root)**, and save.
+
+**Or EAS Hosting** (needs your Expo login):
 ```bash
 npm run send-test-web
 ```
