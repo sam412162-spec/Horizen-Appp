@@ -45,7 +45,7 @@ export default function ProfileScreen() {
   return (
     <Screen>
       <View style={{ flexDirection: 'row', justifyContent: 'flex-end' }}>
-        <IconButton icon="settings" label="Settings" size={16} onPress={() => comingSoon('Settings')} />
+        <IconButton icon="settings" label="Settings" size={16} onPress={() => router.push('/settings')} />
       </View>
 
       <View style={{ flexDirection: 'row', alignItems: 'center', gap: 16, marginTop: 6 }}>

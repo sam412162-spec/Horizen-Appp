@@ -62,6 +62,7 @@ function RootStack() {
         <Stack.Screen name="check-in" />
         <Stack.Screen name="billing" />
         <Stack.Screen name="plans" />
+        <Stack.Screen name="settings" />
       </Stack.Protected>
     </Stack>
   );

@@ -32,7 +32,15 @@ export type IconName =
   | 'minus'
   | 'plus'
   | 'logout'
-  | 'target';
+  | 'target'
+  | 'moon'
+  | 'globe'
+  | 'watch'
+  | 'info'
+  | 'document'
+  | 'shield'
+  | 'book'
+  | 'message';
 
 type Props = {
   name: IconName;
@@ -189,5 +197,36 @@ function renderIcon(name: IconName, p: Record<string, unknown>, color: string, f
           <Circle {...p} cx={12} cy={12} r={1} />
         </>
       );
+    case 'moon':
+      return <Path {...p} d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z" />;
+    case 'globe':
+      return (
+        <>
+          <Circle {...p} cx={12} cy={12} r={9} />
+          <Path {...p} d="M3 12h18M12 3c2.5 2.5 3.8 5.5 3.8 9s-1.3 6.5-3.8 9c-2.5-2.5-3.8-5.5-3.8-9S9.5 5.5 12 3z" />
+        </>
+      );
+    case 'watch':
+      return (
+        <>
+          <Rect {...p} x={6} y={6} width={12} height={12} rx={3.5} />
+          <Path {...p} d="M9 6l.7-3h4.6l.7 3M9 18l.7 3h4.6l.7-3M12 9.5V12l1.5 1.5" />
+        </>
+      );
+    case 'info':
+      return (
+        <>
+          <Circle {...p} cx={12} cy={12} r={9} />
+          <Path {...p} d="M12 11v5M12 8h.01" />
+        </>
+      );
+    case 'document':
+      return <Path {...p} d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8zM14 3v5h5M9 13h6M9 17h6" />;
+    case 'shield':
+      return <Path {...p} d="M12 3l7 3v5c0 4.5-3 8.3-7 10-4-1.7-7-5.5-7-10V6zM12 10v5M12 7.5h.01" />;
+    case 'book':
+      return <Path {...p} d="M4 5a2 2 0 0 1 2-2h13v15H6a2 2 0 0 0-2 2zM4 20a2 2 0 0 0 2 1h13v-3" />;
+    case 'message':
+      return <Path {...p} d="M4 5h16v11H9l-5 4zM12 8v3M12 13.5h.01" />;
   }
 }
