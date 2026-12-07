@@ -48,10 +48,15 @@ export function addDaysKey(dateKey: string, days: number): string {
   return d.toISOString().slice(0, 10);
 }
 
-export function addIntervalKey(dateKey: string, interval: 'month' | 'year'): string {
+export type Period = 'day' | 'week' | 'month' | 'quarter' | 'half-year' | 'year';
+
+/** Adds one period to a date key, e.g. ('2026-09-22', 'quarter') -> '2026-12-22'. */
+export function addIntervalKey(dateKey: string, period: Period): string {
   const d = new Date(`${dateKey}T00:00:00Z`);
-  if (interval === 'year') d.setUTCFullYear(d.getUTCFullYear() + 1);
-  else d.setUTCMonth(d.getUTCMonth() + 1);
+  if (period === 'day') d.setUTCDate(d.getUTCDate() + 1);
+  else if (period === 'week') d.setUTCDate(d.getUTCDate() + 7);
+  else if (period === 'year') d.setUTCFullYear(d.getUTCFullYear() + 1);
+  else d.setUTCMonth(d.getUTCMonth() + (period === 'month' ? 1 : period === 'quarter' ? 3 : 6));
   return d.toISOString().slice(0, 10);
 }
 

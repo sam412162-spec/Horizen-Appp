@@ -20,7 +20,7 @@ describe('checkout via Paystack', () => {
   it('rejects return URLs outside the app', async () => {
     const res = await env.call('POST', '/me/checkout', {
       token,
-      body: { kind: 'plan', planId: 'premium-annual', returnUrl: 'https://evil.example' },
+      body: { kind: 'plan', planId: 'annual-bundle', returnUrl: 'https://evil.example' },
     });
     expect(res.status).toBe(400);
   });
@@ -31,13 +31,13 @@ describe('checkout via Paystack', () => {
   it('creates a hosted checkout for a plan', async () => {
     const res = await env.call('POST', '/me/checkout', {
       token,
-      body: { kind: 'plan', planId: 'premium-annual', returnUrl: 'exp://192.168.1.5:8081/--/payment-complete' },
+      body: { kind: 'plan', planId: 'annual-bundle', returnUrl: 'exp://192.168.1.5:8081/--/payment-complete' },
     });
     expect(res.status).toBe(200);
     expect(res.json.url).toMatch(/^https:\/\/checkout\.paystack\.test\//);
     paymentId = res.json.id;
     const init = env.paystack.calls.find((c) => c.method === 'initialize')!.args as any;
-    expect(init).toMatchObject({ email: 'sam@example.com', amount: 650000, currency: 'ZAR' });
+    expect(init).toMatchObject({ email: 'sam@example.com', amount: 2217500, currency: 'ZAR' });
     expect(init.callbackUrl).toMatch(/^https:\/\/api\.test\/payments\/return\?reference=hz_/);
     reference = init.reference;
   });
@@ -59,16 +59,16 @@ describe('checkout via Paystack', () => {
     expect(await env.webhook('charge.success', tx)).toBe(200);
 
     const ms = await membership();
-    expect(ms.planId).toBe('premium-annual');
+    expect(ms.planId).toBe('annual-bundle');
     // Paid through 2026-10-12 already, so the year is added after that.
     expect(ms.validUntil).toBe('2027-10-12');
     const inv = await env.call('GET', '/me/invoices', { token });
     expect(inv.json).toHaveLength(1);
-    expect(inv.json[0]).toMatchObject({ status: 'paid', amount: { amount: 650000, currency: 'ZAR' } });
+    expect(inv.json[0]).toMatchObject({ status: 'paid', amount: { amount: 2217500, currency: 'ZAR' } });
 
     const billing = await env.call('GET', '/me/billing', { token });
     expect(billing.json.paymentMethod).toEqual({ type: 'card', label: 'Visa •••• 4081' });
-    expect(billing.json.plan.id).toBe('premium-annual');
+    expect(billing.json.plan.id).toBe('annual-bundle');
   });
 
   it('serves a return page that sends the member back into the app', async () => {
@@ -78,24 +78,24 @@ describe('checkout via Paystack', () => {
   });
 
   it('fails a payment whose amount does not match', async () => {
-    const res = await env.call('POST', '/me/checkout', { token, body: { kind: 'plan', planId: 'basic-monthly' } });
+    const res = await env.call('POST', '/me/checkout', { token, body: { kind: 'plan', planId: 'general-access-monthly' } });
     const ref = (env.paystack.calls.at(-1)!.args as any).reference;
     const tx = { ...env.paystack.complete(ref), amount: 100 };
     await env.webhook('charge.success', tx);
     expect((await env.call('GET', `/me/checkout/${res.json.id}`, { token })).json.result).toBe('failed');
-    expect((await membership()).planId).toBe('premium-annual');
+    expect((await membership()).planId).toBe('annual-bundle');
   });
 });
 
 describe('billing job (renewals)', () => {
   it('invoices before expiry and charges the saved card on the due date', async () => {
-    await env.ctx.db.update(memberships).set({ planId: 'premium-monthly', validUntil: '2026-09-24' });
+    await env.ctx.db.update(memberships).set({ planId: 'bundle-monthly', validUntil: '2026-09-24' });
     const first = await runBilling(env.ctx);
     expect(first.invoicesCreated).toBe(1);
     expect(first.chargesAttempted).toBe(0); // not due until 2026-09-25
 
     const due = await env.call('GET', '/me/billing', { token });
-    expect(due.json.balance.amount).toBe(65000);
+    expect(due.json.balance.amount).toBe(249500);
 
     env.clock.now = new Date('2026-09-25T06:00:00Z');
     const second = await runBilling(env.ctx);
@@ -144,12 +144,50 @@ describe('Paystack outages', () => {
     env.ctx.paystack.initializeTransaction = async () => {
       throw new PaystackError('PAYSTACK_SECRET_KEY is not set.');
     };
-    const res = await env.call('POST', '/me/checkout', { token, body: { kind: 'plan', planId: 'basic-monthly' } });
+    const res = await env.call('POST', '/me/checkout', { token, body: { kind: 'plan', planId: 'general-access-monthly' } });
     env.ctx.paystack.initializeTransaction = original;
     expect(res.status).toBe(502);
     expect(res.json.error).toEqual({
       code: 'payment_unavailable',
       message: 'Payments are unavailable right now. Please try again later.',
     });
+  });
+});
+
+describe('real price list and once-off plans', () => {
+  let e: TestEnv;
+  let t: string;
+  beforeAll(async () => {
+    e = await setup();
+    t = await e.login();
+  });
+  afterAll(() => e.close());
+
+  it("lists Horizen's 21 plans in order, with quarterly, 6-month and once-off billing", async () => {
+    const res = await e.call('GET', '/plans', { token: t });
+    expect(res.json).toHaveLength(21);
+    expect(res.json[0]).toMatchObject({ id: 'annual-general-access', price: { amount: 1051000 }, interval: 'year' });
+    expect(res.json.find((p: any) => p.id === 'quarterly-bundle')).toMatchObject({ interval: 'quarter', price: { amount: 658500 } });
+    expect(res.json.find((p: any) => p.id === 'biannual-class')).toMatchObject({ interval: 'half-year', price: { amount: 923500 } });
+    expect(res.json.at(-1)).toMatchObject({ id: 'pt-only-access', category: 'personal-training', price: { amount: 55000 } });
+  });
+
+  it('a once-off pass lasts its fixed term and is never renewed', async () => {
+    const mem = async () => (await e.ctx.db.select().from(memberships))[0];
+    await e.ctx.db.update(memberships).set({ validUntil: '2026-09-01' }); // lapsed
+    const co = await e.call('POST', '/me/checkout', { token: t, body: { kind: 'plan', planId: 'holiday-pass' } });
+    const init = e.paystack.calls.at(-1)!.args as any;
+    expect(init.amount).toBe(177500);
+    await e.webhook('charge.success', e.paystack.complete(init.reference));
+    expect((await e.call('GET', `/me/checkout/${co.json.id}`, { token: t })).json.result).toBe('paid');
+
+    const ms = await mem();
+    expect(ms.planId).toBe('holiday-pass');
+    // Bought on 2026-09-22 (test clock): valid until the day before the same date next month.
+    expect(ms.validUntil).toBe('2026-10-21');
+    expect((await e.call('GET', '/me/billing', { token: t })).json.nextPaymentAt).toBeUndefined();
+
+    e.clock.now = new Date('2026-10-20T06:00:00Z');
+    expect((await runBilling(e.ctx)).invoicesCreated).toBe(0);
   });
 });

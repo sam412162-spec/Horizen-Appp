@@ -51,14 +51,23 @@ export const sessions = pgTable('sessions', {
 
 // ─── Plans, memberships & billing ───────────────────────────────────────────
 
-export const intervalEnum = pgEnum('billing_interval', ['month', 'year']);
+/** How often a plan is paid. 'once' = a single payment for a fixed term (passes, class packs). */
+export const intervalEnum = pgEnum('billing_interval', ['month', 'year', 'quarter', 'half-year', 'once']);
+/** How long a once-off plan lasts. */
+export const termEnum = pgEnum('plan_term', ['day', 'week', 'month', 'quarter']);
+/** Groups on the app's Plans screen. */
+export const planCategoryEnum = pgEnum('plan_category', ['membership', 'personal-training']);
 
 export const plans = pgTable('plans', {
-  id: text('id').primaryKey(), // e.g. "premium-monthly"
+  id: text('id').primaryKey(), // e.g. "bundle-monthly"
   name: text('name').notNull(),
+  description: text('description'),
+  category: planCategoryEnum('category').notNull().default('membership'),
   priceCents: integer('price_cents').notNull(),
   currency: text('currency').notNull().default('ZAR'),
   interval: intervalEnum('interval').notNull(),
+  /** Only for interval 'once': how long the purchase stays valid. */
+  term: termEnum('term'),
   perks: jsonb('perks').$type<string[]>().notNull().default([]),
   active: boolean('active').notNull().default(true),
   sortOrder: integer('sort_order').notNull().default(0),

@@ -43,7 +43,7 @@ describe('auth', () => {
 describe('membership & classes', () => {
   it('reports an active membership with an opaque check-in code', async () => {
     const res = await env.call('GET', '/me/membership', { token });
-    expect(res.json).toMatchObject({ planName: 'Premium Monthly', status: 'active', validUntil: '2026-10-12' });
+    expect(res.json).toMatchObject({ planName: 'Bundle Membership', status: 'active', validUntil: '2026-10-12' });
     expect(res.json.checkInCode).toMatch(/^HZ1\./);
   });
 

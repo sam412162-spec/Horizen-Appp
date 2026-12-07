@@ -3,6 +3,7 @@ import { eq } from 'drizzle-orm';
 import type { Ctx } from './context.js';
 import { classTypes, coaches, members, plans, timetable, visits, workoutPrograms, workouts } from './db/schema.js';
 import { addDaysKey, zonedToInstant } from './lib/time.js';
+import { realPlans } from './plans.js';
 import { generateSessions } from './services/classes.js';
 import { createMember, todayKey } from './services/members.js';
 
@@ -15,11 +16,7 @@ export async function seed(ctx: Ctx) {
   if (already) return { skipped: true };
   const currency = ctx.config.currency;
 
-  await ctx.db.insert(plans).values([
-    { id: 'basic-monthly', name: 'Basic Monthly', priceCents: 45000, currency, interval: 'month', perks: ['Gym floor access', 'Off-peak classes'], sortOrder: 1 },
-    { id: 'premium-monthly', name: 'Premium Monthly', priceCents: 65000, currency, interval: 'month', perks: ['Gym floor access', 'Unlimited classes', 'Progress tracking'], sortOrder: 2 },
-    { id: 'premium-annual', name: 'Premium Annual', priceCents: 650000, currency, interval: 'year', perks: ['Everything in Premium', '2 months free', 'Guest pass each month'], sortOrder: 3 },
-  ]);
+  await ctx.db.insert(plans).values(realPlans.map((p) => ({ ...p, currency })));
 
   const [lindiwe, siya, zoe, sarah] = await ctx.db
     .insert(coaches)
@@ -74,7 +71,7 @@ export async function seed(ctx: Ctx) {
     password: SAMPLE_MEMBER.password,
     level: 8,
     avatarUrl: '/images/coach.jpg',
-    plan: { planId: 'premium-monthly', validUntil: addDaysKey(today, 20) },
+    plan: { planId: 'bundle-monthly', validUntil: addDaysKey(today, 20) },
   });
 
   // A few past visits so progress screens have something to show.

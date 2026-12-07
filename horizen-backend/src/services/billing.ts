@@ -5,7 +5,7 @@ import type { Db } from '../db/client.js';
 import { invoices, memberships, members, paymentMethods, payments, plans } from '../db/schema.js';
 import { randomToken } from '../lib/crypto.js';
 import { ApiError, badRequest, notFound } from '../lib/errors.js';
-import { addDaysKey, addIntervalKey, maxKey } from '../lib/time.js';
+import { addDaysKey, addIntervalKey, maxKey, type Period } from '../lib/time.js';
 import type { PaystackTransaction } from '../paystack.js';
 import { getMembershipRow, todayKey, type MemberRow } from './members.js';
 
@@ -22,7 +22,21 @@ export const AUTO_CHARGE_RETRY_HOURS = 72;
 const money = (amount: number, currency: string) => ({ amount, currency });
 
 export function planDto(p: PlanRow) {
-  return { id: p.id, name: p.name, price: money(p.priceCents, p.currency), interval: p.interval, perks: p.perks };
+  return {
+    id: p.id,
+    name: p.name,
+    price: money(p.priceCents, p.currency),
+    interval: p.interval,
+    category: p.category,
+    description: p.description ?? undefined,
+    perks: p.perks,
+  };
+}
+
+/** How long one payment for a plan lasts: its billing interval, or its fixed term if once-off. */
+export function planPeriod(p: PlanRow): Period {
+  if (p.interval !== 'once') return p.interval;
+  return p.term ?? 'month';
 }
 
 function invoiceDto(ctx: Ctx, i: InvoiceRow) {
@@ -75,7 +89,7 @@ export async function billingSummary(ctx: Ctx, memberId: string) {
   const pm = await defaultCard(ctx.db, memberId);
   return {
     plan: planDto(row.plan),
-    nextPaymentAt: row.membership.autoRenew ? addDaysKey(row.membership.validUntil, 1) : undefined,
+    nextPaymentAt: row.membership.autoRenew && row.plan.interval !== 'once' ? addDaysKey(row.membership.validUntil, 1) : undefined,
     balance: money(unpaid[0].total, row.plan.currency),
     paymentMethod: pm ? { type: pm.type, label: pm.label } : undefined,
   };
@@ -236,7 +250,7 @@ export async function settlePayment(
       // time the member has already paid for.
       const [plan] = await db.select().from(plans).where(eq(plans.id, payment.planId));
       const start = ms && ms.validUntil >= today ? addDaysKey(ms.validUntil, 1) : today;
-      const periodEnd = addDaysKey(addIntervalKey(start, plan.interval), -1);
+      const periodEnd = addDaysKey(addIntervalKey(start, planPeriod(plan)), -1);
       if (ms) {
         await db.update(memberships).set({ planId: plan.id, validUntil: periodEnd }).where(eq(memberships.id, ms.id));
       } else {
@@ -319,6 +333,8 @@ export async function runBilling(ctx: Ctx) {
       and(
         eq(memberships.autoRenew, true),
         eq(memberships.frozen, false),
+        // Once-off passes and class packs simply run out; they're never renewed.
+        ne(plans.interval, 'once'),
         lte(memberships.validUntil, addDaysKey(today, RENEWAL_LEAD_DAYS)),
         // Don't chase memberships that lapsed long ago — staff handle those.
         sql`${memberships.validUntil} >= ${addDaysKey(today, -30)}`,
@@ -327,7 +343,7 @@ export async function runBilling(ctx: Ctx) {
 
   for (const { membership, plan } of renewing) {
     const start = addDaysKey(membership.validUntil, 1);
-    const periodEnd = addDaysKey(addIntervalKey(start, plan.interval), -1);
+    const periodEnd = addDaysKey(addIntervalKey(start, planPeriod(plan)), -1);
     const [existing] = await ctx.db
       .select()
       .from(invoices)

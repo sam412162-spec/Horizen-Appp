@@ -16,7 +16,8 @@
     "db:migrate": "tsx src/scripts/migrate.ts",
     "db:seed": "tsx src/scripts/seed.ts",
     "jobs:run": "tsx src/scripts/run-jobs.ts",
-    "device:create": "tsx src/scripts/create-device.ts"
+    "device:create": "tsx src/scripts/create-device.ts",
+    "db:sync-plans": "tsx src/scripts/sync-plans.ts"
   },
   "dependencies": {
     "@electric-sql/pglite": "^0.5.8",

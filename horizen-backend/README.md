@@ -57,6 +57,13 @@ npm run typecheck
 
 Settling is **idempotent**. A replayed webhook, the app's status check, or the billing job can all hit the same payment, and it's only applied once. A payment whose amount doesn't match is rejected.
 
+### Membership plans and prices
+Horizen's real price list (21 plans) lives in [`src/plans.ts`](src/plans.ts), in the same order as the gym's Choose Membership screen. Plans are billed monthly, quarterly (`quarter`), every 6 months (`half-year`), yearly, or once-off (`once`: day/week passes, the Holiday Pass and class packs). A once-off plan lasts its `term` (a day, a week, a month or 3 months) and is never renewed.
+
+- New database: `npm run db:seed` loads the list.
+- Existing database: after changing prices in `src/plans.ts`, run `npm run db:sync-plans`. It adds or updates every plan and hides plans no longer on the list. Hidden plans are kept, so members still on them aren't affected.
+- Keep `horizen-app/src/data/mock/sampleData.ts` in step: the app's test version uses that copy.
+
 ### Automatic renewals (billing job)
 - 3 days before a membership ends, a renewal invoice is created.
 - On the due date, the saved card is charged (Paystack `charge_authorization`).
