@@ -47,6 +47,7 @@ _Last updated: 7 December 2026_
 3. Sign in with any email and password. It's test data, and bookings and RSVPs reset when the app closes.
 
 ## Next
+- [ ] **Testers get "403 … not viewable in Expo Go":** Expo Go only opens the link for members of `@hlahla`. Pick a way for testers in `horizen-app/README.md` → "Sharing a test version". Quickest: on the laptop, in `horizen-app`, run `npm run send-test-web` and send testers the `…expo.app` link. Android testers can get a real app with `npm run build-android-test`.
 - [ ] **Try the test link on a real iPhone and Android phone.** It has been checked on Expo's server but not yet scanned on a phone.
 - [ ] **Coaches and class lengths:** add them in `horizen-app/src/data/mock/timetable.ts` once the gym confirms who teaches what and for how long. Optionally add a short description per class.
 - [ ] **WhatsApp group link:** put it in `whatsappUrl` in `horizen-app/src/data/trailRunClub.ts`, then run `npm run send-test`.

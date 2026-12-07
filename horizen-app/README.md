@@ -140,13 +140,50 @@ To preview the **expired membership** state with sample data, set `EXPO_PUBLIC_M
 
 ---
 
-## Sharing a test version (Expo Go)
+## Sharing a test version
 
-Testers can open the latest version in **Expo Go** (Android and iPhone) without your computer running. It's published with EAS Update to the `preview` channel of the Expo project `@hlahla/horizen-app`, and it's free (no EAS Build).
+### Why the Expo Go link only works for you
+Expo Go opens an EAS Update link only for people signed in to Expo Go with an account that is a **member of the account that owns the project** (`@hlahla`). Anyone else gets *"HTTP response error 403 … is not viewable in Expo Go"*. Expo enforces this on its servers, so nothing in this repo can switch it off. Use one of the options below for testers instead.
 
+| Option | Who it's for | Tester needs | Cost |
+|---|---|---|---|
+| **1. Web link** (recommended to start) | Anyone, iPhone or Android | Just a browser | Free (EAS Hosting free tier) |
+| **2. Android APK** | Android testers | Tap the link, allow the install | Free tier EAS Build |
+| **3. TestFlight** | iPhone testers, real app | The TestFlight app | Apple Developer account ($99/yr) |
+| **4. Invite to the Expo organization** | A few trusted people | Free Expo account, signed in to Expo Go | Free |
+
+### 1. Web link (anyone, no account)
+```bash
+npm run send-test-web
+```
+This exports the web version and deploys it with EAS Hosting. The first run asks you to pick a URL name, for example `horizen-app` → **https://horizen-app.expo.app**. Send testers that link. On iPhone, Safari → Share → **Add to Home Screen** makes it open full-screen like an app. Run the same command again to publish a new version to the same URL.
+
+Native-only features (haptics, blur, secure storage) are simpler or missing on web, so use options 2 or 3 to test the real app feel.
+
+### 2. Android APK (installable app, no Expo account)
+```bash
+npm run build-android-test
+```
+Uses the `preview` profile in `eas.json` (`distribution: internal`, `buildType: apk`, channel `preview`). When the build finishes, EAS gives you a link and QR code: anyone with it can download and install the app. Later JS-only changes reach it with `npm run send-test` (it listens to the `preview` channel); rebuild only after adding native packages or upgrading the Expo SDK.
+
+### 3. iPhone through TestFlight
+iPhones won't install an app from a plain link. Use TestFlight:
+```bash
+npx eas-cli@latest build --platform ios --profile production --auto-submit
+```
+Then in App Store Connect → TestFlight, create an **external testing group** and turn on its **public link**. Anyone with the link installs the app through the TestFlight app. (Apple reviews the first external build, usually within a day.)
+
+### 4. Invite people to the Expo account (keeps the Expo Go link)
+A personal Expo account can't have members, so:
+1. On expo.dev, create an **organization** (free), e.g. `horizen`.
+2. Transfer the project `horizen-app` to it (project → Settings → Transfer project).
+3. Change `"owner": "hlahla"` to the new organization name in `app.json`, commit, then run `npm run send-test`.
+4. Organization → Members → invite each tester's email. They make a free Expo account and **sign in inside Expo Go**, then the link works.
+
+### Expo Go link (you and organization members only)
 - Link (always the newest update on `preview`):
   `exp://u.expo.dev/415a5870-9607-4a9d-adc0-16bf5ed96e46?runtime-version=exposdk%3A58.0.0&channel-name=preview`
-- Send testers a new version after making changes: `npm run send-test`
+- Publish a new version: `npm run send-test` (or `npm run send-test-all` to update Expo Go **and** the web link)
 - `runtimeVersion` uses the `sdkVersion` policy (`exposdk:58.0.0`), which is what Expo Go loads. After upgrading to a new Expo SDK, the `runtime-version` in the link changes too, so make a new link and QR code.
 
 ---
