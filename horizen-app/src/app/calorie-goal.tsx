@@ -1,6 +1,8 @@
 import { router } from 'expo-router';
 import { useState } from 'react';
-import { Alert, View } from 'react-native';
+import { View } from 'react-native';
+
+import { Alert } from '@/utils/alert';
 
 import { Glass } from '@/components/Glass';
 import { Icon } from '@/components/Icon';

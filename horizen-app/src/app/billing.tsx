@@ -1,5 +1,7 @@
 import { router } from 'expo-router';
-import { Alert, View } from 'react-native';
+import { View } from 'react-native';
+
+import { Alert } from '@/utils/alert';
 
 import { InvoiceRow, showPaymentResult } from '@/components/billing';
 import { Glass } from '@/components/Glass';

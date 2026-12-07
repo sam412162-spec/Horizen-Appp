@@ -1,6 +1,8 @@
 import { Image } from 'expo-image';
 import { router, type Href } from 'expo-router';
-import { Alert, View } from 'react-native';
+import { View } from 'react-native';
+
+import { Alert } from '@/utils/alert';
 
 import { MembershipCard } from '@/components/cards';
 import { Glass } from '@/components/Glass';
@@ -34,7 +36,6 @@ export default function ProfileScreen() {
   ];
 
   const confirmSignOut = () => {
-    if (process.env.EXPO_OS === 'web') return void signOut();
     Alert.alert('Sign out?', undefined, [
       { text: 'Cancel', style: 'cancel' },
       { text: 'Sign out', style: 'destructive', onPress: () => void signOut() },

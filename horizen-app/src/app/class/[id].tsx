@@ -3,7 +3,9 @@ import { LinearGradient } from 'expo-linear-gradient';
 import { router, useLocalSearchParams } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
 import { useState } from 'react';
-import { Alert, ScrollView, Share, StyleSheet, useWindowDimensions, View } from 'react-native';
+import { ScrollView, Share, StyleSheet, useWindowDimensions, View } from 'react-native';
+
+import { Alert } from '@/utils/alert';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { Glass } from '@/components/Glass';
@@ -45,7 +47,6 @@ export default function ClassDetailScreen() {
       }
     };
     if (!booked) return run();
-    if (process.env.EXPO_OS === 'web') return run();
     Alert.alert('Cancel booking?', `${session.name} • ${whenLabel.toLowerCase()}`, [
       { text: 'Keep', style: 'cancel' },
       { text: 'Cancel booking', style: 'destructive', onPress: run },

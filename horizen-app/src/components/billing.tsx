@@ -1,4 +1,6 @@
-import { Alert, View } from 'react-native';
+import { View } from 'react-native';
+
+import { Alert } from '@/utils/alert';
 
 import type { Invoice, InvoiceStatus, PaymentResult } from '@/data';
 import { colors, radius } from '@/theme';

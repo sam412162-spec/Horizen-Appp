@@ -1,6 +1,8 @@
 import { router } from 'expo-router';
 import { useEffect, useState } from 'react';
-import { Alert, View } from 'react-native';
+import { View } from 'react-native';
+
+import { Alert } from '@/utils/alert';
 
 import { Glass } from '@/components/Glass';
 import { Icon } from '@/components/Icon';
@@ -44,7 +46,6 @@ export default function CheckInScreen() {
   };
 
   const confirmCheckOut = () => {
-    if (process.env.EXPO_OS === 'web') return void run('out');
     Alert.alert('Check out?', 'This ends your current visit.', [
       { text: 'Stay', style: 'cancel' },
       { text: 'Check out', onPress: () => void run('out') },

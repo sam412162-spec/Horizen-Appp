@@ -1,7 +1,9 @@
 import { Image } from 'expo-image';
 import { router } from 'expo-router';
 import { useState } from 'react';
-import { Alert, TextInput, View } from 'react-native';
+import { TextInput, View } from 'react-native';
+
+import { Alert } from '@/utils/alert';
 
 import { PhotoCard } from '@/components/cards';
 import { Glass } from '@/components/Glass';

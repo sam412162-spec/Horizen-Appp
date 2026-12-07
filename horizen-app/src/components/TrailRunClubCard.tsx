@@ -1,5 +1,7 @@
 import { useState } from 'react';
-import { Alert, Linking, View, type StyleProp, type ViewStyle } from 'react-native';
+import { Linking, View, type StyleProp, type ViewStyle } from 'react-native';
+
+import { Alert } from '@/utils/alert';
 
 import { gym, trailRunClub } from '@/data';
 import { useMember } from '@/state/AppState';
@@ -36,7 +38,6 @@ export function TrailRunClubCard({ date, style }: { date: Date; style?: StylePro
   };
 
   const onCancel = () => {
-    if (process.env.EXPO_OS === 'web') return setGoing(false);
     Alert.alert('Cancel your RSVP?', `${trailRunClub.title} • ${dayLabel.toLowerCase()}`, [
       { text: 'Keep', style: 'cancel' },
       { text: 'Cancel RSVP', style: 'destructive', onPress: () => setGoing(false) },
