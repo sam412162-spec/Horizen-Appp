@@ -31,7 +31,7 @@ export const sampleMember: Member = {
 };
 
 export const sampleMembership: Membership = {
-  planName: 'Premium Monthly',
+  planName: 'Bundle Membership',
   status: process.env.EXPO_PUBLIC_MOCK_MEMBERSHIP === 'expired' ? 'expired' : 'active',
   validUntil: process.env.EXPO_PUBLIC_MOCK_MEMBERSHIP === 'expired' ? '2026-08-31' : '2027-08-31',
   checkInCode: 'HORIZEN:MEMBER:HZ-004218',
@@ -95,39 +95,218 @@ export const defaultCalorieGoal = 2000;
 /** ISO 4217 code for all sample amounts. Set EXPO_PUBLIC_CURRENCY to change it. */
 export const currency = process.env.EXPO_PUBLIC_CURRENCY ?? 'ZAR';
 
+/** Horizen's real price list (Choose Membership screen, December 2026). Amounts in cents. */
 export const plans: Plan[] = [
   {
-    id: 'basic-monthly',
-    name: 'Basic Monthly',
-    price: { amount: 45000, currency },
-    interval: 'month',
-    perks: ['Gym floor access', 'Off-peak classes'],
-  },
-  {
-    id: 'premium-monthly',
-    name: 'Premium Monthly',
-    price: { amount: 65000, currency },
-    interval: 'month',
-    perks: ['Gym floor access', 'Unlimited classes', 'Progress tracking'],
-  },
-  {
-    id: 'premium-annual',
-    name: 'Premium Annual',
-    price: { amount: 650000, currency },
+    id: 'annual-general-access',
+    name: 'Annual General Access Membership',
+    price: { amount: 1051000, currency },
     interval: 'year',
-    perks: ['Everything in Premium', '2 months free', 'Guest pass each month'],
+    category: 'membership',
+    description: 'Save over R3800 on our most popular access membership.',
+    perks: [
+      'Anytime gym access during operating hours',
+      '1 free group class per month (valued at R375)',
+      '2 free PT sessions to get you started',
+    ],
+  },
+  {
+    id: 'general-access-monthly',
+    name: 'General Access Membership - Sea Point',
+    price: { amount: 119500, currency },
+    interval: 'month',
+    category: 'membership',
+    description: 'Our most popular flexible membership.',
+    perks: ['Anytime gym access during operating hours', '3-month minimum, then cancel any time'],
+  },
+  {
+    id: 'annual-bundle',
+    name: 'Annual Bundle Membership',
+    price: { amount: 2217500, currency },
+    interval: 'year',
+    category: 'membership',
+    description: 'Save over R7700 on our highest value premium membership.',
+    perks: [
+      'Unlimited strength and mobility classes',
+      'Anytime gym floor access during operating hours',
+      'Guided classes plus self-led training',
+    ],
+  },
+  {
+    id: 'annual-class',
+    name: 'Annual Class Membership',
+    price: { amount: 1644500, currency },
+    interval: 'year',
+    category: 'membership',
+    description: 'Save over R6200 on our flagship class membership.',
+    perks: ['Unlimited group classes all year', 'One simple annual payment with auto-renewal'],
+  },
+  {
+    id: 'biannual-class',
+    name: 'Bi-Annual Class Membership (6-months)',
+    price: { amount: 923500, currency },
+    interval: 'half-year',
+    category: 'membership',
+    description: 'Unlimited group classes for 6 months, paid upfront.',
+    perks: [
+      'Unlimited group classes',
+      'Priority class access for high-demand classes',
+      'One simple payment with auto-renewal',
+    ],
+  },
+  {
+    id: 'bundle-monthly',
+    name: 'Bundle Membership',
+    price: { amount: 249500, currency },
+    interval: 'month',
+    category: 'membership',
+    description: 'Your all-access pass to unlimited classes and full gym access.',
+    perks: [
+      'Unlimited strength and mobility classes',
+      'Anytime gym floor access during operating hours',
+      'Guided classes plus self-led training',
+    ],
+  },
+  {
+    id: 'day-pass',
+    name: 'Day Pass - Sea Point',
+    price: { amount: 33500, currency },
+    interval: 'once',
+    category: 'membership',
+    perks: ['One day of gym access'],
+  },
+  {
+    id: 'holiday-pass',
+    name: 'Holiday Pass - Sea Point',
+    price: { amount: 177500, currency },
+    interval: 'once',
+    category: 'membership',
+    description: 'A one-month, fully flexible option for visitors and locals.',
+    perks: [
+      '1 month from the date of sign-up',
+      'Unlimited gym access during operating hours',
+      'Group classes at additional cost',
+      'No long-term commitment',
+    ],
+  },
+  {
+    id: 'week-pass',
+    name: 'Week Pass - Sea Point',
+    price: { amount: 97500, currency },
+    interval: 'once',
+    category: 'membership',
+    perks: ['One week of gym access'],
+  },
+  {
+    id: 'class-pack-10',
+    name: '10 Class Pack - Sea Point',
+    price: { amount: 286500, currency },
+    interval: 'once',
+    category: 'membership',
+    description: 'Perfect for those who travel often or prefer not to be tied to monthly billing.',
+    perks: ['10 sessions over 3 months', 'Any class: Strength, Mobility or RunStrong'],
+  },
+  {
+    id: 'class-pack-20',
+    name: '20 Class Pack - Sea Point',
+    price: { amount: 521500, currency },
+    interval: 'once',
+    category: 'membership',
+    description: 'Train consistently without the commitment of a monthly debit order.',
+    perks: ['20 sessions over 3 months', 'Any class: Strength, Mobility or RunStrong', 'One payment'],
+  },
+  {
+    id: 'class-pack-5',
+    name: '5-Class Pack - Sea Point',
+    price: { amount: 156500, currency },
+    interval: 'once',
+    category: 'membership',
+    perks: ['5 class sessions'],
+  },
+  {
+    id: 'biannual-general-access',
+    name: 'Biannual General Access',
+    price: { amount: 657000, currency },
+    interval: 'half-year',
+    category: 'membership',
+    perks: [],
+  },
+  {
+    id: 'class-drop-in',
+    name: 'Class drop-ins - Sea Point',
+    price: { amount: 37500, currency },
+    interval: 'once',
+    category: 'membership',
+    perks: ['One group class'],
+  },
+  {
+    id: 'quarterly-bundle',
+    name: 'Quarterly Bundle',
+    price: { amount: 658500, currency },
+    interval: 'quarter',
+    category: 'membership',
+    description: 'Discounted bundle membership, billed quarterly.',
+    perks: ['Unlimited gym visits for 3 months', 'Unlimited class bookings for 3 months'],
+  },
+  {
+    id: 'quarterly-class',
+    name: 'Quarterly Class Membership',
+    price: { amount: 510000, currency },
+    interval: 'quarter',
+    category: 'membership',
+    perks: [],
+  },
+  {
+    id: 'week-class-pass',
+    name: 'Week Class Pass - Sea Point',
+    price: { amount: 103500, currency },
+    interval: 'once',
+    category: 'membership',
+    perks: [],
+  },
+  {
+    id: 'week-bundle-pass',
+    name: 'Week Bundle Pass',
+    price: { amount: 149500, currency },
+    interval: 'once',
+    category: 'membership',
+    perks: [],
+  },
+  {
+    id: 'week-bundle-pass-gardens',
+    name: 'Week Bundle Pass - Gardens',
+    price: { amount: 149500, currency },
+    interval: 'once',
+    category: 'membership',
+    perks: [],
+  },
+  {
+    id: 'class-pass-monthly',
+    name: 'Class Pass Membership - Sea Point',
+    price: { amount: 189500, currency },
+    interval: 'month',
+    category: 'membership',
+    perks: [],
+  },
+  {
+    id: 'pt-only-access',
+    name: 'PT Only Access',
+    price: { amount: 55000, currency },
+    interval: 'month',
+    category: 'personal-training',
+    perks: [],
   },
 ];
 
-export const currentPlanId = 'premium-monthly';
+export const currentPlanId = 'bundle-monthly';
 
 export const paymentMethod: PaymentMethod = { type: 'card', label: 'Visa •••• 4242' };
 
 /** Invoices as [id, description, monthsAgo, status]. The newest one is unpaid. */
 export const seededInvoices: [string, string, number, 'paid' | 'due'][] = [
-  ['inv-1003', 'Premium Monthly', 0, 'due'],
-  ['inv-1002', 'Premium Monthly', 1, 'paid'],
-  ['inv-1001', 'Premium Monthly', 2, 'paid'],
+  ['inv-1003', 'Bundle Membership', 0, 'due'],
+  ['inv-1002', 'Bundle Membership', 1, 'paid'],
+  ['inv-1001', 'Bundle Membership', 2, 'paid'],
 ];
 
 // ─── Visits ─────────────────────────────────────────────────────────────────

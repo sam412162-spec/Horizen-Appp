@@ -1,5 +1,6 @@
 import type { BookingFilter, ClassSession, GymService, Invoice, Member, Visit } from '../types';
 import { addDays, startOfDay, toDateKey } from '../../utils/date';
+import { intervalMonths } from '../../utils/money';
 import {
   coaches,
   currency,
@@ -309,7 +310,10 @@ export function createMockGymService(): GymService {
       const now = new Date();
       return {
         plan,
-        nextPaymentAt: toDateKey(new Date(now.getFullYear(), now.getMonth() + 1, 1)),
+        nextPaymentAt: (() => {
+          const months = intervalMonths(plan.interval);
+          return months ? toDateKey(new Date(now.getFullYear(), now.getMonth() + months, 1)) : undefined;
+        })(),
         balance: { amount: unpaid.reduce((sum, i) => sum + i.amount.amount, 0), currency },
         paymentMethod,
       };

@@ -129,11 +129,20 @@ export interface Money {
   currency: string;
 }
 
+/** How often a plan is paid. 'once' is a single payment (passes and class packs). */
+export type PlanInterval = 'month' | 'quarter' | 'half-year' | 'year' | 'once';
+
+/** Groups on the Plans screen, in the gym's own order. */
+export type PlanCategory = 'membership' | 'personal-training';
+
 export interface Plan {
   id: string;
   name: string;
   price: Money;
-  interval: 'month' | 'year';
+  interval: PlanInterval;
+  category: PlanCategory;
+  /** Short intro shown under the price. */
+  description?: string;
   perks: string[];
 }
 

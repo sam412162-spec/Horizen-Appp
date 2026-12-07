@@ -23,7 +23,7 @@ import { useAsync } from '@/state/useAsync';
 import { usePayment } from '@/state/usePayment';
 import { colors } from '@/theme';
 import { formatLongDate } from '@/utils/date';
-import { formatMoney } from '@/utils/money';
+import { formatInterval, formatMoney } from '@/utils/money';
 
 export default function BillingScreen() {
   const member = useMember();
@@ -67,7 +67,7 @@ export default function BillingScreen() {
                   {billing.plan.name}
                 </Txt>
                 <Txt weight="medium" size={12.5} color={colors.onDarkLabel} style={{ marginTop: 3 }}>
-                  {formatMoney(billing.plan.price)} / {billing.plan.interval}
+                  {formatMoney(billing.plan.price)} {formatInterval(billing.plan.interval)}
                 </Txt>
               </View>
               <StatusPill active={membership.status === 'active'} />
