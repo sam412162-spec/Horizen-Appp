@@ -6,13 +6,14 @@
 export const gymInfo = {
   name: 'Horizen',
   /** e.g. '+27 21 123 4567' */
-  phone: null as string | null,
+  phone: '066 216 7716' as string | null,
   /** WhatsApp number in international format without '+', e.g. '27821234567' */
   whatsapp: null as string | null,
   /** e.g. 'hello@horizen.co.za' */
-  email: null as string | null,
+  email: 'nandi@horizengym.com' as string | null,
+  website: 'https://www.horizengym.com' as string | null,
   clubs: [
-    { name: 'Sea Point', address: null as string | null },
+    { name: 'Sea Point', address: '126 Main Road, Sea Point, Cape Town, 8060' as string | null },
     { name: 'Gardens', address: null as string | null },
   ],
 };

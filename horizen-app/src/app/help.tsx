@@ -32,7 +32,7 @@ export default function HelpScreen() {
       icon: 'phone',
       label: 'Call us',
       detail: gymInfo.phone,
-      onPress: () => Linking.openURL(`tel:${gymInfo.phone!.replace(/\s/g, '')}`),
+      onPress: () => Linking.openURL(`tel:+27${gymInfo.phone!.replace(/\s/g, '').replace(/^0/, '')}`),
     });
   if (gymInfo.email)
     contacts.push({
@@ -40,6 +40,13 @@ export default function HelpScreen() {
       label: 'Email',
       detail: gymInfo.email,
       onPress: () => Linking.openURL(`mailto:${gymInfo.email}`),
+    });
+  if (gymInfo.website)
+    contacts.push({
+      icon: 'globe',
+      label: 'Website',
+      detail: gymInfo.website.replace(/^https?:\/\//, ''),
+      onPress: () => Linking.openURL(gymInfo.website!),
     });
 
   return (
@@ -94,17 +101,39 @@ export default function HelpScreen() {
       </Txt>
       <View style={{ marginTop: 10, flexDirection: 'row', gap: 10 }}>
         {gymInfo.clubs.map((c) => (
-          <Glass key={c.name} elevated="soft" rounded={20} style={{ flex: 1, padding: 16, gap: 6 }}>
-            <Icon name="pin" size={16} />
-            <Txt weight="extrabold" size={14}>
-              {c.name}
-            </Txt>
-            {c.address && (
-              <Txt weight="semibold" size={12} color={colors.muted}>
-                {c.address}
+          <Touchable
+            key={c.name}
+            disabled={!c.address}
+            onPress={() =>
+              Linking.openURL(
+                `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`Horizen Gym ${c.address}`)}`,
+              )
+            }
+            accessibilityRole={c.address ? 'link' : undefined}
+            accessibilityLabel={c.address ? `${c.name}, ${c.address}. Open in maps` : c.name}
+            style={{ flex: 1 }}
+          >
+            <Glass elevated="soft" rounded={20} style={{ flex: 1, padding: 16, gap: 6 }}>
+              <Icon name="pin" size={16} />
+              <Txt weight="extrabold" size={14}>
+                {c.name}
               </Txt>
-            )}
-          </Glass>
+              {c.address ? (
+                <>
+                  <Txt weight="semibold" size={12} color={colors.muted}>
+                    {c.address}
+                  </Txt>
+                  <Txt weight="extrabold" size={11.5} color={colors.roseDeep}>
+                    Open in maps
+                  </Txt>
+                </>
+              ) : (
+                <Txt weight="semibold" size={12} color={colors.faint}>
+                  Address to follow
+                </Txt>
+              )}
+            </Glass>
+          </Touchable>
         ))}
       </View>
 
