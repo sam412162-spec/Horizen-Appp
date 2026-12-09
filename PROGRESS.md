@@ -71,7 +71,9 @@ Needs the real backend or the App Store version:
 - Friday at Sea Point: Horizen Strong (Upper) at 05:30 (Demi), 06:30 (Matthew), 07:30 (Chad) and 17:00 (Ntsika).
 - Saturday at Sea Point: Horizen Full-Body Strength at 08:00 and Horizen Mobility Class at 09:15, both with Maria.
 - All are 60 minutes. Added coach Chad Hellestoe.
-- Still needed: Monday's classes, Gardens on Friday and Saturday (if any), and the 18:00 Wednesday and Thursday classes.
+- Friday at Gardens: Horizen Strong (Upper) at 06:00 (Connor), Horizen Full-Body Conditioning at 18:00 (De Villiers).
+- Saturday at Gardens: Horizen Full-Body Strength at 08:00 (Hayden), Horizen Mobility Class at 09:00 (Jayde).
+- Still needed: Monday's classes and the 18:00 Wednesday and Thursday classes.
 
 ## Coach profiles (9 December 2026)
 - Jayde Scagell, Hayden Byrne and De Villiers Visser now have their photo, roles, club, bio and highlights. Connor Andrew has his photo, roles and club (no bio yet).
