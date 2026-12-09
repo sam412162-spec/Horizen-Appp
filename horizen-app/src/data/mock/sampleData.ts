@@ -23,6 +23,7 @@ export const photos = {
 /** Coach headshots. Add a coach's photo here, then set `photo` on them below. */
 const coachPhotos = {
   jayde: require('../../../assets/images/coaches/jayde.jpg'),
+  hayden: require('../../../assets/images/coaches/hayden.jpg'),
 };
 
 export const sampleMember: Member = {
@@ -69,7 +70,21 @@ export const coaches: Record<string, Coach> = {
   devilliers: { id: 'devilliers', firstName: 'De Villiers', fullName: 'De Villiers Visser', title: 'Coach' },
   gideon: { id: 'gideon', firstName: 'Gideon', fullName: 'Gideon Cohen', title: 'Coach' },
   maeve: { id: 'maeve', firstName: 'Maeve', fullName: "Maeve O'Brien", title: 'Coach' },
-  hayden: { id: 'hayden', firstName: 'Hayden', fullName: 'Hayden Byrne', title: 'Coach' },
+  hayden: {
+    id: 'hayden',
+    firstName: 'Hayden',
+    fullName: 'Hayden Byrne',
+    title: 'Personal trainer · Group-class instructor',
+    photo: coachPhotos.hayden,
+    roles: ['Personal trainer', 'Group-class instructor'],
+    club: 'Gardens',
+    bio: 'Hayden is a strength & conditioning coach who aims to help people train with purpose and improve performance and long-term health. Hayden takes an individualised approach to your training.',
+    highlights: [
+      'Combines evidence-based training and practical experience to build a programme that works for you',
+      '10+ years of experience in competitive sport',
+      'Specialises in strength & conditioning, injury rehabilitation, and general training',
+    ],
+  },
   maria: { id: 'maria', firstName: 'Maria', fullName: 'Maria Jacobs', title: 'Coach' },
 };
 
