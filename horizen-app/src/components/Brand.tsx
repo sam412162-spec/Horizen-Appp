@@ -2,7 +2,7 @@ import { Image } from 'expo-image';
 import { View } from 'react-native';
 import Svg, { Circle, Path } from 'react-native-svg';
 
-import { colors } from '@/theme';
+import { brandColors, colors, isDark } from '@/theme';
 import { Txt } from './Txt';
 
 const wordmark = require('../../assets/images/logo-wordmark.png');
@@ -15,13 +15,14 @@ export function Wordmark({ width }: { width: number }) {
       source={wordmark}
       style={{ width, height: width / WORDMARK_RATIO }}
       contentFit="contain"
+      tintColor={isDark() ? colors.ink : undefined}
       accessibilityLabel="Horizen Gym"
     />
   );
 }
 
 /** The O-with-two-waves mark. */
-export function WaveMark({ size = 26, color = colors.cream }: { size?: number; color?: string }) {
+export function WaveMark({ size = 26, color = brandColors.cream }: { size?: number; color?: string }) {
   return (
     <Svg width={size} height={size} viewBox="0 0 24 24" fill="none">
       <Circle cx={12} cy={12} r={10} stroke={color} strokeWidth={2.6} />
@@ -49,13 +50,13 @@ export function LightLockup() {
       accessible
       accessibilityLabel="Horizen"
     >
-      <Txt weight="extrabold" size={32} tracking={11} color={colors.cream}>
+      <Txt weight="extrabold" size={32} tracking={11} color={brandColors.cream}>
         H
       </Txt>
       <View style={{ marginLeft: 1, marginRight: 9 }}>
         <WaveMark size={26} />
       </View>
-      <Txt weight="extrabold" size={32} tracking={11} color={colors.cream}>
+      <Txt weight="extrabold" size={32} tracking={11} color={brandColors.cream}>
         RIZEN
       </Txt>
     </View>

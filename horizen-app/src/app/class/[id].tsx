@@ -15,7 +15,7 @@ import { CtaButton, IconButton, Loading, tapFeedback, Touchable } from '@/compon
 import { gym, type Coach } from '@/data';
 import { useApp } from '@/state/AppState';
 import { useAsync } from '@/state/useAsync';
-import { colors, radius } from '@/theme';
+import { brandColors as colors, radius } from '@/theme';
 import { formatTime, relativeDayLabel } from '@/utils/date';
 
 export default function ClassDetailScreen() {

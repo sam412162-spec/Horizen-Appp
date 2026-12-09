@@ -7,10 +7,12 @@ import { Stack } from 'expo-router';
 import * as SplashScreen from 'expo-splash-screen';
 import { StatusBar } from 'expo-status-bar';
 import { useEffect } from 'react';
+import { useColorScheme } from 'react-native';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 
 import { AppProvider, useApp } from '@/state/AppState';
-import { brand, colors } from '@/theme';
+import { usePreferences } from '@/state/preferences';
+import { applyScheme, brand, colors } from '@/theme';
 
 SplashScreen.preventAutoHideAsync().catch(() => {});
 
@@ -22,6 +24,11 @@ export default function RootLayout() {
     Manrope_800ExtraBold,
   });
   const ready = fontsLoaded || !!fontError;
+  const { theme } = usePreferences();
+  const phoneScheme = useColorScheme();
+  const scheme = theme === 'system' ? (phoneScheme === 'dark' ? 'dark' : 'light') : theme;
+  // Switch the palette before anything renders with it.
+  applyScheme(scheme);
 
   // The splash screen stays up until fonts are loaded and the saved session is checked (see RootStack).
   if (!ready) return null;
@@ -29,8 +36,9 @@ export default function RootLayout() {
   return (
     <SafeAreaProvider>
       <AppProvider>
-        <StatusBar style="dark" />
-        <RootStack />
+        <StatusBar style={scheme === 'dark' ? 'light' : 'dark'} />
+        {/* Re-created on a theme change so every screen redraws in the new colours. */}
+        <RootStack key={scheme} />
       </AppProvider>
     </SafeAreaProvider>
   );

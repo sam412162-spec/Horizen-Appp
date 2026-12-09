@@ -18,7 +18,7 @@ import {
 import { gym, trailRunClub, type ClassSession } from '@/data';
 import { useApp } from '@/state/AppState';
 import { useAsync } from '@/state/useAsync';
-import { colors } from '@/theme';
+import { colors, edge } from '@/theme';
 import { addDays, dayShort, startOfDay } from '@/utils/date';
 
 /** A full week, so every day of the weekly timetable (and Saturday's run club) is reachable. */
@@ -82,7 +82,7 @@ export default function ClassesScreen() {
                 borderRadius: 18, borderCurve: 'continuous',
                 borderWidth: 1,
                 borderColor: active ? colors.inkSoft : colors.glassBorderStrong,
-                backgroundColor: active ? colors.inkSoft : 'rgba(255,255,255,0.5)',
+                backgroundColor: active ? colors.inkSoft : edge.soft,
                 paddingVertical: 13,
                 alignItems: 'center',
                 gap: 5,

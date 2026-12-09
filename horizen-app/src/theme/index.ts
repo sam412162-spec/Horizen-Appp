@@ -1,3 +1,5 @@
+import type { StyleSheet } from 'react-native';
+
 // Design tokens. Layout and glass styling come from "Horizen App v2";
 // the palette is the "More than movement" brand: terracotta, sand and ink.
 
@@ -9,7 +11,7 @@ export const brand = {
   ink: '#17120F',
 } as const;
 
-export const colors = {
+const lightColors = {
   ink: brand.ink,
   inkSoft: 'rgba(23,18,15,0.9)',
   inkGlass: 'rgba(23,17,14,0.88)',
@@ -48,7 +50,100 @@ export const colors = {
   bgTop: brand.terracotta,
   bgMid: brand.terracotta,
   bgBottom: brand.terracotta,
-} as const;
+};
+
+export type Palette = { [K in keyof typeof lightColors]: string };
+export type ColorScheme = 'light' | 'dark';
+
+/**
+ * Dark mode: the same token names, so every screen switches without changes.
+ * Roles flip: "ink" (text) becomes light and "cream" becomes dark, so emphasised
+ * "dark" cards turn into light cards on the dark canvas.
+ */
+const darkColors: Palette = {
+  ink: '#F3E9E2',
+  inkSoft: 'rgba(243,233,226,0.9)',
+  inkGlass: 'rgba(243,233,226,0.92)',
+  cream: '#1C1512',
+  pink: '#8A5238',
+  pinkSoft: 'rgba(170,113,85,0.45)',
+  pinkTile: 'rgba(198,173,157,0.14)',
+  pinkButton: 'rgba(60,45,38,0.95)',
+  rose: '#C98463',
+  roseDeep: '#E0A98D',
+  alert: '#E8826A',
+  alertBorder: '#C8735A',
+  expired: '#E08F72',
+
+  muted: '#CDB9AC',
+  mutedDeep: '#DCCABD',
+  faint: '#A8917F',
+  label: '#BBA392',
+  inactive: '#9C8576',
+  chipText: '#E2D2C6',
+  chevron: '#A8917F',
+
+  onDarkMuted: '#4A3226',
+  onDarkFaint: '#6E5244',
+  onDarkLabel: '#5E4436',
+
+  glass: 'rgba(52,40,34,0.62)',
+  glassStrong: 'rgba(40,31,26,0.72)',
+  glassInput: 'rgba(58,45,38,0.8)',
+  glassBorder: 'rgba(255,240,230,0.1)',
+  glassBorderStrong: 'rgba(255,240,230,0.16)',
+  hairline: 'rgba(255,240,230,0.12)',
+
+  bgTop: '#140F0D',
+  bgMid: '#140F0D',
+  bgBottom: '#140F0D',
+};
+
+/**
+ * The current palette. Read it during render (not at module load) so the
+ * screens pick up a theme change: the root layout re-renders everything after
+ * applyScheme().
+ */
+export const colors: Palette = { ...lightColors };
+
+/** The light palette, fixed. For screens that are always dark (photo headers), whatever the theme. */
+export const brandColors: Readonly<Palette> = lightColors;
+
+let currentScheme: ColorScheme = 'light';
+
+export function applyScheme(scheme: ColorScheme) {
+  if (scheme === currentScheme) return;
+  currentScheme = scheme;
+  Object.assign(colors, scheme === 'dark' ? darkColors : lightColors);
+}
+
+export function isDark() {
+  return currentScheme === 'dark';
+}
+
+/** Colours that differ by scheme but have no token of their own (dividers, light edges). */
+export const edge = {
+  get divider() {
+    return isDark() ? 'rgba(255,240,230,0.08)' : 'rgba(255,255,255,0.5)';
+  },
+  get highlight() {
+    return isDark() ? 'rgba(255,240,230,0.14)' : 'rgba(255,255,255,0.75)';
+  },
+  /** Light translucent fill for chips and small tiles. */
+  get soft() {
+    return isDark() ? 'rgba(255,240,230,0.07)' : 'rgba(255,255,255,0.5)';
+  },
+};
+
+/**
+ * StyleSheet.create() fixes colours when the file loads. Wrap a style factory in
+ * themedStyles() instead: each style is rebuilt from the current palette when read.
+ */
+type Styles = Parameters<typeof StyleSheet.create>[0];
+
+export function themedStyles<T extends Styles>(factory: () => T & Styles): Readonly<T> {
+  return new Proxy({} as T, { get: (_, key) => factory()[key as keyof T] });
+}
 
 export const radius = {
   sm: 14,

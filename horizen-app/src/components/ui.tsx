@@ -3,7 +3,6 @@ import { router } from 'expo-router';
 import type { ReactNode } from 'react';
 import {
   ActivityIndicator,
-  
   Pressable,
   ScrollView,
   StyleSheet,
@@ -14,7 +13,8 @@ import {
 } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
-import { colors, radius, space } from '@/theme';
+import { trackTabBarScroll } from '@/state/tabBar';
+import { colors, edge, radius, space } from '@/theme';
 import { AmbientBackground } from './AmbientBackground';
 import { Glass } from './Glass';
 import { Icon, type IconName } from './Icon';
@@ -192,7 +192,7 @@ export function PillToggle({
         borderRadius: radius.pill,
         borderWidth: 1,
         borderColor: active ? colors.inkSoft : colors.glassBorderStrong,
-        backgroundColor: active ? colors.inkSoft : 'rgba(255,255,255,0.5)',
+        backgroundColor: active ? colors.inkSoft : edge.soft,
         paddingHorizontal: padH,
         paddingVertical: padV,
       }}
@@ -273,6 +273,8 @@ export function Screen({
         ]}
         showsVerticalScrollIndicator={false}
         keyboardShouldPersistTaps="handled"
+        onScroll={withTabBar ? (e) => trackTabBarScroll(e.nativeEvent.contentOffset.y) : undefined}
+        scrollEventThrottle={16}
       >
         {children}
       </ScrollView>
@@ -368,7 +370,8 @@ const styles = StyleSheet.create({
     width: '100%',
     paddingVertical: 17,
     paddingHorizontal: 24,
-    borderRadius: radius.lg, borderCurve: 'continuous',
+    borderRadius: radius.lg,
+    borderCurve: 'continuous',
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',

@@ -2,7 +2,7 @@ import { Image } from 'expo-image';
 import { View } from 'react-native';
 
 import type { ClassSession } from '@/data';
-import { colors, radius } from '@/theme';
+import { colors, edge, radius } from '@/theme';
 import { dayShort, formatTime } from '@/utils/date';
 import { Glass } from './Glass';
 import { Icon } from './Icon';
@@ -97,7 +97,7 @@ export function ClassRow({
             borderRadius: 12,
             borderCurve: 'continuous',
             borderWidth: 1,
-            borderColor: 'rgba(255,255,255,0.5)',
+            borderColor: edge.divider,
             backgroundColor: bookmarked ? 'rgba(198,173,157,0.95)' : 'rgba(255,255,255,0.35)',
             alignItems: 'center',
             justifyContent: 'center',

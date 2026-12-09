@@ -12,7 +12,7 @@ import { IconButton, Loading, Screen, Touchable } from '@/components/ui';
 import { gym } from '@/data';
 import { useApp, useMember } from '@/state/AppState';
 import { useAsync } from '@/state/useAsync';
-import { colors } from '@/theme';
+import { colors, edge } from '@/theme';
 import { formatNumber } from '@/utils/date';
 
 type MenuItem = { icon: IconName; name: string; href?: Href; detail?: string };
@@ -94,7 +94,7 @@ export default function ProfileScreen() {
               paddingVertical: 15,
               minHeight: 44,
               borderBottomWidth: i === menu.length - 1 ? 0 : 1,
-              borderBottomColor: 'rgba(255,255,255,0.5)',
+              borderBottomColor: edge.divider,
             }}
           >
             <View

@@ -18,7 +18,7 @@ import { Icon, type IconName } from '@/components/Icon';
 import { Txt } from '@/components/Txt';
 import { CtaButton, IconButton, Touchable } from '@/components/ui';
 import { photos } from '@/data/mock/sampleData';
-import { colors, radius, shadow } from '@/theme';
+import { colors, radius, shadow, themedStyles } from '@/theme';
 
 const SLIDES: { key: string; title: string; body: string; icon: IconName; photo: number }[] = [
   {
@@ -116,7 +116,7 @@ export default function OnboardingScreen() {
   );
 }
 
-const styles = StyleSheet.create({
+const styles = themedStyles(() => ({
   topBar: {
     paddingHorizontal: 28,
     flexDirection: 'row',
@@ -125,7 +125,8 @@ const styles = StyleSheet.create({
   },
   hero: {
     height: 300,
-    borderRadius: radius.panel, borderCurve: 'continuous',
+    borderRadius: radius.panel,
+    borderCurve: 'continuous',
     overflow: 'hidden',
     backgroundColor: '#161211',
     borderWidth: 1,
@@ -137,4 +138,4 @@ const styles = StyleSheet.create({
   dots: { flexDirection: 'row', gap: 6, justifyContent: 'center', marginBottom: 22 },
   dot: { width: 7, height: 7, borderRadius: 4, backgroundColor: 'rgba(23,18,15,0.18)' },
   dotActive: { width: 22, backgroundColor: colors.ink },
-});
+}));

@@ -1,6 +1,6 @@
 import { router } from 'expo-router';
 import { useState } from 'react';
-import { KeyboardAvoidingView, ScrollView, StyleSheet, TextInput, View } from 'react-native';
+import { KeyboardAvoidingView, ScrollView, TextInput, View } from 'react-native';
 
 import { Alert } from '@/utils/alert';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
@@ -13,7 +13,7 @@ import { Icon } from '@/components/Icon';
 import { Txt } from '@/components/Txt';
 import { CtaButton, IconButton, Touchable } from '@/components/ui';
 import { useApp } from '@/state/AppState';
-import { colors, fonts, radius, shadow } from '@/theme';
+import { colors, fonts, radius, shadow, themedStyles } from '@/theme';
 
 export default function LoginScreen() {
   const insets = useSafeAreaInsets();
@@ -235,7 +235,7 @@ function GoogleG() {
   );
 }
 
-const styles = StyleSheet.create({
+const styles = themedStyles(() => ({
   field: { paddingVertical: 12, paddingHorizontal: 17, gap: 3 },
   input: {
     fontFamily: fonts.bold,
@@ -254,4 +254,4 @@ const styles = StyleSheet.create({
     gap: 10,
     ...shadow.soft,
   },
-});
+}));

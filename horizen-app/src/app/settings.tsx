@@ -6,11 +6,14 @@ import { Glass } from '@/components/Glass';
 import { Icon, type IconName } from '@/components/Icon';
 import { Txt } from '@/components/Txt';
 import { PillToggle, Screen, ScreenHeader, Touchable } from '@/components/ui';
-import { setPreference, usePreferences } from '@/state/preferences';
-import { colors } from '@/theme';
+import { setPreference, usePreferences, type ThemeChoice } from '@/state/preferences';
+import { colors, edge } from '@/theme';
 import { Alert } from '@/utils/alert';
 
 const comingSoon = (what: string, message = 'This is coming soon.') => Alert.alert(what, message);
+
+/** "System" follows the phone's light/dark setting. */
+const themeLabels: Record<ThemeChoice, string> = { light: 'Light', dark: 'Dark', system: 'System' };
 
 const appVersion = Constants.expoConfig?.version ?? '1.0.0';
 
@@ -38,16 +41,18 @@ export default function SettingsScreen() {
     {
       icon: 'moon',
       name: 'Theme Mode',
-      value: 'Light',
+      value: themeLabels[prefs.theme],
       onPress: () => toggle('Theme Mode'),
       options: (
         <Options>
-          <PillToggle label="Light" active onPress={() => {}} />
-          <PillToggle
-            label="Dark"
-            active={false}
-            onPress={() => comingSoon('Dark mode', 'Dark mode is coming soon.')}
-          />
+          {(Object.keys(themeLabels) as ThemeChoice[]).map((v) => (
+            <PillToggle
+              key={v}
+              label={themeLabels[v]}
+              active={prefs.theme === v}
+              onPress={() => setPreference('theme', v)}
+            />
+          ))}
         </Options>
       ),
     },
@@ -123,7 +128,7 @@ function Section({ title, rows, open }: { title?: string; rows: Row[]; open: str
             key={r.name}
             style={{
               borderBottomWidth: i === rows.length - 1 ? 0 : 1,
-              borderBottomColor: 'rgba(255,255,255,0.5)',
+              borderBottomColor: edge.divider,
             }}
           >
             <SettingsRow row={r} expanded={open === r.name} />
