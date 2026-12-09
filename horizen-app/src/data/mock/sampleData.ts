@@ -89,7 +89,14 @@ export const coaches: Record<string, Coach> = {
     highlights: ['Strength & Conditioning', 'Strength Endurance', 'Sport-Specific Performance', 'Athletic Development'],
   },
   gideon: { id: 'gideon', firstName: 'Gideon', fullName: 'Gideon Cohen', title: 'Coach' },
-  maeve: { id: 'maeve', firstName: 'Maeve', fullName: "Maeve O'Brien", title: 'Coach' },
+  maeve: {
+    id: 'maeve',
+    firstName: 'Maeve',
+    fullName: 'Maeve O’Brien',
+    title: 'Group-class instructor',
+    roles: ['Group-class instructor'],
+    club: 'Gardens',
+  },
   hayden: {
     id: 'hayden',
     firstName: 'Hayden',
