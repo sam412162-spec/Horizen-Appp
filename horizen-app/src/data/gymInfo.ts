@@ -1,24 +1,49 @@
 /**
- * Horizen's contact details, shown on Help & support. Fill these in and the
- * matching buttons appear; while a value is null its button is hidden (the
- * in-app message form always works).
+ * Horizen's contact details, shown on Help & support. Each club card shows a
+ * button for every detail filled in here (directions, call, WhatsApp, email).
  */
+export interface Club {
+  name: string;
+  address: string;
+  /** As people dial it, e.g. '066 216 7716' or '+27 50 204 1417'. */
+  phone?: string;
+  /** Number that answers on WhatsApp, in the same format as phone. */
+  whatsapp?: string;
+  email?: string;
+}
+
 export const gymInfo = {
   name: 'Horizen',
-  /** e.g. '+27 21 123 4567' */
-  phone: '066 216 7716' as string | null,
-  /** WhatsApp number in international format without '+', e.g. '27821234567' */
-  whatsapp: null as string | null,
-  /** e.g. 'hello@horizen.co.za' */
-  email: 'nandi@horizengym.com' as string | null,
   website: 'https://www.horizengym.com' as string | null,
   clubs: [
-    { name: 'Sea Point', address: '126 Main Road, Sea Point, Cape Town, 8060' as string | null },
-    { name: 'Gardens', address: null as string | null },
-  ],
+    {
+      name: 'Sea Point',
+      address: '126 Main Road, Sea Point, Cape Town, 8060',
+      phone: '066 216 7716',
+      whatsapp: '066 216 7716',
+      email: 'nandi@horizengym.com',
+    },
+    {
+      name: 'Gardens',
+      address: '8 Vrede Street, Gardens, Cape Town',
+      phone: '+27 50 204 1417',
+      whatsapp: '+27 50 204 1417',
+      email: 'gardens@horizengym.com',
+    },
+  ] as Club[],
 };
 
+/** '066 216 7716' or '+27 66 216 7716' → '27662167716' (for tel: and wa.me links). */
+export function internationalNumber(n: string) {
+  const digits = n.replace(/\D/g, '');
+  return digits.startsWith('0') ? `27${digits.slice(1)}` : digits;
+}
+
 export const faqs: { q: string; a: string }[] = [
+  {
+    q: 'Where are the clubs?',
+    a: 'Sea Point: 126 Main Road. Gardens: 8 Vrede Street. Tap “Directions” on a club above to open it in maps.',
+  },
   {
     q: 'How do I check in?',
     a: 'Open Home and tap Check-in. Show the QR code at the front desk, or tap “Check in” on that page when you arrive.',

@@ -16,7 +16,7 @@ An automated check tapped all 186 buttons and links on every screen, in light an
 
 Left for Horizen to supply:
 - The WhatsApp group link.
-- The Gardens club address, and a WhatsApp number if there is one, in `horizen-app/src/data/gymInfo.ts`. The phone, email, website and Sea Point address are in.
+- Club contact details are in `horizen-app/src/data/gymInfo.ts`. WhatsApp uses each club's phone number: confirm both numbers are on WhatsApp.
 - The final Terms and Privacy wording, in `src/data/legal.ts`.
 
 Needs the real backend or the App Store version:

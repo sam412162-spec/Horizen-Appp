@@ -6,7 +6,7 @@ import { Glass } from '@/components/Glass';
 import { Icon, type IconName } from '@/components/Icon';
 import { Txt } from '@/components/Txt';
 import { Screen, ScreenHeader, Touchable } from '@/components/ui';
-import { faqs, gymInfo } from '@/data/gymInfo';
+import { faqs, gymInfo, internationalNumber, type Club } from '@/data/gymInfo';
 import { colors, edge } from '@/theme';
 
 export default function HelpScreen() {
@@ -20,27 +20,6 @@ export default function HelpScreen() {
       onPress: () => router.push('/feedback'),
     },
   ];
-  if (gymInfo.whatsapp)
-    contacts.push({
-      icon: 'message',
-      label: 'WhatsApp',
-      detail: 'Chat with the front desk',
-      onPress: () => Linking.openURL(`https://wa.me/${gymInfo.whatsapp}`),
-    });
-  if (gymInfo.phone)
-    contacts.push({
-      icon: 'phone',
-      label: 'Call us',
-      detail: gymInfo.phone,
-      onPress: () => Linking.openURL(`tel:+27${gymInfo.phone!.replace(/\s/g, '').replace(/^0/, '')}`),
-    });
-  if (gymInfo.email)
-    contacts.push({
-      icon: 'mail',
-      label: 'Email',
-      detail: gymInfo.email,
-      onPress: () => Linking.openURL(`mailto:${gymInfo.email}`),
-    });
   if (gymInfo.website)
     contacts.push({
       icon: 'globe',
@@ -99,41 +78,9 @@ export default function HelpScreen() {
       <Txt weight="extrabold" size={10.5} tracking={2} color={colors.muted} style={{ marginTop: 26 }}>
         OUR CLUBS
       </Txt>
-      <View style={{ marginTop: 10, flexDirection: 'row', gap: 10 }}>
+      <View style={{ marginTop: 10, gap: 10 }}>
         {gymInfo.clubs.map((c) => (
-          <Touchable
-            key={c.name}
-            disabled={!c.address}
-            onPress={() =>
-              Linking.openURL(
-                `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`Horizen Gym ${c.address}`)}`,
-              )
-            }
-            accessibilityRole={c.address ? 'link' : undefined}
-            accessibilityLabel={c.address ? `${c.name}, ${c.address}. Open in maps` : c.name}
-            style={{ flex: 1 }}
-          >
-            <Glass elevated="soft" rounded={20} style={{ flex: 1, padding: 16, gap: 6 }}>
-              <Icon name="pin" size={16} />
-              <Txt weight="extrabold" size={14}>
-                {c.name}
-              </Txt>
-              {c.address ? (
-                <>
-                  <Txt weight="semibold" size={12} color={colors.muted}>
-                    {c.address}
-                  </Txt>
-                  <Txt weight="extrabold" size={11.5} color={colors.roseDeep}>
-                    Open in maps
-                  </Txt>
-                </>
-              ) : (
-                <Txt weight="semibold" size={12} color={colors.faint}>
-                  Address to follow
-                </Txt>
-              )}
-            </Glass>
-          </Touchable>
+          <ClubCard key={c.name} club={c} />
         ))}
       </View>
 
@@ -174,5 +121,59 @@ export default function HelpScreen() {
         })}
       </Glass>
     </Screen>
+  );
+}
+
+function ClubCard({ club }: { club: Club }) {
+  const actions: { icon: IconName; label: string; url: string }[] = [
+    {
+      icon: 'pin',
+      label: 'Directions',
+      url: `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(`Horizen Gym, ${club.address}`)}`,
+    },
+  ];
+  if (club.phone) actions.push({ icon: 'phone', label: 'Call', url: `tel:+${internationalNumber(club.phone)}` });
+  if (club.whatsapp)
+    actions.push({ icon: 'message', label: 'WhatsApp', url: `https://wa.me/${internationalNumber(club.whatsapp)}` });
+  if (club.email) actions.push({ icon: 'mail', label: 'Email', url: `mailto:${club.email}` });
+
+  return (
+    <Glass elevated="soft" rounded={22} style={{ padding: 18 }}>
+      <Txt weight="extrabold" size={16} accessibilityRole="header">
+        Horizen {club.name}
+      </Txt>
+      <Txt weight="semibold" size={12.5} color={colors.muted} style={{ marginTop: 4 }} selectable>
+        {club.address}
+      </Txt>
+      {(club.phone || club.email) && (
+        <Txt weight="semibold" size={12.5} color={colors.muted} style={{ marginTop: 2 }} selectable>
+          {[club.phone, club.email].filter(Boolean).join('  ·  ')}
+        </Txt>
+      )}
+      <View style={{ flexDirection: 'row', gap: 8, marginTop: 14 }}>
+        {actions.map((a) => (
+          <Touchable
+            key={a.label}
+            onPress={() => Linking.openURL(a.url)}
+            accessibilityRole="link"
+            accessibilityLabel={`${a.label}, Horizen ${club.name}`}
+            style={{
+              flex: 1,
+              alignItems: 'center',
+              gap: 6,
+              paddingVertical: 11,
+              borderRadius: 16,
+              borderCurve: 'continuous',
+              backgroundColor: colors.pinkTile,
+            }}
+          >
+            <Icon name={a.icon} size={16} />
+            <Txt weight="extrabold" size={11}>
+              {a.label}
+            </Txt>
+          </Touchable>
+        ))}
+      </View>
+    </Glass>
   );
 }
