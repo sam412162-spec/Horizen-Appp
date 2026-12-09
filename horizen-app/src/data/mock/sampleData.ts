@@ -27,6 +27,9 @@ const coachPhotos = {
   devilliers: require('../../../assets/images/coaches/devilliers.jpg'),
   connor: require('../../../assets/images/coaches/connor.jpg'),
   maeve: require('../../../assets/images/coaches/maeve.jpg'),
+  tavia: require('../../../assets/images/coaches/tavia.jpg'),
+  demi: require('../../../assets/images/coaches/demi.jpg'),
+  chad: require('../../../assets/images/coaches/chad.jpg'),
 };
 
 export const sampleMember: Member = {
@@ -59,7 +62,22 @@ export const coaches: Record<string, Coach> = {
     club: 'Gardens',
   },
   ntsika: { id: 'ntsika', firstName: 'Ntsika', fullName: 'Ntsika Nqebe', title: 'Coach' },
-  tavia: { id: 'tavia', firstName: 'Tavia', fullName: 'Tavia Quarmby', title: 'Coach' },
+  tavia: {
+    id: 'tavia',
+    firstName: 'Tavia',
+    fullName: 'Tavia Quarmby',
+    title: 'Group-class instructor',
+    photo: coachPhotos.tavia,
+    roles: ['Group-class instructor'],
+    club: 'Gardens',
+    bio: 'Tavia brings a science-informed approach to movement, drawing on an advanced background in neuroscience, physiology, and anatomy.',
+    highlights: [
+      'Specialises in mobility and movement',
+      'Strong focus on movement quality, control, and body awareness',
+      'Applies principles of neuroscience, physiology, and anatomy to movement',
+      'Creates accessible classes designed to support individual needs and abilities',
+    ],
+  },
   jayde: {
     id: 'jayde',
     firstName: 'Jayde',
@@ -77,7 +95,23 @@ export const coaches: Record<string, Coach> = {
       'Powerful, supportive coaching that meets you where you are',
     ],
   },
-  demi: { id: 'demi', firstName: 'Demi', fullName: 'Demi Bento', title: 'Coach' },
+  demi: {
+    id: 'demi',
+    firstName: 'Demi',
+    fullName: 'Demi Bento',
+    title: 'Personal trainer · Group-class instructor',
+    photo: coachPhotos.demi,
+    roles: ['Personal trainer', 'Group-class instructor'],
+    club: 'Sea Point',
+    bio: 'A personal trainer passionate about helping people build confidence, strength, and a stronger relationship with movement.',
+    highlights: [
+      'Specialises in pre- and post-natal training, mobility, strength & conditioning, and sport-specific training',
+      'Focuses on tailored, goal-driven training that meets each client where they are',
+      'Believes in the power of movement to transform both body and mind',
+      'Dedicated to helping clients build confidence, develop strength, and push through their perceived limits',
+      'Takes a holistic approach to training, with a strong focus on both physical and mental growth',
+    ],
+  },
   devilliers: {
     id: 'devilliers',
     firstName: 'De Villiers',
@@ -115,7 +149,22 @@ export const coaches: Record<string, Coach> = {
     ],
   },
   maria: { id: 'maria', firstName: 'Maria', fullName: 'Maria Jacobs', title: 'Coach' },
-  chad: { id: 'chad', firstName: 'Chad', fullName: 'Chad Hellestoe', title: 'Coach' },
+  chad: {
+    id: 'chad',
+    firstName: 'Chad',
+    fullName: 'Chad Hellestoe',
+    title: 'Personal trainer · Group-class instructor',
+    photo: coachPhotos.chad,
+    roles: ['Personal trainer', 'Group-class instructor'],
+    club: 'Sea Point',
+    bio: 'With an honours degree in biochemistry and a decade of gym experience, Chad is dedicated to helping others reach their full potential through science-based training.',
+    highlights: [
+      'Qualified personal trainer with 10 years of experience',
+      'Holds an honours degree in biochemistry',
+      'Focuses on science-based training and progressive learning',
+      'Passionate about helping clients lead healthier, fulfilling lifestyles',
+    ],
+  },
 };
 
 // The class timetable itself lives in timetable.ts.
