@@ -30,6 +30,9 @@ const coachPhotos = {
   tavia: require('../../../assets/images/coaches/tavia.jpg'),
   demi: require('../../../assets/images/coaches/demi.jpg'),
   chad: require('../../../assets/images/coaches/chad.jpg'),
+  ntsika: require('../../../assets/images/coaches/ntsika.jpg'),
+  matthew: require('../../../assets/images/coaches/matthew.jpg'),
+  kyra: require('../../../assets/images/coaches/kyra.jpg'),
 };
 
 export const sampleMember: Member = {
@@ -51,7 +54,22 @@ export const sampleMembership: Membership = {
 
 /** Horizen's coaches, by id. Set `coachId` on classes in timetable.ts. */
 export const coaches: Record<string, Coach> = {
-  matthew: { id: 'matthew', firstName: 'Matthew', fullName: 'Matthew Gordon', title: 'Coach' },
+  matthew: {
+    id: 'matthew',
+    firstName: 'Matthew',
+    fullName: 'Matthew Gordon',
+    title: 'Personal trainer · Group-class instructor',
+    photo: coachPhotos.matthew,
+    roles: ['Personal trainer', 'Group-class instructor'],
+    club: 'Sea Point',
+    bio: 'Matthew believes that exercise shouldn’t feel intimidating, but should feel empowering.',
+    highlights: [
+      '4 years of group coaching and PT',
+      'Specialises in hypertrophy, strength training, conditioning and general fitness',
+      'High-energy sessions and classes',
+      'Focuses on progressive and tailored training based on specific client needs',
+    ],
+  },
   connor: {
     id: 'connor',
     firstName: 'Connor',
@@ -61,7 +79,22 @@ export const coaches: Record<string, Coach> = {
     roles: ['Personal trainer', 'Group-class instructor'],
     club: 'Gardens',
   },
-  ntsika: { id: 'ntsika', firstName: 'Ntsika', fullName: 'Ntsika Nqebe', title: 'Coach' },
+  ntsika: {
+    id: 'ntsika',
+    firstName: 'Ntsika',
+    fullName: 'Ntsika Nqebe',
+    title: 'Personal trainer · Group-class instructor',
+    photo: coachPhotos.ntsika,
+    roles: ['Personal trainer', 'Group-class instructor'],
+    club: 'Sea Point',
+    bio: 'Ntsika is dedicated to helping individuals move better, get stronger, and build long-lasting foundations for performance and everyday life.',
+    highlights: [
+      'Diploma in Sports & Exercise Science',
+      'Certified in Sports Massage, Mobility, Speed & Agility, and Business Management',
+      'Specialises in functional strength, proper movement patterns, and foundational training',
+      'Focuses on improving real-life performance through strength, mobility, and form',
+    ],
+  },
   tavia: {
     id: 'tavia',
     firstName: 'Tavia',
@@ -148,7 +181,36 @@ export const coaches: Record<string, Coach> = {
       'Specialises in strength & conditioning, injury rehabilitation, and general training',
     ],
   },
-  maria: { id: 'maria', firstName: 'Maria', fullName: 'Maria Jacobs', title: 'Coach' },
+  maria: {
+    id: 'maria',
+    firstName: 'Maria',
+    fullName: 'Maria Alyssa Jacobs',
+    title: 'Personal trainer · Group-class instructor',
+    roles: ['Personal trainer', 'Group-class instructor'],
+    club: 'Sea Point',
+    bio: 'With a strong background in mobility and strength training, Maria is committed to helping individuals unlock their full physical potential.',
+    highlights: [
+      'Specialises in mobility and strength training',
+      'Designs personalised programmes built around individual goals',
+      'Motivational coaching style centred on progress, confidence, and “one more!”',
+    ],
+  },
+  kyra: {
+    id: 'kyra',
+    firstName: 'Kyra',
+    fullName: 'Kyra Janse van Rensburg',
+    title: 'Personal trainer',
+    photo: coachPhotos.kyra,
+    roles: ['Personal trainer'],
+    club: 'Sea Point',
+    bio: 'Kyra is passionate about empowering individuals to achieve optimal wellness and strength.',
+    highlights: [
+      '4 years of experience in coaching and transformations',
+      'Specializes in mindful movement and strength training',
+      'Focuses on personalized, goal-driven approaches',
+      'Believes in building confidence, resilience, and growth',
+    ],
+  },
   chad: {
     id: 'chad',
     firstName: 'Chad',
