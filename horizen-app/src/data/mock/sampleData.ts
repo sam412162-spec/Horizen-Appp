@@ -26,6 +26,7 @@ const coachPhotos = {
   hayden: require('../../../assets/images/coaches/hayden.jpg'),
   devilliers: require('../../../assets/images/coaches/devilliers.jpg'),
   connor: require('../../../assets/images/coaches/connor.jpg'),
+  maeve: require('../../../assets/images/coaches/maeve.jpg'),
 };
 
 export const sampleMember: Member = {
@@ -94,6 +95,7 @@ export const coaches: Record<string, Coach> = {
     firstName: 'Maeve',
     fullName: 'Maeve O’Brien',
     title: 'Group-class instructor',
+    photo: coachPhotos.maeve,
     roles: ['Group-class instructor'],
     club: 'Gardens',
   },
