@@ -68,11 +68,11 @@ Needs the real backend or the App Store version:
 3. Sign in with any email and password. It's test data, and bookings and RSVPs reset when the app closes.
 
 ## Coach profiles (9 December 2026)
-- Jayde Scagell and Hayden Byrne now have their photo, roles, club, bio and highlights.
+- Jayde Scagell, Hayden Byrne and De Villiers Visser now have their photo, roles, club, bio and highlights.
 - Their photos show on their timetable rows and in the coach circle on their class pages.
 - Tapping the coach on a class opens their profile page, which lists their classes this week.
 - To add another coach, put their photo in `horizen-app/assets/images/coaches/` and fill in their details in `coaches` in `src/data/mock/sampleData.ts`.
-- Both bios were cut off ("read more"). Swap in the full text when it arrives.
+- Their bios were cut off ("read more"). Swap in the full text when it arrives.
 
 ## Next
 - [ ] **Testers get "403 … not viewable in Expo Go":** Expo Go only opens the link for members of `@hlahla`. Pick a way for testers in `horizen-app/README.md` → "Sharing a test version". Quickest: on the laptop, in `horizen-app`, run `npm run send-test-web` and send testers the `…expo.app` link. Android testers can get a real app with `npm run build-android-test`.

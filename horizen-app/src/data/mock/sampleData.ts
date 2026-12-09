@@ -24,6 +24,7 @@ export const photos = {
 const coachPhotos = {
   jayde: require('../../../assets/images/coaches/jayde.jpg'),
   hayden: require('../../../assets/images/coaches/hayden.jpg'),
+  devilliers: require('../../../assets/images/coaches/devilliers.jpg'),
 };
 
 export const sampleMember: Member = {
@@ -67,7 +68,17 @@ export const coaches: Record<string, Coach> = {
     ],
   },
   demi: { id: 'demi', firstName: 'Demi', fullName: 'Demi Bento', title: 'Coach' },
-  devilliers: { id: 'devilliers', firstName: 'De Villiers', fullName: 'De Villiers Visser', title: 'Coach' },
+  devilliers: {
+    id: 'devilliers',
+    firstName: 'De Villiers',
+    fullName: 'De Villiers Visser',
+    title: 'Personal trainer · Group-class instructor',
+    photo: coachPhotos.devilliers,
+    roles: ['Personal trainer', 'Group-class instructor'],
+    club: 'Gardens',
+    bio: 'Div is a qualified Personal Trainer and Strength & Conditioning Coach with a background in competitive sport and performance training. His coaching focuses on building strength.',
+    highlights: ['Strength & Conditioning', 'Strength Endurance', 'Sport-Specific Performance', 'Athletic Development'],
+  },
   gideon: { id: 'gideon', firstName: 'Gideon', fullName: 'Gideon Cohen', title: 'Coach' },
   maeve: { id: 'maeve', firstName: 'Maeve', fullName: "Maeve O'Brien", title: 'Coach' },
   hayden: {

@@ -25,9 +25,13 @@ export default function CoachScreen() {
   const coach = useAsync(() => gym.getCoach(id ?? ''), [id]);
   const classes = useAsync(async () => {
     const today = startOfDay(new Date());
-    const days = await Promise.all(Array.from({ length: 7 }, (_, i) => gym.getClassesForDay(addDays(today, i))));
+    const days = await Promise.all(Array.from({ length: 8 }, (_, i) => gym.getClassesForDay(addDays(today, i))));
     const now = Date.now();
-    return days.flat().filter((c) => c.coach?.id === id && new Date(c.startsAt).getTime() > now);
+    // Eight days, so a weekly class that already happened today still shows next week's.
+    return days
+      .flat()
+      .filter((c) => c.coach?.id === id && new Date(c.startsAt).getTime() > now)
+      .filter((c) => new Date(c.startsAt).getTime() < addDays(today, 7).getTime() + 86_400_000);
   }, [id]);
   const c = coach.data;
   const photoHeight = Math.min(height * 0.5, 440);
@@ -119,12 +123,12 @@ export default function CoachScreen() {
               )}
 
               <Txt weight="extrabold" size={16} style={{ marginTop: 28 }}>
-                Classes with {c.firstName} this week
+                Upcoming classes with {c.firstName}
               </Txt>
               {classes.loading && !classes.data && <Loading />}
               {classes.data && classes.data.length === 0 && (
                 <View style={{ marginTop: 12 }}>
-                  <EmptyState text={`${c.firstName} has no more classes on the timetable this week.`} />
+                  <EmptyState text={`${c.firstName} has no classes on the timetable this week.`} />
                 </View>
               )}
               <View style={{ marginTop: 12, gap: 10 }}>
