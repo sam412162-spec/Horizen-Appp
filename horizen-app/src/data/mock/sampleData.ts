@@ -25,6 +25,7 @@ const coachPhotos = {
   jayde: require('../../../assets/images/coaches/jayde.jpg'),
   hayden: require('../../../assets/images/coaches/hayden.jpg'),
   devilliers: require('../../../assets/images/coaches/devilliers.jpg'),
+  connor: require('../../../assets/images/coaches/connor.jpg'),
 };
 
 export const sampleMember: Member = {
@@ -47,7 +48,15 @@ export const sampleMembership: Membership = {
 /** Horizen's coaches, by id. Set `coachId` on classes in timetable.ts. */
 export const coaches: Record<string, Coach> = {
   matthew: { id: 'matthew', firstName: 'Matthew', fullName: 'Matthew Gordon', title: 'Coach' },
-  connor: { id: 'connor', firstName: 'Connor', fullName: 'Connor Andrew', title: 'Coach' },
+  connor: {
+    id: 'connor',
+    firstName: 'Connor',
+    fullName: 'Connor Andrew',
+    title: 'Personal trainer · Group-class instructor',
+    photo: coachPhotos.connor,
+    roles: ['Personal trainer', 'Group-class instructor'],
+    club: 'Gardens',
+  },
   ntsika: { id: 'ntsika', firstName: 'Ntsika', fullName: 'Ntsika Nqebe', title: 'Coach' },
   tavia: { id: 'tavia', firstName: 'Tavia', fullName: 'Tavia Quarmby', title: 'Coach' },
   jayde: {

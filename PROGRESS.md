@@ -68,7 +68,7 @@ Needs the real backend or the App Store version:
 3. Sign in with any email and password. It's test data, and bookings and RSVPs reset when the app closes.
 
 ## Coach profiles (9 December 2026)
-- Jayde Scagell, Hayden Byrne and De Villiers Visser now have their photo, roles, club, bio and highlights.
+- Jayde Scagell, Hayden Byrne and De Villiers Visser now have their photo, roles, club, bio and highlights. Connor Andrew has his photo, roles and club (no bio yet).
 - Their photos show on their timetable rows and in the coach circle on their class pages.
 - Tapping the coach on a class opens their profile page, which lists their classes this week.
 - To add another coach, put their photo in `horizen-app/assets/images/coaches/` and fill in their details in `coaches` in `src/data/mock/sampleData.ts`.
