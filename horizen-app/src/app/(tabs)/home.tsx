@@ -10,6 +10,7 @@ import { Txt } from '@/components/Txt';
 import { ArrowBadge, ErrorState, IconButton, Loading, Screen, SectionHeader, Touchable } from '@/components/ui';
 import { gym } from '@/data';
 import { useApp, useMember } from '@/state/AppState';
+import { useNotifications, useSeenNotifications } from '@/state/notifications';
 import { useAsync } from '@/state/useAsync';
 import { colors } from '@/theme';
 import { formatDuration, formatNumber, formatTime, greeting, relativeDayLabel } from '@/utils/date';
@@ -30,6 +31,9 @@ export default function HomeScreen() {
   );
   const [membership, overview, nextClass, checkIn] = home.data ?? [];
   const inGym = checkIn?.current;
+  const notes = useNotifications();
+  const seen = useSeenNotifications();
+  const unread = notes.data?.filter((n) => !seen.has(n.id)).length ?? 0;
 
   const stats: { icon: IconName; label: string; value: string; sub: string }[] = overview
     ? [
@@ -43,7 +47,13 @@ export default function HomeScreen() {
     <Screen>
       <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' }}>
         <Wordmark width={131} />
-        <IconButton icon="bell" label="Notifications" size={17} />
+        <IconButton
+          icon="bell"
+          label="Notifications"
+          size={17}
+          badge={unread}
+          onPress={() => router.push('/notifications')}
+        />
       </View>
 
       <View style={{ marginTop: 24 }}>
@@ -99,7 +109,8 @@ export default function HomeScreen() {
                 style={{
                   width: 96,
                   height: 96,
-                  borderRadius: 18, borderCurve: 'continuous',
+                  borderRadius: 18,
+                  borderCurve: 'continuous',
                   padding: 9,
                   backgroundColor: 'rgba(255,255,255,0.85)',
                   borderWidth: 1,
@@ -137,7 +148,8 @@ export default function HomeScreen() {
                   style={{
                     width: 30,
                     height: 30,
-                    borderRadius: 10, borderCurve: 'continuous',
+                    borderRadius: 10,
+                    borderCurve: 'continuous',
                     backgroundColor: colors.pinkSoft,
                     alignItems: 'center',
                     justifyContent: 'center',

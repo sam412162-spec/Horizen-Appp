@@ -3,8 +3,6 @@ import { router } from 'expo-router';
 import { useState } from 'react';
 import { TextInput, View } from 'react-native';
 
-import { Alert } from '@/utils/alert';
-
 import { PhotoCard } from '@/components/cards';
 import { Glass } from '@/components/Glass';
 import { Icon } from '@/components/Icon';
@@ -25,9 +23,6 @@ import { useAsync } from '@/state/useAsync';
 import { colors, fonts, radius } from '@/theme';
 
 const FILTERS: ('All' | WorkoutCategory)[] = ['All', 'Strength', 'Cardio', 'Mobility', 'Core'];
-
-// Guided workout playback isn't part of the design yet.
-const startWorkout = (name: string) => Alert.alert(name, 'Guided workouts are coming soon.');
 
 export default function WorkoutsScreen() {
   const member = useMember();
@@ -99,7 +94,7 @@ export default function WorkoutsScreen() {
             minHeight={124}
             padding={24}
             scrim={['rgba(15,10,9,0.88)', 'rgba(15,10,9,0.88)', 'rgba(15,10,9,0.4)']}
-            onPress={() => startWorkout(program.title.replace('\n', ' '))}
+            onPress={() => router.push('/program')}
             style={{ marginTop: 12 }}
             accessibilityLabel={`${program.title.replace('\n', ' ')}, ${program.workoutCount} workouts`}
           >
@@ -144,7 +139,11 @@ export default function WorkoutsScreen() {
 
 function WorkoutRow({ workout: w }: { workout: Workout }) {
   return (
-    <Touchable onPress={() => startWorkout(w.name)} accessibilityRole="button" accessibilityLabel={`Start ${w.name}`}>
+    <Touchable
+      onPress={() => router.push(`/workout/${w.id}`)}
+      accessibilityRole="button"
+      accessibilityLabel={`Start ${w.name}`}
+    >
       <Glass
         elevated="soft"
         rounded={22}

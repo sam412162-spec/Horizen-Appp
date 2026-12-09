@@ -1,6 +1,6 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from 'react';
 
-import { gym, type Member } from '@/data';
+import { gym, type Member, type NewMemberDetails } from '@/data';
 
 interface AppState {
   /** False until a saved session has been checked on launch. */
@@ -8,6 +8,7 @@ interface AppState {
   member: Member | null;
   signIn(email: string, password: string): Promise<void>;
   signInWithGoogle(): Promise<void>;
+  register(details: NewMemberDetails): Promise<void>;
   signOut(): Promise<void>;
 
   /** Session ids the member has booked (drives "BOOK CLASS" vs "BOOKED"). */
@@ -68,6 +69,9 @@ export function AppProvider({ children }: { children: ReactNode }) {
       },
       async signInWithGoogle() {
         await hydrate(await gym.signInWithGoogle());
+      },
+      async register(details) {
+        await hydrate(await gym.register(details));
       },
       async signOut() {
         await gym.signOut();

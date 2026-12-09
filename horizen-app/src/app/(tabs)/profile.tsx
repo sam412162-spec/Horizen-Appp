@@ -15,9 +15,7 @@ import { useAsync } from '@/state/useAsync';
 import { colors, edge } from '@/theme';
 import { formatNumber } from '@/utils/date';
 
-type MenuItem = { icon: IconName; name: string; href?: Href; detail?: string };
-
-const comingSoon = (what: string) => Alert.alert(what, 'This section is coming soon.');
+type MenuItem = { icon: IconName; name: string; href: Href; detail?: string };
 
 export default function ProfileScreen() {
   const member = useMember();
@@ -25,14 +23,14 @@ export default function ProfileScreen() {
   const membership = useAsync(() => gym.getMembership(member.id), [member.id]);
 
   const menu: MenuItem[] = [
-    { icon: 'user', name: 'My profile' },
+    { icon: 'user', name: 'My profile', href: '/my-profile' },
     { icon: 'card', name: 'Membership & billing', href: '/billing' },
     { icon: 'qr', name: 'Check-in & visits', href: '/check-in' },
     { icon: 'calendar', name: 'My bookings', href: '/schedule' },
     { icon: 'chart', name: 'My stats', href: '/progress' },
     { icon: 'target', name: 'Daily calorie goal', href: '/calorie-goal', detail: `${formatNumber(calorieGoal)} kcal` },
-    { icon: 'gift', name: 'Refer a friend' },
-    { icon: 'help', name: 'Help & support' },
+    { icon: 'gift', name: 'Refer a friend', href: '/refer' },
+    { icon: 'help', name: 'Help & support', href: '/help' },
   ];
 
   const confirmSignOut = () => {
@@ -84,7 +82,7 @@ export default function ProfileScreen() {
         {menu.map((m, i) => (
           <Touchable
             key={m.name}
-            onPress={() => (m.href ? router.push(m.href) : comingSoon(m.name))}
+            onPress={() => router.push(m.href)}
             accessibilityRole="button"
             pressedStyle={{ opacity: 0.65 }}
             style={{
@@ -101,7 +99,8 @@ export default function ProfileScreen() {
               style={{
                 width: 36,
                 height: 36,
-                borderRadius: 12, borderCurve: 'continuous',
+                borderRadius: 12,
+                borderCurve: 'continuous',
                 backgroundColor: colors.pinkTile,
                 alignItems: 'center',
                 justifyContent: 'center',

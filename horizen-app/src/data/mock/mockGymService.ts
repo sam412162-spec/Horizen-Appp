@@ -1,4 +1,4 @@
-import type { BookingFilter, ClassSession, GymService, Invoice, Member, Visit } from '../types';
+import type { BookingFilter, ClassSession, FeedbackInput, GymService, Invoice, Member, Visit } from '../types';
 import { addDays, startOfDay, toDateKey } from '../../utils/date';
 import { intervalMonths } from '../../utils/money';
 import {
@@ -136,6 +136,9 @@ export function createMockGymService(): GymService {
   // Checkout sessions created by startCheckout, settled when the result is read.
   const checkouts = new Map<string, () => void>();
 
+  // Feedback sent this session (the real backend stores it for the admin website).
+  const feedback: (FeedbackInput & { sentAt: string })[] = [];
+
   const byStart = (a: ClassSession, b: ClassSession) => a.startsAt.localeCompare(b.startsAt);
 
   return {
@@ -144,6 +147,31 @@ export function createMockGymService(): GymService {
       if (!email.trim() || !password) throw new Error('Please enter your email and password.');
       member = { ...sampleMember, email: email.trim() };
       return member;
+    },
+
+    async register(details) {
+      await delay(600);
+      if (!details.firstName.trim() || !details.email.trim()) throw new Error('Please fill in your name and email.');
+      if (details.password.length < 6) throw new Error('Your password needs at least 6 characters.');
+      member = {
+        ...sampleMember,
+        firstName: details.firstName.trim(),
+        lastName: details.lastName.trim(),
+        email: details.email.trim(),
+        level: 1,
+      };
+      return member;
+    },
+
+    async requestPasswordReset(email) {
+      await delay(500);
+      if (!/^\S+@\S+\.\S+$/.test(email.trim())) throw new Error('Please enter a valid email address.');
+    },
+
+    async sendFeedback(_memberId, input) {
+      await delay(400);
+      if (!input.message.trim()) throw new Error('Please write a message first.');
+      feedback.push({ ...input, sentAt: new Date().toISOString() });
     },
 
     async signInWithGoogle() {

@@ -3,7 +3,7 @@ import { LinearGradient } from 'expo-linear-gradient';
 import { router, useLocalSearchParams } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
 import { useState } from 'react';
-import { ScrollView, Share, StyleSheet, useWindowDimensions, View } from 'react-native';
+import { ScrollView, StyleSheet, useWindowDimensions, View } from 'react-native';
 
 import { Alert } from '@/utils/alert';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
@@ -15,6 +15,7 @@ import { CtaButton, IconButton, Loading, tapFeedback, Touchable } from '@/compon
 import { gym, type Coach } from '@/data';
 import { useApp } from '@/state/AppState';
 import { useAsync } from '@/state/useAsync';
+import { shareText } from '@/utils/share';
 import { brandColors as colors, radius } from '@/theme';
 import { formatTime, relativeDayLabel } from '@/utils/date';
 
@@ -55,9 +56,7 @@ export default function ClassDetailScreen() {
 
   const onShare = () => {
     if (!session || !start) return;
-    Share.share({
-      message: `Join me for ${session.name} at Horizen Gym — ${relativeDayLabel(start)} ${formatTime(start)}.`,
-    }).catch(() => {});
+    void shareText(`Join me for ${session.name} at Horizen Gym — ${relativeDayLabel(start)} ${formatTime(start)}.`);
   };
 
   return (
@@ -199,18 +198,41 @@ function CoachCard({ coach }: { coach: Coach }) {
         paddingHorizontal: 16,
       }}
     >
-      <Image
-        source={coach.photo}
-        style={{
-          width: 46,
-          height: 46,
-          borderRadius: 23,
-          borderWidth: 1,
-          borderColor: 'rgba(255,255,255,0.3)',
-        }}
-        contentFit="cover"
-        contentPosition={{ top: '15%', left: '50%' }}
-      />
+      {coach.photo ? (
+        <Image
+          source={coach.photo}
+          style={{
+            width: 46,
+            height: 46,
+            borderRadius: 23,
+            borderWidth: 1,
+            borderColor: 'rgba(255,255,255,0.3)',
+          }}
+          contentFit="cover"
+          contentPosition={{ top: '15%', left: '50%' }}
+        />
+      ) : (
+        <View
+          style={{
+            width: 46,
+            height: 46,
+            borderRadius: 23,
+            backgroundColor: 'rgba(255,255,255,0.12)',
+            borderWidth: 1,
+            borderColor: 'rgba(255,255,255,0.3)',
+            alignItems: 'center',
+            justifyContent: 'center',
+          }}
+        >
+          <Txt weight="extrabold" size={15} color={colors.cream}>
+            {coach.fullName
+              .split(' ')
+              .map((w) => w[0])
+              .slice(0, 2)
+              .join('')}
+          </Txt>
+        </View>
+      )}
       <View style={{ gap: 1 }}>
         <Txt weight="bold" size={10.5} tracking={1} color={colors.onDarkFaint}>
           COACH
@@ -231,7 +253,8 @@ const styles = StyleSheet.create({
     marginTop: 24,
     width: '100%',
     paddingVertical: 17,
-    borderRadius: radius.lg, borderCurve: 'continuous',
+    borderRadius: radius.lg,
+    borderCurve: 'continuous',
     borderWidth: 1.5,
     borderColor: 'rgba(198,173,157,0.6)',
     backgroundColor: 'rgba(198,173,157,0.08)',

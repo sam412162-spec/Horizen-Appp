@@ -94,6 +94,15 @@ export function createApiGymService(): GymService {
     async signIn(email, password) {
       return authenticate(await post<AuthResponse>('/auth/login', { email, password }));
     },
+    async register(details) {
+      return authenticate(await post<AuthResponse>('/auth/register', details));
+    },
+    requestPasswordReset: async (email) => {
+      await post('/auth/forgot-password', { email });
+    },
+    sendFeedback: async (_m, input) => {
+      await post('/me/feedback', input);
+    },
     async signInWithGoogle() {
       // Needs a Google OAuth client (expo-auth-session) to get an ID token,
       // which is then exchanged at POST /auth/google { idToken }.

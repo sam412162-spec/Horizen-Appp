@@ -1,4 +1,5 @@
 import Constants from 'expo-constants';
+import { router } from 'expo-router';
 import { useState, type ReactNode } from 'react';
 import { View } from 'react-native';
 
@@ -8,9 +9,6 @@ import { Txt } from '@/components/Txt';
 import { PillToggle, Screen, ScreenHeader, Touchable } from '@/components/ui';
 import { setPreference, usePreferences, type ThemeChoice } from '@/state/preferences';
 import { colors, edge } from '@/theme';
-import { Alert } from '@/utils/alert';
-
-const comingSoon = (what: string, message = 'This is coming soon.') => Alert.alert(what, message);
 
 /** "System" follows the phone's light/dark setting. */
 const themeLabels: Record<ThemeChoice, string> = { light: 'Light', dark: 'Dark', system: 'System' };
@@ -77,30 +75,31 @@ export default function SettingsScreen() {
     {
       icon: 'globe',
       name: 'Language',
-      value: 'English (US)',
-      onPress: () => comingSoon('Language', 'The app is in English (US). More languages are coming soon.'),
+      subtitle: 'The app is in English',
+      value: 'English',
+      infoOnly: true,
     },
     {
       icon: 'watch',
       name: 'Watch App',
-      subtitle: 'Pair with Apple Watch app',
-      onPress: () => comingSoon('Watch App', 'Pairing with the Apple Watch app is coming soon.'),
+      subtitle: 'Comes with the App Store version',
+      infoOnly: true,
     },
   ];
 
   const about: Row[] = [
     { icon: 'info', name: 'Version', subtitle: 'Test version', value: appVersion, infoOnly: true },
-    { icon: 'document', name: 'Terms & Conditions', onPress: () => comingSoon('Terms & Conditions') },
-    { icon: 'shield', name: 'Privacy Policy', onPress: () => comingSoon('Privacy Policy') },
-    { icon: 'book', name: 'Open Source Licences', onPress: () => comingSoon('Open Source Licences') },
+    { icon: 'document', name: 'Terms & Conditions', onPress: () => router.push('/legal/terms') },
+    { icon: 'shield', name: 'Privacy Policy', onPress: () => router.push('/legal/privacy') },
+    { icon: 'book', name: 'Open Source Licences', onPress: () => router.push('/legal/licences') },
   ];
 
   const contact: Row[] = [
     {
       icon: 'message',
       name: 'Send us feedback',
-      onPress: () =>
-        comingSoon('Send us feedback', 'In-app feedback is coming soon. For now, please tell the Horizen front desk.'),
+      subtitle: 'Report a problem or share an idea',
+      onPress: () => router.push('/feedback'),
     },
   ];
 

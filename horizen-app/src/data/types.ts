@@ -195,9 +195,30 @@ export interface CheckoutSession {
 
 export type PaymentResult = 'paid' | 'pending' | 'cancelled' | 'failed';
 
+export interface NewMemberDetails {
+  firstName: string;
+  lastName: string;
+  email: string;
+  phone: string;
+  password: string;
+}
+
+export type FeedbackTopic = 'bug' | 'idea' | 'class' | 'other';
+
+export interface FeedbackInput {
+  topic: FeedbackTopic;
+  message: string;
+  /** Lets the gym reply. */
+  contactOk: boolean;
+}
+
 export interface GymService {
   // Auth
   signIn(email: string, password: string): Promise<Member>;
+  /** Create an account; resolves signed in. */
+  register(details: NewMemberDetails): Promise<Member>;
+  /** Email a password-reset link. Resolves the same whether or not the email has an account. */
+  requestPasswordReset(email: string): Promise<void>;
   signInWithGoogle(): Promise<Member>;
   signOut(): Promise<void>;
   /** Restore a saved session on app start. Resolves null when signed out. */
@@ -243,4 +264,7 @@ export interface GymService {
   startCheckout(memberId: string, request: CheckoutRequest): Promise<CheckoutSession>;
   /** Ask the backend for the outcome after the checkout page closes. */
   getCheckoutResult(memberId: string, sessionId: string): Promise<PaymentResult>;
+
+  // Feedback (read by staff on the admin website)
+  sendFeedback(memberId: string, input: FeedbackInput): Promise<void>;
 }

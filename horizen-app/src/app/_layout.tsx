@@ -12,7 +12,7 @@ import { SafeAreaProvider } from 'react-native-safe-area-context';
 
 import { AppProvider, useApp } from '@/state/AppState';
 import { usePreferences } from '@/state/preferences';
-import { applyScheme, brand, colors } from '@/theme';
+import { applyScheme, brand, brandColors, colors } from '@/theme';
 
 SplashScreen.preventAutoHideAsync().catch(() => {});
 
@@ -60,17 +60,29 @@ function RootStack() {
         <Stack.Screen name="index" options={{ contentStyle: { backgroundColor: brand.terracotta } }} />
         <Stack.Screen name="onboarding" options={{ animation: 'fade' }} />
         <Stack.Screen name="login" />
+        <Stack.Screen name="forgot-password" />
+        <Stack.Screen name="join" />
       </Stack.Protected>
+
+      {/* Readable signed in or out (linked from Join). */}
+      <Stack.Screen name="legal/[doc]" />
 
       <Stack.Protected guard={signedIn}>
         <Stack.Screen name="(tabs)" options={{ animation: 'fade' }} />
-        <Stack.Screen name="class/[id]" options={{ contentStyle: { backgroundColor: colors.ink } }} />
+        <Stack.Screen name="class/[id]" options={{ contentStyle: { backgroundColor: brandColors.ink } }} />
         <Stack.Screen name="membership" />
         <Stack.Screen name="calorie-goal" />
         <Stack.Screen name="check-in" />
         <Stack.Screen name="billing" />
         <Stack.Screen name="plans" />
         <Stack.Screen name="settings" />
+        <Stack.Screen name="notifications" />
+        <Stack.Screen name="workout/[id]" />
+        <Stack.Screen name="program" />
+        <Stack.Screen name="my-profile" />
+        <Stack.Screen name="refer" />
+        <Stack.Screen name="help" />
+        <Stack.Screen name="feedback" />
       </Stack.Protected>
     </Stack>
   );

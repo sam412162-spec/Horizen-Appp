@@ -40,7 +40,13 @@ export type IconName =
   | 'document'
   | 'shield'
   | 'book'
-  | 'message';
+  | 'message'
+  | 'list'
+  | 'close'
+  | 'pause'
+  | 'phone'
+  | 'mail'
+  | 'pin';
 
 type Props = {
   name: IconName;
@@ -131,6 +137,33 @@ function renderIcon(name: IconName, p: Record<string, unknown>, color: string, f
       );
     case 'check':
       return <Path {...p} d="M4 12l6 6L20 6" />;
+    case 'list':
+      return <Path {...p} d="M8 6h13M8 12h13M8 18h13M3.5 6h.01M3.5 12h.01M3.5 18h.01" />;
+    case 'close':
+      return <Path {...p} d="M6 6l12 12M18 6L6 18" />;
+    case 'pause':
+      return <Path fill={color} d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z" />;
+    case 'phone':
+      return (
+        <Path
+          {...p}
+          d="M5 4h3.5l1.5 4.5-2.2 1.4a12 12 0 0 0 6.3 6.3l1.4-2.2L20 15.5V19a1.5 1.5 0 0 1-1.6 1.5A16.5 16.5 0 0 1 3.5 5.6 1.5 1.5 0 0 1 5 4z"
+        />
+      );
+    case 'mail':
+      return (
+        <>
+          <Rect {...p} x={3} y={5} width={18} height={14} rx={2.5} />
+          <Path {...p} d="M3.5 6.5 12 13l8.5-6.5" />
+        </>
+      );
+    case 'pin':
+      return (
+        <>
+          <Path {...p} d="M12 21s7-6.2 7-11.5a7 7 0 0 0-14 0C5 14.8 12 21 12 21z" />
+          <Circle {...p} cx={12} cy={9.5} r={2.5} />
+        </>
+      );
     case 'home':
       return (
         <>

@@ -1,6 +1,27 @@
 # Horizen app: progress
 
-_Last updated: 7 December 2026_
+_Last updated: 9 December 2026_
+
+## Done (9 December 2026): every button goes somewhere
+
+An automated check tapped all 186 buttons and links on every screen, in light and dark mode. Each one now opens a page, a panel or a dialog, or changes something. It found no errors.
+
+- **Classes filter (funnel button):** filter by goal (strength, fitness, mobility, running), time of day, club and coach. Days with no matching classes are faded. The filters you picked show as chips you can tap to remove.
+- **Classes calendar button:** switches to a month calendar, up to 90 days ahead, with a dot on days that have classes. The weekly strip is still the default. The bookmark button now opens My bookings.
+- **Notifications (bell on Home):** payments due, class reminders, membership ending and the Saturday run club. The bell shows how many are unread.
+- **Workouts:** each workout has an exercise list and a guided player with timers. The recommended programme opens its 6 sessions.
+- **Profile:** My profile, Refer a friend (share code) and Help & support (questions and a message form).
+- **Settings:** Terms, Privacy and Open Source Licences pages, and a "Send us feedback" form. Terms and Privacy are draft text that Horizen should check.
+- **Sign in:** Forgot password and Join now (create an account) screens.
+
+Left for Horizen to supply:
+- The WhatsApp group link.
+- Phone, WhatsApp, email and club addresses for Help, in `horizen-app/src/data/gymInfo.ts`.
+- The final Terms and Privacy wording, in `src/data/legal.ts`.
+
+Needs the real backend or the App Store version:
+- These endpoints are needed before switching to the real backend: `POST /auth/register`, `POST /auth/forgot-password` and `POST /me/feedback`.
+- The Watch app and Google sign-in.
 
 ## Done (6–7 December 2026)
 
@@ -55,8 +76,5 @@ _Last updated: 7 December 2026_
 - [ ] **Backend:** `horizen-backend/src/seed.ts` still has the old sample classes. Update it to the real timetable before switching the app to the real backend.
 - [ ] **Old Expo project:** if you had an earlier Expo project for this app, decide whether to delete it on expo.dev. Everything now uses `@hlahla/horizen-app`.
 - [ ] **After a future Expo SDK upgrade:** the test link changes. Make a new link and QR code, as explained in `horizen-app/README.md`.
-- [ ] **Still "coming soon" in the app:**
-  - Forgot password, Join now, Help & support, Settings
-  - Notifications
-  - Class filters
-  - Google sign-in on the real backend
+- [ ] **Backend endpoints for the new screens:** register, forgot password, feedback. Feedback should show on the admin website.
+- [ ] **Admin website** for staff: members, classes, bookings, payments, feedback.

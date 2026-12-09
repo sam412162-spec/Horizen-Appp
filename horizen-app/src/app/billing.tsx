@@ -164,7 +164,8 @@ export default function BillingScreen() {
 const iconTile = {
   width: 36,
   height: 36,
-  borderRadius: 12, borderCurve: 'continuous',
+  borderRadius: 12,
+  borderCurve: 'continuous',
   backgroundColor: colors.pinkTile,
   alignItems: 'center',
   justifyContent: 'center',

@@ -5,11 +5,7 @@
 export const trailRunClub = {
   title: 'Horizen Trail Run Club',
   tagline: 'Explore Cape Town, one trail at a time',
-  adventures: [
-    'Flat & Easy (Urban / Coastal)',
-    'Scenic Contour & Moderate Mountain',
-    'Shaded Forest & Greenbelt',
-  ],
+  adventures: ['Flat & Easy (Urban / Coastal)', 'Scenic Contour & Moderate Mountain', 'Shaded Forest & Greenbelt'],
   welcome: 'Everyone is welcome. No gym membership needed. Just RSVP so we know you’re coming.',
   details: 'Routes, distances, meeting points and times are shared weekly in the WhatsApp group.',
   footer: 'Good trails. Great people. Beautiful views.',

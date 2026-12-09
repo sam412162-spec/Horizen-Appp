@@ -46,7 +46,8 @@
     "send-test-web": "npx expo export --platform web && npx --yes eas-cli@latest deploy --prod",
     "send-test-all": "npm run send-test && npm run send-test-web",
     "build-android-test": "npx --yes eas-cli@latest build --platform android --profile preview",
-    "send-test-pages": "node scripts/publish-pages.js"
+    "send-test-pages": "node scripts/publish-pages.js",
+    "licences": "node scripts/licences.js"
   },
   "private": true
 }

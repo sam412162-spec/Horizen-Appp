@@ -127,7 +127,8 @@ export default function CheckInScreen() {
                   style={{
                     width: 60,
                     height: 60,
-                    borderRadius: 14, borderCurve: 'continuous',
+                    borderRadius: 14,
+                    borderCurve: 'continuous',
                     padding: 6,
                     backgroundColor: 'rgba(255,255,255,0.85)',
                   }}
@@ -240,7 +241,8 @@ function VisitRow({ visit }: { visit: Visit }) {
           backgroundColor: colors.pinkTile,
           borderWidth: 1,
           borderColor: 'rgba(255,255,255,0.6)',
-          borderRadius: radius.md, borderCurve: 'continuous',
+          borderRadius: radius.md,
+          borderCurve: 'continuous',
           paddingVertical: 11,
         }}
       >

@@ -138,7 +138,8 @@ function StepButton({
         style={{
           width: 48,
           height: 48,
-          borderRadius: 24, borderCurve: 'continuous',
+          borderRadius: 24,
+          borderCurve: 'continuous',
           backgroundColor: colors.ink,
           alignItems: 'center',
           justifyContent: 'center',

@@ -2,7 +2,6 @@ import { router } from 'expo-router';
 import { useState } from 'react';
 import { KeyboardAvoidingView, ScrollView, TextInput, View } from 'react-native';
 
-import { Alert } from '@/utils/alert';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import Svg, { Path } from 'react-native-svg';
 
@@ -49,9 +48,6 @@ export default function LoginScreen() {
       setBusy(null);
     }
   };
-
-  const comingSoon = (what: string) =>
-    Alert.alert(what, 'Please ask the Horizen front desk for help while this is being set up.');
 
   return (
     <View style={{ flex: 1 }}>
@@ -164,7 +160,7 @@ export default function LoginScreen() {
           )}
 
           <View style={{ alignItems: 'flex-end', marginTop: 12 }}>
-            <Touchable onPress={() => comingSoon('Forgot password')} hitSlop={8}>
+            <Touchable onPress={() => router.push('/forgot-password')} hitSlop={8}>
               <Txt weight="extrabold" size={12.5}>
                 Forgot password?
               </Txt>
@@ -206,7 +202,7 @@ export default function LoginScreen() {
             <Txt weight="semibold" size={13} color={colors.muted}>
               New to Horizen?{' '}
             </Txt>
-            <Touchable onPress={() => comingSoon('Join Horizen')} hitSlop={8}>
+            <Touchable onPress={() => router.push('/join')} hitSlop={8}>
               <Txt weight="extrabold" size={13}>
                 Join now
               </Txt>

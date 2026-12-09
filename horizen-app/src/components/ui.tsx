@@ -48,12 +48,15 @@ export function IconButton({
   dark = false,
   size = 15,
   label,
+  badge,
 }: {
   icon: IconName;
   onPress?: () => void;
   dark?: boolean;
   size?: number;
   label: string;
+  /** Small count in the corner, e.g. how many filters are on. Hidden at 0. */
+  badge?: number;
 }) {
   return (
     <Touchable onPress={onPress} disabled={!onPress} accessibilityRole="button" accessibilityLabel={label} hitSlop={4}>
@@ -72,6 +75,27 @@ export function IconButton({
           strokeWidth={icon === 'back' ? 2.2 : 1.8}
         />
       </Glass>
+      {!!badge && (
+        <View
+          pointerEvents="none"
+          style={{
+            position: 'absolute',
+            top: -3,
+            right: -3,
+            minWidth: 18,
+            height: 18,
+            paddingHorizontal: 4,
+            borderRadius: 9,
+            backgroundColor: colors.roseDeep,
+            alignItems: 'center',
+            justifyContent: 'center',
+          }}
+        >
+          <Txt weight="extrabold" size={10} color={colors.cream}>
+            {badge}
+          </Txt>
+        </View>
+      )}
     </Touchable>
   );
 }
