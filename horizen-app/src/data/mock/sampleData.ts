@@ -20,6 +20,11 @@ export const photos = {
   coach: require('../../../assets/images/coach.jpg'),
 };
 
+/** Coach headshots. Add a coach's photo here, then set `photo` on them below. */
+const coachPhotos = {
+  jayde: require('../../../assets/images/coaches/jayde.jpg'),
+};
+
 export const sampleMember: Member = {
   id: 'm-1001',
   firstName: 'Sam',
@@ -43,7 +48,23 @@ export const coaches: Record<string, Coach> = {
   connor: { id: 'connor', firstName: 'Connor', fullName: 'Connor Andrew', title: 'Coach' },
   ntsika: { id: 'ntsika', firstName: 'Ntsika', fullName: 'Ntsika Nqebe', title: 'Coach' },
   tavia: { id: 'tavia', firstName: 'Tavia', fullName: 'Tavia Quarmby', title: 'Coach' },
-  jayde: { id: 'jayde', firstName: 'Jayde', fullName: 'Jayde Scagell', title: 'Coach' },
+  jayde: {
+    id: 'jayde',
+    firstName: 'Jayde',
+    fullName: 'Jayde Scagell',
+    title: 'Personal trainer · Group-class instructor',
+    photo: coachPhotos.jayde,
+    roles: ['Personal trainer', 'Group-class instructor'],
+    club: 'Gardens',
+    bio: 'Jayde is a women’s strength coach specialising in strength training and athletic performance. She helps women get seriously strong, move with confidence and feel capable.',
+    highlights: [
+      '11+ years of coaching experience',
+      '6+ years of strength training experience',
+      'Specialises in women’s strength training & athletic performance',
+      'Prioritises strength, mobility, confidence & longevity',
+      'Powerful, supportive coaching that meets you where you are',
+    ],
+  },
   demi: { id: 'demi', firstName: 'Demi', fullName: 'Demi Bento', title: 'Coach' },
   devilliers: { id: 'devilliers', firstName: 'De Villiers', fullName: 'De Villiers Visser', title: 'Coach' },
   gideon: { id: 'gideon', firstName: 'Gideon', fullName: 'Gideon Cohen', title: 'Coach' },

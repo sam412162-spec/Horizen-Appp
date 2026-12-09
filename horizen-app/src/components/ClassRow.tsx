@@ -78,7 +78,13 @@ export function ClassRow({
           backgroundColor: '#161211',
         }}
       >
-        <Image source={session.photo} style={{ width: '100%', height: '100%' }} contentFit="cover" />
+        {/* The coach's headshot when there is one, otherwise the class photo. */}
+        <Image
+          source={session.coach?.photo ?? session.photo}
+          style={{ width: '100%', height: '100%' }}
+          contentFit="cover"
+          contentPosition={session.coach?.photo ? { top: '20%', left: '50%' } : 'center'}
+        />
         <Touchable
           onPress={() => {
             tapFeedback();
@@ -162,9 +168,10 @@ export function BookingRow({ session, onPress }: { session: ClassSession; onPres
           )}
         </View>
         <Image
-          source={session.photo}
+          source={session.coach?.photo ?? session.photo}
           style={{ width: 68, height: 60, borderRadius: radius.md, backgroundColor: '#161211' }}
           contentFit="cover"
+          contentPosition={session.coach?.photo ? { top: '20%', left: '50%' } : 'center'}
         />
       </Glass>
     </Touchable>

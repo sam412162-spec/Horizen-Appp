@@ -3,6 +3,7 @@ import type {
   CheckInStatus,
   CheckoutSession,
   ClassSession,
+  Coach,
   GymService,
   Invoice,
   Member,
@@ -94,6 +95,7 @@ export function createApiGymService(): GymService {
     async signIn(email, password) {
       return authenticate(await post<AuthResponse>('/auth/login', { email, password }));
     },
+    getCoach: (id) => get<Coach | null>(`/coaches/${encodeURIComponent(id)}`),
     async register(details) {
       return authenticate(await post<AuthResponse>('/auth/register', details));
     },

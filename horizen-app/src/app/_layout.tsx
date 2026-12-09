@@ -77,6 +77,7 @@ function RootStack() {
         <Stack.Screen name="plans" />
         <Stack.Screen name="settings" />
         <Stack.Screen name="notifications" />
+        <Stack.Screen name="coach/[id]" />
         <Stack.Screen name="workout/[id]" />
         <Stack.Screen name="program" />
         <Stack.Screen name="my-profile" />

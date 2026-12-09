@@ -183,68 +183,77 @@ function TagChips({ tags }: { tags: string[] }) {
 
 function CoachCard({ coach }: { coach: Coach }) {
   return (
-    <Glass
-      tone="onPhoto"
-      blur={30}
-      fill="rgba(255,255,255,0.08)"
-      borderColor="rgba(255,255,255,0.14)"
-      rounded={22}
-      style={{
-        marginTop: 20,
-        flexDirection: 'row',
-        alignItems: 'center',
-        gap: 14,
-        paddingVertical: 14,
-        paddingHorizontal: 16,
-      }}
+    <Touchable
+      onPress={() => router.push(`/coach/${coach.id}`)}
+      accessibilityRole="button"
+      accessibilityLabel={`Coach ${coach.fullName}. View profile`}
     >
-      {coach.photo ? (
-        <Image
-          source={coach.photo}
-          style={{
-            width: 46,
-            height: 46,
-            borderRadius: 23,
-            borderWidth: 1,
-            borderColor: 'rgba(255,255,255,0.3)',
-          }}
-          contentFit="cover"
-          contentPosition={{ top: '15%', left: '50%' }}
-        />
-      ) : (
-        <View
-          style={{
-            width: 46,
-            height: 46,
-            borderRadius: 23,
-            backgroundColor: 'rgba(255,255,255,0.12)',
-            borderWidth: 1,
-            borderColor: 'rgba(255,255,255,0.3)',
-            alignItems: 'center',
-            justifyContent: 'center',
-          }}
-        >
+      <Glass
+        tone="onPhoto"
+        blur={30}
+        fill="rgba(255,255,255,0.08)"
+        borderColor="rgba(255,255,255,0.14)"
+        rounded={22}
+        style={{
+          marginTop: 20,
+          flexDirection: 'row',
+          alignItems: 'center',
+          gap: 14,
+          paddingVertical: 14,
+          paddingHorizontal: 16,
+        }}
+      >
+        {coach.photo ? (
+          <Image
+            source={coach.photo}
+            style={{
+              width: 46,
+              height: 46,
+              borderRadius: 23,
+              borderWidth: 1,
+              borderColor: 'rgba(255,255,255,0.3)',
+            }}
+            contentFit="cover"
+            contentPosition={{ top: '15%', left: '50%' }}
+          />
+        ) : (
+          <View
+            style={{
+              width: 46,
+              height: 46,
+              borderRadius: 23,
+              backgroundColor: 'rgba(255,255,255,0.12)',
+              borderWidth: 1,
+              borderColor: 'rgba(255,255,255,0.3)',
+              alignItems: 'center',
+              justifyContent: 'center',
+            }}
+          >
+            <Txt weight="extrabold" size={15} color={colors.cream}>
+              {coach.fullName
+                .split(' ')
+                .map((w) => w[0])
+                .slice(0, 2)
+                .join('')}
+            </Txt>
+          </View>
+        )}
+        <View style={{ gap: 1 }}>
+          <Txt weight="bold" size={10.5} tracking={1} color={colors.onDarkFaint}>
+            COACH
+          </Txt>
           <Txt weight="extrabold" size={15} color={colors.cream}>
-            {coach.fullName
-              .split(' ')
-              .map((w) => w[0])
-              .slice(0, 2)
-              .join('')}
+            {coach.fullName}
+          </Txt>
+          <Txt weight="medium" size={12} color={colors.onDarkMuted}>
+            {coach.title}
           </Txt>
         </View>
-      )}
-      <View style={{ gap: 1 }}>
-        <Txt weight="bold" size={10.5} tracking={1} color={colors.onDarkFaint}>
-          COACH
-        </Txt>
-        <Txt weight="extrabold" size={15} color={colors.cream}>
-          {coach.fullName}
-        </Txt>
-        <Txt weight="medium" size={12} color={colors.onDarkMuted}>
-          {coach.title}
-        </Txt>
-      </View>
-    </Glass>
+        <View style={{ marginLeft: 'auto' }}>
+          <Icon name="chevron" size={14} color={colors.cream} strokeWidth={2.2} />
+        </View>
+      </Glass>
+    </Touchable>
   );
 }
 

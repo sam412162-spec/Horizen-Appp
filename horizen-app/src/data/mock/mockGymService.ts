@@ -230,6 +230,11 @@ export function createMockGymService(): GymService {
         .sort(byStart);
     },
 
+    async getCoach(id) {
+      await delay(100);
+      return coaches[id] ?? null;
+    },
+
     async getClassSession(id) {
       await delay(100);
       return sessionFromId(id);

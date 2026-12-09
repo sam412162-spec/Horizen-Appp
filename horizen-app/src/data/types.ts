@@ -36,6 +36,13 @@ export interface Coach {
   fullName: string;
   title: string;
   photo?: ImageRef;
+  /** e.g. ["Personal trainer", "Group-class instructor"] */
+  roles?: string[];
+  /** Club they mostly coach at. */
+  club?: string;
+  bio?: string;
+  /** Short points on the coach profile, e.g. "11+ years of coaching experience". */
+  highlights?: string[];
 }
 
 /**
@@ -234,6 +241,7 @@ export interface GymService {
   // Classes
   getClassesForDay(date: Date): Promise<ClassSession[]>;
   getClassSession(sessionId: string): Promise<ClassSession | null>;
+  getCoach(coachId: string): Promise<Coach | null>;
   getBookings(memberId: string, filter: BookingFilter): Promise<ClassSession[]>;
   bookClass(memberId: string, sessionId: string): Promise<void>;
   cancelBooking(memberId: string, sessionId: string): Promise<void>;
