@@ -4,7 +4,7 @@ import { photos } from './sampleData';
  * Horizen's real weekly class timetable, used by the bundled (mock) data source.
  *
  * Where the gym has confirmed them, classes have their club, coach, length and
- * description (Tuesday to Thursday so far). The rest are left out and the screens hide them
+ * description (Tuesday to Saturday so far). The rest are left out and the screens hide them
  * until the gym confirms them: add `club`, `durationMin`, `coachId` (see
  * `coaches` in sampleData.ts) or `description` to a class.
  */
@@ -116,15 +116,46 @@ export const timetable: TimetableClass[] = [
   }),
   cls(THU, '18:00', 'Lower Body Strength'),
 
-  // Friday
-  cls(FRI, '05:30', 'Upper Body Strength'),
-  cls(FRI, '06:30', 'Upper Body Strength'),
-  cls(FRI, '07:30', 'Upper Body Strength'),
-  cls(FRI, '17:00', 'Upper Body Strength'),
+  // Friday (confirmed: Sea Point)
+  cls(FRI, '05:30', 'Horizen Strong (Upper)', {
+    club: 'Sea Point',
+    coachId: 'demi',
+    durationMin: 60,
+    description: STRONG,
+  }),
+  cls(FRI, '06:30', 'Horizen Strong (Upper)', {
+    club: 'Sea Point',
+    coachId: 'matthew',
+    durationMin: 60,
+    description: STRONG,
+  }),
+  cls(FRI, '07:30', 'Horizen Strong (Upper)', {
+    club: 'Sea Point',
+    coachId: 'chad',
+    durationMin: 60,
+    description: STRONG,
+  }),
+  cls(FRI, '17:00', 'Horizen Strong (Upper)', {
+    club: 'Sea Point',
+    coachId: 'ntsika',
+    durationMin: 60,
+    description: STRONG,
+  }),
 
-  // Saturday
-  cls(SAT, '08:00', 'Full Body Strength'),
-  cls(SAT, '09:00', 'Mobility', { isNew: true }),
+  // Saturday (confirmed: Sea Point)
+  cls(SAT, '08:00', 'Horizen Full-Body Strength', {
+    club: 'Sea Point',
+    coachId: 'maria',
+    durationMin: 60,
+    description: FULL_BODY_STRENGTH,
+  }),
+  cls(SAT, '09:15', 'Horizen Mobility Class', {
+    club: 'Sea Point',
+    coachId: 'maria',
+    durationMin: 60,
+    description: MOBILITY,
+    isNew: true,
+  }),
 ];
 
 /** Photo shown for a class: the gym-floor shot for strength work, the coach shot otherwise. */

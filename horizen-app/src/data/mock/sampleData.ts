@@ -106,12 +106,13 @@ export const coaches: Record<string, Coach> = {
     ],
   },
   maria: { id: 'maria', firstName: 'Maria', fullName: 'Maria Jacobs', title: 'Coach' },
+  chad: { id: 'chad', firstName: 'Chad', fullName: 'Chad Hellestoe', title: 'Coach' },
 };
 
 // The class timetable itself lives in timetable.ts.
 
 /** Classes the sample member starts with booked: the next session of each (timetable ids). */
-export const seededBookings: string[] = ['wed-1800', 'sat-0900'];
+export const seededBookings: string[] = ['wed-1800', 'sat-0915'];
 
 /** Classes the sample member attended: the most recent past session of each (timetable ids). */
 export const seededPastClasses: string[] = ['mon-0530', 'tue-0700', 'thu-0600'];

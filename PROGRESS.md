@@ -67,6 +67,12 @@ Needs the real backend or the App Store version:
    - **Android:** in Expo Go, tap **Scan QR code**.
 3. Sign in with any email and password. It's test data, and bookings and RSVPs reset when the app closes.
 
+## Friday and Saturday timetable (10 December 2026)
+- Friday at Sea Point: Horizen Strong (Upper) at 05:30 (Demi), 06:30 (Matthew), 07:30 (Chad) and 17:00 (Ntsika).
+- Saturday at Sea Point: Horizen Full-Body Strength at 08:00 and Horizen Mobility Class at 09:15, both with Maria.
+- All are 60 minutes. Added coach Chad Hellestoe.
+- Still needed: Monday's classes, Gardens on Friday and Saturday (if any), and the 18:00 Wednesday and Thursday classes.
+
 ## Coach profiles (9 December 2026)
 - Jayde Scagell, Hayden Byrne and De Villiers Visser now have their photo, roles, club, bio and highlights. Connor Andrew has his photo, roles and club (no bio yet).
 - Their photos show on their timetable rows and in the coach circle on their class pages.
