@@ -37,6 +37,9 @@ const MOBILITY =
 const FULL_BODY_STRENGTH =
   'The Full-Body Strength class combines all major strength movements that were performed within the week, bringing them all together with a well rounded full body workout. Testing both your lower and upper body strength.';
 
+const RUNSTRONG =
+  'RunStrong builds the strength runners need. Expect run-specific strength movements with a focus on conditioning and plenty of unilateral (single-leg and single-arm) work.';
+
 const MON = 1,
   TUE = 2,
   WED = 3,
@@ -56,6 +59,7 @@ const DESCRIPTIONS: Record<string, string> = {
   'Horizen Strong (Lower)': STRONG,
   'Horizen Mobility Class': MOBILITY,
   'Horizen Full-Body Strength': FULL_BODY_STRENGTH,
+  'RunStrong Group Class': RUNSTRONG,
 };
 
 function cls(weekday: Weekday, time: string, name: string, extra: Partial<TimetableClass> = {}): TimetableClass {
