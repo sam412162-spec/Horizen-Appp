@@ -4,7 +4,7 @@ import { photos } from './sampleData';
  * Horizen's real weekly class timetable, used by the bundled (mock) data source.
  *
  * Where the gym has confirmed them, classes have their club, coach, length and
- * description (Tuesday to Saturday so far). Two classes at the same day and time need an explicit `id`. The rest are left out and the screens hide them
+ * description (Monday to Saturday, except the 18:00 Wednesday and Thursday classes). Two classes at the same day and time need an explicit `id`. The rest are left out and the screens hide them
  * until the gym confirms them: add `club`, `durationMin`, `coachId` (see
  * `coaches` in sampleData.ts) or `description` to a class.
  */
@@ -51,11 +51,18 @@ function cls(weekday: Weekday, time: string, name: string, extra: Partial<Timeta
 }
 
 export const timetable: TimetableClass[] = [
-  // Monday
-  cls(MON, '05:30', 'Lower Body Strength'),
-  cls(MON, '06:30', 'Lower Body Strength'),
-  cls(MON, '07:30', 'Lower Body Strength'),
-  cls(MON, '18:00', 'Lower Body Strength'),
+  // Monday (confirmed: both clubs)
+  cls(MON, '05:30', 'Horizen Strong (Lower)', { club: 'Sea Point', coachId: 'demi', durationMin: 60 }),
+  cls(MON, '06:00', 'Horizen Strong (Lower)', { club: 'Gardens', coachId: 'hayden', durationMin: 60 }),
+  cls(MON, '06:30', 'Horizen Strong (Lower)', { club: 'Sea Point', coachId: 'maeve', durationMin: 60 }),
+  cls(MON, '07:30', 'Horizen Strong (Lower)', { club: 'Sea Point', coachId: 'chad', durationMin: 60 }),
+  cls(MON, '18:00', 'Horizen Strong (Lower)', { club: 'Sea Point', coachId: 'demi', durationMin: 60 }),
+  cls(MON, '18:00', 'Horizen Strong (Lower)', {
+    id: 'mon-1800gardens',
+    club: 'Gardens',
+    coachId: 'jayde',
+    durationMin: 60,
+  }),
 
   // Tuesday (confirmed: clubs, coaches, lengths and descriptions)
   cls(TUE, '06:00', 'Horizen Full-Body Strength', {
