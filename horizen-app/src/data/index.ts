@@ -4,6 +4,7 @@ import type { GymService } from './types';
 
 export * from './types';
 export { trailRunClub } from './trailRunClub';
+export { challenges, type Challenge } from './challenges';
 
 /**
  * The single data source used by the app. Screens only talk to `gym`, never to

@@ -85,6 +85,8 @@ function RootStack() {
         <Stack.Screen name="help" />
         <Stack.Screen name="feedback" />
         <Stack.Screen name="delete-account" />
+        <Stack.Screen name="run-club" />
+        <Stack.Screen name="challenge/[id]" />
       </Stack.Protected>
     </Stack>
   );

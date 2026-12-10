@@ -2,6 +2,10 @@
 
 _Last updated: 9 December 2026_
 
+## Done (10 December 2026): Run Club photos and Challenges
+- **Horizen Run Club** card has the gym's new text ("Find your pace", Saturday morning trails) and a swipeable strip of 6 run photos. The RSVP is now an optional "I'm coming". It shows on Classes on Saturdays and on its own Run Club page, opened from Home.
+- **Challenges** on Home: the live challenge (24 Days of Christmas) with its prizes and a page on how to take part, plus past challenges (Copenhagen Challenge). Edit them in `horizen-app/src/data/challenges.ts`.
+
 ## Done (10 December 2026): App Store review checks and Who's going
 - **Sign in with Apple** button on the sign-in screen (Apple requires it because we offer Google). Works on test data; the real version needs the Apple Developer account and `POST /auth/apple`.
 - **Delete account**: Settings → Account → Delete account. A screen explains what happens, then asks to confirm. The backend should close the account and blank personal details, not hard-delete (`DELETE /me`).

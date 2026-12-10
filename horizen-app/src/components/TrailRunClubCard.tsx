@@ -1,5 +1,6 @@
+import { Image } from 'expo-image';
 import { useState } from 'react';
-import { Linking, View, type StyleProp, type ViewStyle } from 'react-native';
+import { Linking, ScrollView, View, type StyleProp, type ViewStyle } from 'react-native';
 
 import { Alert } from '@/utils/alert';
 
@@ -38,9 +39,9 @@ export function TrailRunClubCard({ date, style }: { date: Date; style?: StylePro
   };
 
   const onCancel = () => {
-    Alert.alert('Cancel your RSVP?', `${trailRunClub.title} • ${dayLabel.toLowerCase()}`, [
+    Alert.alert('Not coming after all?', `${trailRunClub.title} • ${dayLabel.toLowerCase()}`, [
       { text: 'Keep', style: 'cancel' },
-      { text: 'Cancel RSVP', style: 'destructive', onPress: () => setGoing(false) },
+      { text: 'Not coming', style: 'destructive', onPress: () => setGoing(false) },
     ]);
   };
 
@@ -48,42 +49,40 @@ export function TrailRunClubCard({ date, style }: { date: Date; style?: StylePro
 
   return (
     <Glass elevated style={[{ padding: 20 }, style]}>
-      <Txt weight="extrabold" size={17} accessibilityRole="header">
+      <Txt weight="extrabold" size={10.5} tracking={2} color={colors.label}>
+        {trailRunClub.kicker}
+      </Txt>
+      <Txt weight="extrabold" size={19} style={{ marginTop: 4 }} accessibilityRole="header">
         {trailRunClub.title}
       </Txt>
-      <Txt weight="medium" size={12.5} color={colors.muted} style={{ marginTop: 3 }}>
+      <Txt weight="semibold" size={13} color={colors.mutedDeep} style={{ marginTop: 4, lineHeight: 19 }}>
         {trailRunClub.tagline}
       </Txt>
 
-      <Txt weight="bold" size={10.5} tracking={1} color={colors.label} style={{ marginTop: 18 }}>
-        CHOOSE YOUR ADVENTURE
-      </Txt>
-      <View style={{ marginTop: 10, flexDirection: 'row', flexWrap: 'wrap', gap: 8 }}>
-        {trailRunClub.adventures.map((a) => (
-          <View
-            key={a}
-            style={{
-              borderRadius: radius.pill,
-              borderWidth: 1,
-              borderColor: colors.glassBorderStrong,
-              backgroundColor: 'rgba(255,255,255,0.5)',
-              paddingHorizontal: 13,
-              paddingVertical: 7,
-            }}
-          >
-            <Txt weight="extrabold" size={11.5} color={colors.chipText}>
-              {a}
-            </Txt>
-          </View>
-        ))}
-      </View>
+      <RunPhotos style={{ marginTop: 16 }} />
 
-      <Txt weight="semibold" size={13} color={colors.mutedDeep} style={{ marginTop: 18, lineHeight: 20 }}>
-        {trailRunClub.welcome}
-      </Txt>
-      <Txt weight="medium" size={12.5} color={colors.muted} style={{ marginTop: 8, lineHeight: 19 }}>
-        {trailRunClub.details}
-      </Txt>
+      <View
+        style={{
+          marginTop: 16,
+          flexDirection: 'row',
+          alignItems: 'center',
+          gap: 12,
+          padding: 14,
+          borderRadius: radius.md,
+          borderCurve: 'continuous',
+          backgroundColor: colors.pinkTile,
+        }}
+      >
+        <Icon name="calendar" size={16} />
+        <View style={{ flex: 1 }}>
+          <Txt weight="extrabold" size={13.5}>
+            {trailRunClub.sessionTitle}
+          </Txt>
+          <Txt weight="medium" size={12} color={colors.muted} style={{ marginTop: 2, lineHeight: 17 }}>
+            {trailRunClub.sessionText}
+          </Txt>
+        </View>
+      </View>
 
       {going ? (
         <Touchable
@@ -93,7 +92,7 @@ export function TrailRunClubCard({ date, style }: { date: Date; style?: StylePro
           }}
           disabled={busy}
           accessibilityRole="button"
-          accessibilityLabel={`You're going ${dayLabel}. Tap to cancel your RSVP.`}
+          accessibilityLabel={`You're coming ${dayLabel}. Tap to change.`}
           style={{
             marginTop: 20,
             paddingVertical: 15,
@@ -110,17 +109,23 @@ export function TrailRunClubCard({ date, style }: { date: Date; style?: StylePro
         >
           <Icon name="check" size={15} color={colors.roseDeep} strokeWidth={2.5} />
           <Txt weight="extrabold" size={12.5} tracking={2.5} color={colors.roseDeep}>
-            YOU&apos;RE GOING — {dayLabel.toUpperCase()}
+            YOU&apos;RE COMING — {dayLabel.toUpperCase()}
           </Txt>
         </Touchable>
       ) : (
         <CtaButton
-          label="RSVP"
+          label="I'M COMING"
           compact
           loading={busy || (rsvp.loading && rsvp.data === undefined)}
           onPress={() => setGoing(true)}
           style={{ marginTop: 20 }}
         />
+      )}
+
+      {!going && (
+        <Txt weight="semibold" size={11} color={colors.faint} style={{ marginTop: 6, textAlign: 'center' }}>
+          Optional. It just lets the coaches know who to look out for.
+        </Txt>
       )}
 
       <CtaButton
@@ -135,14 +140,41 @@ export function TrailRunClubCard({ date, style }: { date: Date; style?: StylePro
       />
       {!whatsappUrl && (
         <Txt weight="semibold" size={11} color={colors.faint} style={{ marginTop: 8, textAlign: 'center' }}>
-          Link coming soon
+          The group link is on its way. Ask at the front desk to be added.
         </Txt>
       )}
 
       <View style={{ marginTop: 18, height: 1, backgroundColor: colors.hairline }} />
       <Txt weight="bold" size={12} color={colors.roseDeep} style={{ marginTop: 14, textAlign: 'center' }}>
-        {trailRunClub.footer}
+        {trailRunClub.rhythm}
       </Txt>
     </Glass>
+  );
+}
+
+/** Swipeable strip of photos from past runs. */
+export function RunPhotos({ style, height = 170 }: { style?: StyleProp<ViewStyle>; height?: number }) {
+  return (
+    <View style={style}>
+      <Txt weight="extrabold" size={13}>
+        {trailRunClub.galleryTitle}
+      </Txt>
+      <ScrollView
+        horizontal
+        showsHorizontalScrollIndicator={false}
+        style={{ marginTop: 10, marginHorizontal: -20 }}
+        contentContainerStyle={{ paddingHorizontal: 20, gap: 10 }}
+      >
+        {trailRunClub.photos.map((photo, i) => (
+          <Image
+            key={i}
+            source={photo}
+            style={{ width: height * 0.75, height, borderRadius: 16 }}
+            contentFit="cover"
+            accessibilityLabel={`Run Club photo ${i + 1} of ${trailRunClub.photos.length}`}
+          />
+        ))}
+      </ScrollView>
+    </View>
   );
 }

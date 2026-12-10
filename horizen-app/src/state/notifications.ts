@@ -70,7 +70,7 @@ export function useNotifications() {
         id: `trail-${new Date(now + toSat * 86_400_000).toDateString()}`,
         icon: 'flame',
         title: trailRunClub.title,
-        body: `${toSat === 0 ? 'Today' : toSat === 1 ? 'Tomorrow' : 'This Saturday'}: free community run. Tap to RSVP.`,
+        body: `${toSat === 0 ? 'Today' : toSat === 1 ? 'Tomorrow' : 'This Saturday'}: free trail run. Easy pace, no sign-up needed.`,
         href: '/classes',
       });
     }
