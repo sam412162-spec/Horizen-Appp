@@ -33,6 +33,7 @@ const coachPhotos = {
   ntsika: require('../../../assets/images/coaches/ntsika.jpg'),
   matthew: require('../../../assets/images/coaches/matthew.jpg'),
   kyra: require('../../../assets/images/coaches/kyra.jpg'),
+  maria: require('../../../assets/images/coaches/maria.jpg'),
 };
 
 export const sampleMember: Member = {
@@ -186,6 +187,7 @@ export const coaches: Record<string, Coach> = {
     firstName: 'Maria',
     fullName: 'Maria Alyssa Jacobs',
     title: 'Personal trainer · Group-class instructor',
+    photo: coachPhotos.maria,
     roles: ['Personal trainer', 'Group-class instructor'],
     club: 'Sea Point',
     bio: 'With a strong background in mobility and strength training, Maria is committed to helping individuals unlock their full physical potential.',
