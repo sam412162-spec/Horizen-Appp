@@ -19,8 +19,10 @@ This is the REST API the member app calls when `EXPO_PUBLIC_DATA_SOURCE=api`. It
 | --- | --- | --- | --- |
 | POST | `/auth/login` | `{ email, password }` | `{ token, member: Member }`; `401` wrong details, `429` after 10 failed attempts in 15 min |
 | POST | `/auth/google` | `{ idToken }` | `{ token, member: Member }` *(later)* |
+| POST | `/auth/apple` | `{ identityToken }` | `{ token, member: Member }` *(later; Apple requires it on iOS alongside Google)* |
 | POST | `/auth/logout` | – | `204` (revokes the token) |
 | GET | `/me` | – | `Member` (used to restore the session on app start) |
+| DELETE | `/me` | – | `204`. Closes the account (Apple requires this in the app): cancel future billing and bookings, revoke tokens and the check-in code, and blank personal fields (name, email, phone, photo). Keep the row and past invoices; don't hard-delete. |
 
 ## Membership & home
 
@@ -41,6 +43,9 @@ This is the REST API the member app calls when `EXPO_PUBLIC_DATA_SOURCE=api`. It
 | GET | `/me/bookings?filter=upcoming\|past` | `ClassSession[]` |
 | POST | `/classes/:sessionId/booking` | `204`, or `409 class_full` / `409 already_booked` |
 | DELETE | `/classes/:sessionId/booking` | `204` |
+| GET | `/classes/:sessionId/attendees` | `{ shown: { id, firstName, avatar?, isYou? }[], bookedCount }`: only members with `showInClassLists` on are in `shown`. Never return or hint at who is hidden. |
+| GET | `/me/privacy` | `{ showInClassLists: boolean }` (default `false`) |
+| PUT | `/me/privacy` | body `{ showInClassLists }`, `204` |
 
 ## Workouts & progress
 

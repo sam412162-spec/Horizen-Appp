@@ -46,7 +46,9 @@ export type IconName =
   | 'pause'
   | 'phone'
   | 'mail'
-  | 'pin';
+  | 'pin'
+  | 'trash'
+  | 'users';
 
 type Props = {
   name: IconName;
@@ -155,6 +157,16 @@ function renderIcon(name: IconName, p: Record<string, unknown>, color: string, f
         <>
           <Rect {...p} x={3} y={5} width={18} height={14} rx={2.5} />
           <Path {...p} d="M3.5 6.5 12 13l8.5-6.5" />
+        </>
+      );
+    case 'trash':
+      return <Path {...p} d="M4 7h16M9.5 7V4.5h5V7M6.5 7l1 13h9l1-13M10 11v5.5M14 11v5.5" />;
+    case 'users':
+      return (
+        <>
+          <Circle {...p} cx={9} cy={8} r={3.5} />
+          <Path {...p} d="M2.5 20c.6-3.6 3.2-5.5 6.5-5.5s5.9 1.9 6.5 5.5" />
+          <Path {...p} d="M15.5 4.8a3.5 3.5 0 0 1 0 6.4M18 14.8c2 .7 3.2 2.5 3.5 5.2" />
         </>
       );
     case 'pin':

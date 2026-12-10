@@ -1,5 +1,6 @@
 import type {
   Billing,
+  ClassAttendees,
   CheckInStatus,
   CheckoutSession,
   ClassSession,
@@ -110,6 +111,15 @@ export function createApiGymService(): GymService {
       // which is then exchanged at POST /auth/google { idToken }.
       throw new Error('Google sign-in is not set up yet. Please use email and password.');
     },
+    async signInWithApple() {
+      // Needs the Apple Developer account and expo-apple-authentication to get an identity
+      // token, which is then exchanged at POST /auth/apple { identityToken }.
+      throw new Error('Sign in with Apple is not set up yet. Please use email and password.');
+    },
+    async deleteAccount() {
+      await request<void>('DELETE', '/me');
+      await setToken(null);
+    },
     async signOut() {
       await post('/auth/logout').catch(() => {});
       await setToken(null);
@@ -138,6 +148,11 @@ export function createApiGymService(): GymService {
     },
     getBookings: (_m, filter) => get<ClassSession[]>(`/me/bookings?filter=${filter}`),
     bookClass: (_m, id) => post<void>(`/classes/${encodeURIComponent(id)}/booking`),
+    getClassAttendees: (id) => get<ClassAttendees>(`/classes/${encodeURIComponent(id)}/attendees`),
+    getShowInClassLists: async () => (await get<{ showInClassLists: boolean }>('/me/privacy')).showInClassLists,
+    setShowInClassLists: async (_m, show) => {
+      await request<void>('PUT', '/me/privacy', { showInClassLists: show });
+    },
     cancelBooking: (_m, id) => request<void>('DELETE', `/classes/${encodeURIComponent(id)}/booking`),
 
     // The backend doesn't take Trail Run Club RSVPs yet.

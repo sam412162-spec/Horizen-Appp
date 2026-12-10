@@ -219,6 +219,25 @@ export interface FeedbackInput {
   contactOk: boolean;
 }
 
+/** A member booked into a class who chose to show their name in class lists. */
+export interface ClassAttendee {
+  id: string;
+  firstName: string;
+  avatar?: ImageRef;
+  /** The signed-in member. */
+  isYou?: boolean;
+}
+
+/**
+ * Who's going to a class. Only members who switched on "Show me in class lists"
+ * are named; members who keep it private are left out, and nobody is told who.
+ */
+export interface ClassAttendees {
+  shown: ClassAttendee[];
+  /** Everyone booked, shown or not, so the class's size is known. */
+  bookedCount: number;
+}
+
 export interface GymService {
   // Auth
   signIn(email: string, password: string): Promise<Member>;
@@ -227,7 +246,15 @@ export interface GymService {
   /** Email a password-reset link. Resolves the same whether or not the email has an account. */
   requestPasswordReset(email: string): Promise<void>;
   signInWithGoogle(): Promise<Member>;
+  /** Sign in with Apple. Apple requires it on iOS whenever another social sign-in is offered. */
+  signInWithApple(): Promise<Member>;
   signOut(): Promise<void>;
+  /**
+   * Close the member's account (Apple requires this in the app). The backend removes their
+   * personal details and marks the account closed rather than erasing the record, so
+   * payment history the gym must keep stays intact. Future payments are cancelled.
+   */
+  deleteAccount(memberId: string): Promise<void>;
   /** Restore a saved session on app start. Resolves null when signed out. */
   restoreSession(): Promise<Member | null>;
 
@@ -244,6 +271,11 @@ export interface GymService {
   getCoach(coachId: string): Promise<Coach | null>;
   getBookings(memberId: string, filter: BookingFilter): Promise<ClassSession[]>;
   bookClass(memberId: string, sessionId: string): Promise<void>;
+  /** Members going to a class who chose to be shown (see ClassAttendees). */
+  getClassAttendees(sessionId: string): Promise<ClassAttendees>;
+  /** Whether the member's first name shows in class lists. Off until they switch it on. */
+  getShowInClassLists(memberId: string): Promise<boolean>;
+  setShowInClassLists(memberId: string, show: boolean): Promise<void>;
   cancelBooking(memberId: string, sessionId: string): Promise<void>;
 
   // Trail Run Club (Saturdays). `date` is the Saturday's yyyy-mm-dd.

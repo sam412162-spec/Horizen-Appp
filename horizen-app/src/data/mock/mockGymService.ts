@@ -1,4 +1,13 @@
-import type { BookingFilter, ClassSession, FeedbackInput, GymService, Invoice, Member, Visit } from '../types';
+import type {
+  BookingFilter,
+  ClassAttendee,
+  ClassSession,
+  FeedbackInput,
+  GymService,
+  Invoice,
+  Member,
+  Visit,
+} from '../types';
 import { addDays, startOfDay, toDateKey } from '../../utils/date';
 import { intervalMonths } from '../../utils/money';
 import {
@@ -16,6 +25,7 @@ import {
   seededInvoices,
   seededPastClasses,
   seededVisits,
+  sampleClassmates,
   todayOverview,
   workouts,
 } from './sampleData';
@@ -88,6 +98,29 @@ function notOverYet(s: ClassSession, now = Date.now()) {
   return new Date(s.startsAt).getTime() + (s.durationMin ?? 0) * 60_000 > now;
 }
 
+/** Small stable number from a string, so each class gets the same sample classmates every time. */
+function hash(s: string) {
+  let h = 0;
+  for (let i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) >>> 0;
+  return h;
+}
+
+/**
+ * Sample members booked into a class: between 4 and 13 of them, about half of whom
+ * chose to show their name.
+ */
+function sampleAttendees(sessionId: string): { shown: ClassAttendee[]; hiddenCount: number } {
+  const h = hash(sessionId);
+  const count = 4 + (h % 10);
+  const start = h % sampleClassmates.length;
+  const people = Array.from({ length: count }, (_, i) => sampleClassmates[(start + i * 7) % sampleClassmates.length]);
+  const shown = people.filter((_, i) => (h >> i) & 1);
+  return {
+    shown: shown.map((firstName, i) => ({ id: `${sessionId}-m${i}`, firstName })),
+    hiddenCount: count - shown.length,
+  };
+}
+
 function seedVisits(): Visit[] {
   const today = startOfDay(new Date());
   return seededVisits.map(([daysAgo, time, minutes], i) => {
@@ -128,6 +161,8 @@ export function createMockGymService(): GymService {
   // Saturdays (yyyy-mm-dd) the member has RSVP'd to the Trail Run Club for.
   const trailRunRsvps = new Set<string>();
   let calorieGoal = defaultCalorieGoal;
+  // "Show me in class lists": off until the member switches it on.
+  let showInClassLists = false;
   let member: Member | null = null;
   const visits = seedVisits();
   let openVisit: Visit | null = null;
@@ -180,8 +215,23 @@ export function createMockGymService(): GymService {
       return member;
     },
 
+    async signInWithApple() {
+      await delay(500);
+      member = sampleMember;
+      return member;
+    },
+
     async signOut() {
       member = null;
+    },
+
+    async deleteAccount() {
+      await delay(700);
+      // The real backend removes personal details and closes the account.
+      member = null;
+      booked.clear();
+      trailRunRsvps.clear();
+      showInClassLists = false;
     },
 
     async restoreSession() {
@@ -259,6 +309,26 @@ export function createMockGymService(): GymService {
       await delay(300);
       if (!sessionFromId(id)) throw new Error('This class could not be found.');
       booked.add(id);
+    },
+
+    async getClassAttendees(id) {
+      await delay(150);
+      const { shown, hiddenCount } = sampleAttendees(id);
+      const youBooked = booked.has(id);
+      const you: ClassAttendee[] =
+        youBooked && showInClassLists && member
+          ? [{ id: member.id, firstName: member.firstName, avatar: member.avatar, isYou: true }]
+          : [];
+      return { shown: [...you, ...shown], bookedCount: shown.length + hiddenCount + (youBooked ? 1 : 0) };
+    },
+
+    async getShowInClassLists() {
+      return showInClassLists;
+    },
+
+    async setShowInClassLists(_memberId, show) {
+      await delay(200);
+      showInClassLists = show;
     },
 
     async cancelBooking(_memberId, id) {

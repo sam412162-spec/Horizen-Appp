@@ -84,6 +84,7 @@ function RootStack() {
         <Stack.Screen name="refer" />
         <Stack.Screen name="help" />
         <Stack.Screen name="feedback" />
+        <Stack.Screen name="delete-account" />
       </Stack.Protected>
     </Stack>
   );

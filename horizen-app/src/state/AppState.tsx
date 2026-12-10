@@ -8,8 +8,15 @@ interface AppState {
   member: Member | null;
   signIn(email: string, password: string): Promise<void>;
   signInWithGoogle(): Promise<void>;
+  signInWithApple(): Promise<void>;
   register(details: NewMemberDetails): Promise<void>;
   signOut(): Promise<void>;
+  /** Close the account and sign out. */
+  deleteAccount(): Promise<void>;
+
+  /** Whether the member's first name shows in class lists (off by default). */
+  showInClassLists: boolean;
+  setShowInClassLists(show: boolean): Promise<void>;
 
   /** Session ids the member has booked (drives "BOOK CLASS" vs "BOOKED"). */
   bookedIds: ReadonlySet<string>;
@@ -36,13 +43,19 @@ export function AppProvider({ children }: { children: ReactNode }) {
   const [bookedIds, setBookedIds] = useState<Set<string>>(new Set());
   const [bookmarks, setBookmarks] = useState<Set<string>>(new Set());
   const [calorieGoal, setGoal] = useState(2000);
+  const [showInClassLists, setShowState] = useState(false);
   const [dataVersion, setVersion] = useState(0);
   const bump = () => setVersion((v) => v + 1);
 
   const hydrate = useCallback(async (m: Member) => {
-    const [upcoming, goal] = await Promise.all([gym.getBookings(m.id, 'upcoming'), gym.getCalorieGoal(m.id)]);
+    const [upcoming, goal, show] = await Promise.all([
+      gym.getBookings(m.id, 'upcoming'),
+      gym.getCalorieGoal(m.id),
+      gym.getShowInClassLists(m.id).catch(() => false),
+    ]);
     setBookedIds(new Set(upcoming.map((s) => s.id)));
     setGoal(goal);
+    setShowState(show);
     setMember(m);
   }, []);
 
@@ -62,6 +75,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
       bookmarks,
       calorieGoal,
       dataVersion,
+      showInClassLists,
       notifyChanged: bump,
 
       async signIn(email, password) {
@@ -70,6 +84,9 @@ export function AppProvider({ children }: { children: ReactNode }) {
       async signInWithGoogle() {
         await hydrate(await gym.signInWithGoogle());
       },
+      async signInWithApple() {
+        await hydrate(await gym.signInWithApple());
+      },
       async register(details) {
         await hydrate(await gym.register(details));
       },
@@ -77,6 +94,26 @@ export function AppProvider({ children }: { children: ReactNode }) {
         await gym.signOut();
         setMember(null);
         setBookedIds(new Set());
+      },
+      async deleteAccount() {
+        if (!member) return;
+        await gym.deleteAccount(member.id);
+        setMember(null);
+        setBookedIds(new Set());
+        setBookmarks(new Set());
+        setShowState(false);
+      },
+      async setShowInClassLists(show) {
+        if (!member) return;
+        const before = showInClassLists;
+        setShowState(show);
+        try {
+          await gym.setShowInClassLists(member.id, show);
+          bump();
+        } catch (e) {
+          setShowState(before);
+          throw e;
+        }
       },
 
       async toggleBooking(sessionId) {
@@ -119,7 +156,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
         bump();
       },
     }),
-    [sessionChecked, member, bookedIds, bookmarks, calorieGoal, dataVersion, hydrate],
+    [sessionChecked, member, bookedIds, bookmarks, calorieGoal, dataVersion, showInClassLists, hydrate],
   );
 
   return <Ctx.Provider value={value}>{children}</Ctx.Provider>;

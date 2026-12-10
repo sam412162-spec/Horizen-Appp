@@ -12,7 +12,7 @@ import { Glass } from '@/components/Glass';
 import { Icon } from '@/components/Icon';
 import { Txt } from '@/components/Txt';
 import { CtaButton, IconButton, Loading, tapFeedback, Touchable } from '@/components/ui';
-import { gym, type Coach } from '@/data';
+import { gym, type ClassAttendees, type Coach } from '@/data';
 import { useApp } from '@/state/AppState';
 import { useAsync } from '@/state/useAsync';
 import { shareText } from '@/utils/share';
@@ -23,12 +23,13 @@ export default function ClassDetailScreen() {
   const { id } = useLocalSearchParams<{ id: string }>();
   const insets = useSafeAreaInsets();
   const { height } = useWindowDimensions();
-  const { bookedIds, toggleBooking } = useApp();
+  const { bookedIds, toggleBooking, dataVersion } = useApp();
   const [busy, setBusy] = useState(false);
   const [openedAt] = useState(() => Date.now());
 
   const { data: session, loading, error } = useAsync(() => gym.getClassSession(id), [id]);
   const booked = session ? bookedIds.has(session.id) : false;
+  const { data: attendees } = useAsync(() => gym.getClassAttendees(id), [id, dataVersion]);
   const start = session ? new Date(session.startsAt) : null;
   const whenLabel = start ? `${relativeDayLabel(start).toUpperCase()} ${formatTime(start)}` : '';
   const isPast = start ? start.getTime() < openedAt : false;
@@ -128,6 +129,8 @@ export default function ClassDetailScreen() {
 
             {session.coach && <CoachCard coach={session.coach} />}
 
+            {attendees && <WhosGoing attendees={attendees} booked={booked} />}
+
             {isPast && !booked ? (
               <Txt weight="bold" size={12.5} color={colors.onDarkFaint} style={{ marginTop: 24, textAlign: 'center' }}>
                 This class has already started.
@@ -178,6 +181,100 @@ function TagChips({ tags }: { tags: string[] }) {
         </Glass>
       ))}
     </View>
+  );
+}
+
+const avatarTones = ['#AA7155', '#8A5238', '#C6AD9D', '#6E4A3A', '#B8866B'];
+
+/**
+ * Members going to this class who chose to show their name. Members who keep it
+ * private are only counted in the total; they're never named or pointed out.
+ */
+function WhosGoing({ attendees, booked }: { attendees: ClassAttendees; booked: boolean }) {
+  const { showInClassLists, setShowInClassLists } = useApp();
+  const { shown, bookedCount } = attendees;
+  const names = shown.map((a) => (a.isYou ? 'You' : a.firstName));
+  const sentence =
+    names.length === 0
+      ? 'Nobody has shared their name for this class yet.'
+      : names.length <= 3
+        ? `${names.slice(0, -1).join(', ')}${names.length > 1 ? ' and ' : ''}${names[names.length - 1]}`
+        : `${names.slice(0, 3).join(', ')} and ${names.length - 3} more`;
+  const toggleMe = () =>
+    setShowInClassLists(!showInClassLists).catch((e) =>
+      Alert.alert('Could not save', e instanceof Error ? e.message : 'Please try again.'),
+    );
+
+  return (
+    <Glass
+      tone="onPhoto"
+      blur={30}
+      fill="rgba(255,255,255,0.08)"
+      borderColor="rgba(255,255,255,0.14)"
+      rounded={22}
+      style={{ marginTop: 14, paddingVertical: 14, paddingHorizontal: 16, gap: 10 }}
+    >
+      <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' }}>
+        <Txt weight="bold" size={10.5} tracking={1} color={colors.onDarkFaint}>
+          WHO&apos;S GOING
+        </Txt>
+        <Txt weight="bold" size={11.5} color={colors.onDarkMuted}>
+          {bookedCount} booked
+        </Txt>
+      </View>
+
+      {shown.length > 0 && (
+        <View style={{ flexDirection: 'row' }} accessible={false}>
+          {shown.slice(0, 7).map((a, i) => (
+            <View
+              key={a.id}
+              style={{
+                width: 34,
+                height: 34,
+                borderRadius: 17,
+                marginLeft: i === 0 ? 0 : -8,
+                backgroundColor: a.isYou
+                  ? colors.cream
+                  : avatarTones[(a.firstName.charCodeAt(0) + i) % avatarTones.length],
+                borderWidth: 2,
+                borderColor: 'rgba(20,14,12,0.9)',
+                alignItems: 'center',
+                justifyContent: 'center',
+                overflow: 'hidden',
+              }}
+            >
+              {a.avatar ? (
+                <Image source={a.avatar} style={{ width: '100%', height: '100%' }} contentFit="cover" />
+              ) : (
+                <Txt weight="extrabold" size={12.5} color={a.isYou ? colors.ink : colors.cream}>
+                  {a.firstName[0]}
+                </Txt>
+              )}
+            </View>
+          ))}
+          {shown.length > 7 && (
+            <Txt weight="bold" size={12} color={colors.onDarkMuted} style={{ alignSelf: 'center', marginLeft: 8 }}>
+              +{shown.length - 7}
+            </Txt>
+          )}
+        </View>
+      )}
+
+      <Txt weight="semibold" size={13} color={colors.cream} style={{ lineHeight: 19 }}>
+        {sentence}
+      </Txt>
+
+      {booked && (
+        <Touchable onPress={toggleMe} accessibilityRole="button" hitSlop={6}>
+          <Txt weight="medium" size={12} color={colors.onDarkMuted} style={{ lineHeight: 18 }}>
+            {showInClassLists ? 'Your name is on this list. ' : 'You’re private, so you’re not on this list. '}
+            <Txt weight="extrabold" size={12} color={colors.pink}>
+              {showInClassLists ? 'Hide me' : 'Show me'}
+            </Txt>
+          </Txt>
+        </Touchable>
+      )}
+    </Glass>
   );
 }
 

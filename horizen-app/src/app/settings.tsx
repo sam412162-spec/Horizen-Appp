@@ -7,6 +7,8 @@ import { Glass } from '@/components/Glass';
 import { Icon, type IconName } from '@/components/Icon';
 import { Txt } from '@/components/Txt';
 import { PillToggle, Screen, ScreenHeader, Touchable } from '@/components/ui';
+import { useApp } from '@/state/AppState';
+import { Alert } from '@/utils/alert';
 import { setPreference, usePreferences, type ThemeChoice } from '@/state/preferences';
 import { colors, edge } from '@/theme';
 
@@ -27,11 +29,18 @@ type Row = {
   onPress?: () => void;
   /** Shown under the row while it's open. */
   options?: ReactNode;
+  /** Red text, for actions like deleting the account. */
+  danger?: boolean;
 };
 
 /** Settings: app preferences, about and contact. Opened from the gear on the Profile tab. */
 export default function SettingsScreen() {
   const prefs = usePreferences();
+  const { showInClassLists, setShowInClassLists } = useApp();
+  const setShow = (show: boolean) =>
+    setShowInClassLists(show).catch((e) =>
+      Alert.alert('Could not save', e instanceof Error ? e.message : 'Please try again.'),
+    );
   const [open, setOpen] = useState<string | null>(null);
   const toggle = (name: string) => setOpen((o) => (o === name ? null : name));
 
@@ -87,6 +96,38 @@ export default function SettingsScreen() {
     },
   ];
 
+  const privacy: Row[] = [
+    {
+      icon: 'users',
+      name: 'Show me in class lists',
+      subtitle: 'Members booked into the same class see your first name',
+      value: showInClassLists ? 'On' : 'Off',
+      onPress: () => toggle('Show me in class lists'),
+      options: (
+        <View style={{ paddingLeft: 50, paddingBottom: 14, gap: 10 }}>
+          <View style={{ flexDirection: 'row', gap: 8 }}>
+            <PillToggle label="Show me" active={showInClassLists} onPress={() => setShow(true)} />
+            <PillToggle label="Keep me private" active={!showInClassLists} onPress={() => setShow(false)} />
+          </View>
+          <Txt weight="medium" size={11.5} color={colors.muted} style={{ lineHeight: 17 }}>
+            Private means you won&apos;t appear in any list, and nobody is told you&apos;re hiding. You can still see
+            the members who chose to show.
+          </Txt>
+        </View>
+      ),
+    },
+  ];
+
+  const account: Row[] = [
+    {
+      icon: 'trash',
+      name: 'Delete account',
+      subtitle: 'Close your account and remove your details',
+      danger: true,
+      onPress: () => router.push('/delete-account'),
+    },
+  ];
+
   const about: Row[] = [
     { icon: 'info', name: 'Version', subtitle: 'Test version', value: appVersion, infoOnly: true },
     { icon: 'document', name: 'Terms & Conditions', onPress: () => router.push('/legal/terms') },
@@ -107,8 +148,10 @@ export default function SettingsScreen() {
     <Screen withTabBar={false}>
       <ScreenHeader title="Settings" />
       <Section rows={preferences} open={open} />
+      <Section title="Privacy" rows={privacy} open={open} />
       <Section title="About" rows={about} open={open} />
       <Section title="Contact" rows={contact} open={open} />
+      <Section title="Account" rows={account} open={open} />
     </Screen>
   );
 }
@@ -153,10 +196,10 @@ function SettingsRow({ row, expanded }: { row: Row; expanded: boolean }) {
           justifyContent: 'center',
         }}
       >
-        <Icon name={row.icon} size={15} />
+        <Icon name={row.icon} size={15} color={row.danger ? colors.alert : colors.ink} />
       </View>
       <View style={{ flex: 1 }}>
-        <Txt weight="bold" size={13.5}>
+        <Txt weight="bold" size={13.5} color={row.danger ? colors.alert : undefined}>
           {row.name}
         </Txt>
         {row.subtitle && (

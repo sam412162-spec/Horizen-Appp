@@ -234,6 +234,30 @@ export const coaches: Record<string, Coach> = {
 // The class timetable itself lives in timetable.ts.
 
 /** Classes the sample member starts with booked: the next session of each (timetable ids). */
+/** First names of sample members who might be booked into a class. */
+export const sampleClassmates = [
+  'Thandi',
+  'Liam',
+  'Aisha',
+  'Pieter',
+  'Zanele',
+  'Josh',
+  'Naledi',
+  'Ruan',
+  'Megan',
+  'Sipho',
+  'Chloe',
+  'Yusuf',
+  'Lerato',
+  'Daniel',
+  'Amahle',
+  'Ethan',
+  'Kayla',
+  'Bongani',
+  'Sarah',
+  'Tariq',
+];
+
 export const seededBookings: string[] = ['wed-1800', 'sat-0915'];
 
 /** Classes the sample member attended: the most recent past session of each (timetable ids). */

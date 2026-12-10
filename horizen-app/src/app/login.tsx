@@ -16,12 +16,12 @@ import { colors, fonts, radius, shadow, themedStyles } from '@/theme';
 
 export default function LoginScreen() {
   const insets = useSafeAreaInsets();
-  const { signIn, signInWithGoogle } = useApp();
+  const { signIn, signInWithGoogle, signInWithApple } = useApp();
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [showPw, setShowPw] = useState(false);
   const [error, setError] = useState<string | null>(null);
-  const [busy, setBusy] = useState<'email' | 'google' | null>(null);
+  const [busy, setBusy] = useState<'email' | 'google' | 'apple' | null>(null);
   const missing = error !== null;
 
   const submit = async () => {
@@ -45,6 +45,16 @@ export default function LoginScreen() {
       await signInWithGoogle();
     } catch (e) {
       setError(e instanceof Error ? e.message : 'Google sign in failed.');
+      setBusy(null);
+    }
+  };
+
+  const apple = async () => {
+    setBusy('apple');
+    try {
+      await signInWithApple();
+    } catch (e) {
+      setError(e instanceof Error ? e.message : 'Sign in with Apple failed.');
       setBusy(null);
     }
   };
@@ -183,7 +193,21 @@ export default function LoginScreen() {
             <View style={styles.orLine} />
           </View>
 
-          <Touchable onPress={google} disabled={!!busy} accessibilityRole="button">
+          {/* Apple's own button style: solid black (white in dark mode) with the Apple logo. */}
+          <Touchable
+            onPress={apple}
+            disabled={!!busy}
+            accessibilityRole="button"
+            accessibilityLabel="Sign in with Apple"
+            style={[styles.apple, { backgroundColor: colors.ink }]}
+          >
+            <AppleLogo color={colors.cream} />
+            <Txt weight="extrabold" size={13.5} tracking={0.2} color={colors.cream}>
+              {busy === 'apple' ? 'Signing in…' : 'Sign in with Apple'}
+            </Txt>
+          </Touchable>
+
+          <Touchable onPress={google} disabled={!!busy} accessibilityRole="button" style={{ marginTop: 12 }}>
             <Glass
               fill="rgba(255,255,255,0.5)"
               borderColor={colors.glassBorderStrong}
@@ -211,6 +235,17 @@ export default function LoginScreen() {
         </ScrollView>
       </KeyboardAvoidingView>
     </View>
+  );
+}
+
+function AppleLogo({ color }: { color: string }) {
+  return (
+    <Svg width={17} height={17} viewBox="0 0 24 24" style={{ marginTop: -2 }}>
+      <Path
+        fill={color}
+        d="M16.37 12.73c-.02-2.2 1.8-3.26 1.88-3.31-1.02-1.5-2.62-1.7-3.19-1.72-1.36-.14-2.65.8-3.34.8-.69 0-1.75-.78-2.88-.76-1.48.02-2.85.86-3.61 2.19-1.54 2.67-.39 6.62 1.11 8.79.73 1.06 1.61 2.25 2.75 2.21 1.1-.04 1.52-.71 2.85-.71 1.33 0 1.71.71 2.88.69 1.19-.02 1.94-1.08 2.67-2.15.84-1.23 1.19-2.42 1.21-2.48-.03-.01-2.31-.89-2.33-3.55zM14.17 6.27c.61-.74 1.02-1.76.91-2.78-.88.04-1.94.59-2.57 1.32-.56.65-1.06 1.69-.93 2.69.98.08 1.98-.5 2.59-1.23z"
+      />
+    </Svg>
   );
 }
 
@@ -242,6 +277,16 @@ const styles = themedStyles(() => ({
   },
   orRow: { flexDirection: 'row', alignItems: 'center', gap: 14, marginTop: 26, marginBottom: 22 },
   orLine: { flex: 1, height: 1, backgroundColor: colors.hairline },
+  apple: {
+    paddingVertical: 16,
+    borderRadius: radius.lg,
+    borderCurve: 'continuous',
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'center',
+    gap: 8,
+    ...shadow.soft,
+  },
   google: {
     paddingVertical: 16,
     flexDirection: 'row',

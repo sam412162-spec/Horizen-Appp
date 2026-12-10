@@ -2,6 +2,12 @@
 
 _Last updated: 9 December 2026_
 
+## Done (10 December 2026): App Store review checks and Who's going
+- **Sign in with Apple** button on the sign-in screen (Apple requires it because we offer Google). Works on test data; the real version needs the Apple Developer account and `POST /auth/apple`.
+- **Delete account**: Settings → Account → Delete account. A screen explains what happens, then asks to confirm. The backend should close the account and blank personal details, not hard-delete (`DELETE /me`).
+- **Who's going** card on each class: first names of members who chose to show, plus how many are booked. "Show me in class lists" is in Settings → Privacy and is **off by default**. Hidden members are never named or pointed out, and can still see who chose to show.
+- New endpoints are listed in `horizen-app/docs/API.md`.
+
 ## Done (9 December 2026): every button goes somewhere
 
 An automated check tapped all 186 buttons and links on every screen, in light and dark mode. Each one now opens a page, a panel or a dialog, or changes something. It found no errors.
