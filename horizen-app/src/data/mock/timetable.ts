@@ -4,7 +4,7 @@ import { photos } from './sampleData';
  * Horizen's real weekly class timetable, used by the bundled (mock) data source.
  *
  * Where the gym has confirmed them, classes have their club, coach, length and
- * description (Monday to Saturday, except the 18:00 Wednesday and Thursday classes). Two classes at the same day and time need an explicit `id`. The rest are left out and the screens hide them
+ * description (Monday to Saturday, except the 18:00 Thursday class). Two classes at the same day and time need an explicit `id`. The rest are left out and the screens hide them
  * until the gym confirms them: add `club`, `durationMin`, `coachId` (see
  * `coaches` in sampleData.ts) or `description` to a class.
  */
@@ -63,6 +63,7 @@ function cls(weekday: Weekday, time: string, name: string, extra: Partial<Timeta
   return { id, weekday, time, name, description: DESCRIPTIONS[name], ...extra };
 }
 
+/** Monday to Saturday. Horizen has no classes on Sunday. */
 export const timetable: TimetableClass[] = [
   // Monday (confirmed: both clubs)
   cls(MON, '05:30', 'Horizen Strong (Lower)', { club: 'Sea Point', coachId: 'demi', durationMin: 60 }),
@@ -110,13 +111,19 @@ export const timetable: TimetableClass[] = [
     description: STRONG,
   }),
 
-  // Wednesday (confirmed, except 18:00)
+  // Wednesday (confirmed)
   cls(WED, '05:30', 'Horizen Full-Body Conditioning', { club: 'Sea Point', coachId: 'demi', durationMin: 60 }),
   cls(WED, '06:00', 'RunStrong Group Class', { club: 'Gardens', coachId: 'devilliers', durationMin: 60 }),
   cls(WED, '06:30', 'RunStrong Group Class', { club: 'Sea Point', coachId: 'gideon', durationMin: 60 }),
   cls(WED, '07:00', 'Horizen Full-Body Conditioning', { club: 'Gardens', coachId: 'devilliers', durationMin: 60 }),
   cls(WED, '07:30', 'Horizen Full-Body Conditioning', { club: 'Sea Point', coachId: 'demi', durationMin: 60 }),
-  cls(WED, '18:00', 'Conditioning'),
+  cls(WED, '18:00', 'Horizen Full-Body Conditioning', { club: 'Sea Point', coachId: 'demi', durationMin: 60 }),
+  cls(WED, '18:00', 'Horizen Full-Body Strength', {
+    id: 'wed-1800gardens',
+    club: 'Gardens',
+    coachId: 'devilliers',
+    durationMin: 60,
+  }),
 
   // Thursday (confirmed, except 18:00)
   cls(THU, '06:00', 'Horizen Full-Body Strength', {

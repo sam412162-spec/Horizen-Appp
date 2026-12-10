@@ -74,7 +74,8 @@ Needs the real backend or the App Store version:
 - Friday at Gardens: Horizen Strong (Upper) at 06:00 (Connor), Horizen Full-Body Conditioning at 18:00 (De Villiers).
 - Saturday at Gardens: Horizen Full-Body Strength at 08:00 (Hayden), Horizen Mobility Class at 09:00 (Jayde).
 - Monday (both clubs): Horizen Strong (Lower) at Sea Point 05:30 (Demi), 06:30 (Maeve), 07:30 (Chad), 18:00 (Demi); Gardens 06:00 (Hayden), 18:00 (Jayde).
-- Still needed: the 18:00 Wednesday and Thursday classes, and descriptions for Full-Body Conditioning and RunStrong. Class descriptions are now shared by class name (DESCRIPTIONS in timetable.ts); Strong (Lower) uses the Horizen Strong text.
+- Wednesday 18:00: Full-Body Conditioning at Sea Point (Demi), Full-Body Strength at Gardens (De Villiers). No classes on Sunday (confirmed).
+- Still needed: the 18:00 Thursday class(es), and descriptions for Full-Body Conditioning and RunStrong. Class descriptions are now shared by class name (DESCRIPTIONS in timetable.ts); Strong (Lower) uses the Horizen Strong text.
 
 ## Coach profiles (9 December 2026)
 - Jayde Scagell, Hayden Byrne and De Villiers Visser now have their photo, roles, club, bio and highlights. Connor Andrew has his photo, roles and club (no bio yet).
