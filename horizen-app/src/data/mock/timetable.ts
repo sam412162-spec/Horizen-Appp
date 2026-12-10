@@ -46,8 +46,21 @@ const MON = 1,
 
 const DAY_IDS = ['sun', 'mon', 'tue', 'wed', 'thu', 'fri', 'sat'];
 
+/**
+ * Each class type's description, shared by every class of that name, so a class only needs its own
+ * `description` if it differs. Horizen Strong (Upper) and (Lower) are the two halves of the same
+ * programme, so they share one.
+ */
+const DESCRIPTIONS: Record<string, string> = {
+  'Horizen Strong (Upper)': STRONG,
+  'Horizen Strong (Lower)': STRONG,
+  'Horizen Mobility Class': MOBILITY,
+  'Horizen Full-Body Strength': FULL_BODY_STRENGTH,
+};
+
 function cls(weekday: Weekday, time: string, name: string, extra: Partial<TimetableClass> = {}): TimetableClass {
-  return { id: `${DAY_IDS[weekday]}-${time.replace(':', '')}`, weekday, time, name, ...extra };
+  const id = `${DAY_IDS[weekday]}-${time.replace(':', '')}`;
+  return { id, weekday, time, name, description: DESCRIPTIONS[name], ...extra };
 }
 
 export const timetable: TimetableClass[] = [
