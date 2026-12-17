@@ -128,5 +128,10 @@
     "name": "Manrope typeface",
     "version": "",
     "license": "SIL Open Font License 1.1"
+  },
+  {
+    "name": "Exercises Dataset by Hasan Emir Yıldırım (exercise steps and muscles)",
+    "version": "",
+    "license": "MIT"
   }
 ]
