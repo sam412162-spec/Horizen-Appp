@@ -3,11 +3,14 @@ import { router, useLocalSearchParams } from 'expo-router';
 import { useEffect, useState } from 'react';
 import { View } from 'react-native';
 
+import { FormDemo } from '@/components/FormDemo';
 import { Glass } from '@/components/Glass';
 import { Icon } from '@/components/Icon';
 import { Txt } from '@/components/Txt';
 import { CtaButton, EmptyState, Loading, Screen, ScreenHeader, tapFeedback, Touchable } from '@/components/ui';
 import { gym } from '@/data';
+import { getExercise } from '@/data/exercises/library';
+import { muscleLabel } from '@/data/exercises/muscles';
 import { programDays, workoutPlan, type Exercise, type WorkoutPlan } from '@/data/workoutContent';
 import { useAsync } from '@/state/useAsync';
 import { colors, edge, radius } from '@/theme';
@@ -86,48 +89,78 @@ export default function WorkoutScreen() {
       </Txt>
 
       <CtaButton label="START WORKOUT" variant="dark" onPress={() => setStep(0)} style={{ marginTop: 20 }} />
+      <Txt weight="semibold" size={12} color={colors.faint} style={{ marginTop: 14 }}>
+        Tap an exercise to see how to do it and the muscles it works.
+      </Txt>
 
       <Glass elevated="soft" style={{ marginTop: 18, paddingHorizontal: 18, paddingVertical: 4 }}>
-        {plan.exercises.map((e, i) => (
-          <Touchable
-            key={i}
-            onPress={() => setStep(i)}
-            accessibilityRole="button"
-            accessibilityLabel={`Start from ${e.name}`}
-            style={{
-              flexDirection: 'row',
-              alignItems: 'center',
-              gap: 14,
-              paddingVertical: 14,
-              borderBottomWidth: i === plan.exercises.length - 1 ? 0 : 1,
-              borderBottomColor: edge.divider,
-            }}
-          >
+        {plan.exercises.map((e, i) => {
+          const info = getExercise(e.move);
+          const last = i === plan.exercises.length - 1;
+          return (
             <View
+              key={i}
               style={{
-                width: 30,
-                height: 30,
-                borderRadius: 15,
-                backgroundColor: colors.pinkTile,
+                flexDirection: 'row',
                 alignItems: 'center',
-                justifyContent: 'center',
+                gap: 10,
+                borderBottomWidth: last ? 0 : 1,
+                borderBottomColor: edge.divider,
               }}
             >
-              <Txt weight="extrabold" size={12}>
-                {i + 1}
-              </Txt>
+              <Touchable
+                onPress={() => (info ? router.push(`/exercise/${info.id}`) : setStep(i))}
+                accessibilityRole="button"
+                accessibilityLabel={info ? `${e.name}: muscles and form` : `Start from ${e.name}`}
+                style={{ flex: 1, flexDirection: 'row', alignItems: 'center', gap: 14, paddingVertical: 14 }}
+              >
+                <View
+                  style={{
+                    width: 30,
+                    height: 30,
+                    borderRadius: 15,
+                    backgroundColor: colors.pinkTile,
+                    alignItems: 'center',
+                    justifyContent: 'center',
+                  }}
+                >
+                  <Txt weight="extrabold" size={12}>
+                    {i + 1}
+                  </Txt>
+                </View>
+                <View style={{ flex: 1 }}>
+                  <Txt weight="extrabold" size={14}>
+                    {e.name}
+                  </Txt>
+                  <Txt weight="semibold" size={12} color={colors.muted} style={{ marginTop: 2 }}>
+                    {e.prescription}
+                  </Txt>
+                  {info && (
+                    <Txt weight="bold" size={11.5} color={colors.rose} style={{ marginTop: 3 }} numberOfLines={1}>
+                      {info.primary.map((m) => muscleLabel[m]).join(' · ')}
+                    </Txt>
+                  )}
+                </View>
+              </Touchable>
+              <Touchable
+                onPress={() => setStep(i)}
+                accessibilityRole="button"
+                accessibilityLabel={`Start from ${e.name}`}
+                hitSlop={8}
+                style={{
+                  width: 34,
+                  height: 34,
+                  borderRadius: 17,
+                  backgroundColor: edge.soft,
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                }}
+              >
+                <Icon name="play" size={11} color={colors.muted} />
+              </Touchable>
             </View>
-            <View style={{ flex: 1 }}>
-              <Txt weight="extrabold" size={14}>
-                {e.name}
-              </Txt>
-              <Txt weight="semibold" size={12} color={colors.muted} style={{ marginTop: 2 }}>
-                {e.prescription}
-              </Txt>
-            </View>
-            <Icon name="play" size={11} color={colors.muted} />
-          </Touchable>
-        ))}
+          );
+        })}
       </Glass>
     </Screen>
   );
@@ -148,6 +181,7 @@ function Player({
 }) {
   const done = step >= exercises.length;
   const ex = exercises[step];
+  const info = getExercise(ex?.move);
   const [left, setLeft] = useState(ex?.seconds ?? 0);
   const [running, setRunning] = useState(!!ex?.seconds);
 
@@ -206,12 +240,25 @@ function Player({
       </View>
 
       <Glass elevated style={{ marginTop: 22, padding: 26, alignItems: 'center' }}>
+        {info && (
+          <FormDemo
+            demo={info.parts[0].demo}
+            label={`How to do ${ex.name}`}
+            height={150}
+            style={{ alignSelf: 'stretch', marginBottom: 14 }}
+          />
+        )}
         <Txt weight="extrabold" size={24} tracking={-0.3} style={{ textAlign: 'center' }} accessibilityRole="header">
           {ex.name}
         </Txt>
         <Txt weight="bold" size={14} color={colors.muted} style={{ marginTop: 8 }}>
           {ex.prescription}
         </Txt>
+        {info && (
+          <Txt weight="bold" size={12.5} color={colors.rose} style={{ marginTop: 6, textAlign: 'center' }}>
+            Works: {info.primary.map((m) => muscleLabel[m]).join(', ')}
+          </Txt>
+        )}
         {ex.seconds ? (
           <>
             <Txt
@@ -256,6 +303,19 @@ function Player({
           <Txt weight="medium" size={13} color={colors.mutedDeep} style={{ marginTop: 18, textAlign: 'center' }}>
             Tip: {ex.cue}
           </Txt>
+        )}
+        {info && (
+          <Touchable
+            onPress={() => router.push(`/exercise/${info.id}`)}
+            accessibilityRole="link"
+            hitSlop={8}
+            style={{ marginTop: 16, flexDirection: 'row', alignItems: 'center', gap: 6 }}
+          >
+            <Txt weight="extrabold" size={12.5}>
+              How to do it
+            </Txt>
+            <Icon name="chevron" size={11} />
+          </Touchable>
         )}
       </Glass>
 
