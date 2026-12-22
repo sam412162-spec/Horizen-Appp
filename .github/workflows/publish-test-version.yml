@@ -37,6 +37,8 @@ jobs:
         run: npx expo export --platform web
         env:
           WEB_BASE_URL: /Horizen-Appp
+      - name: Add the Home Screen icon and name
+        run: node home-screen/add-to-dist.mjs dist /Horizen-Appp Horizen "#F7EAE8"
       - name: Let deep links open the app
         run: cp dist/index.html dist/404.html
       - name: Publish to the gh-pages branch
