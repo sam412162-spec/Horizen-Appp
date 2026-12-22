@@ -10,5 +10,11 @@ const list = deps.map((name) => {
   return { name, version: p.version, license: p.license || 'See package' };
 });
 list.push({ name: 'Manrope typeface', version: '', license: 'SIL Open Font License 1.1' });
+// Exercise steps and muscles in src/data/exercises (see NOTICE.md there).
+list.push({
+  name: 'Exercises Dataset by Hasan Emir Yıldırım (exercise steps and muscles)',
+  version: '',
+  license: 'MIT',
+});
 fs.writeFileSync(path.join(root, 'src/data/licences.json'), JSON.stringify(list, null, 2) + '\n');
 console.log(`Wrote ${list.length} licences.`);
