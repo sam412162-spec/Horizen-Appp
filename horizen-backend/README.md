@@ -38,7 +38,7 @@ Then run `npx expo start -c` (the `-c` matters, because Expo caches these values
 ## Tests
 
 ```bash
-npm test          # vitest: auth, classes, check-in, door device, checkout, webhooks, renewals
+npm test          # vitest: auth, classes, check-in, door access, staff report, checkout, webhooks, renewals
 npm run typecheck
 ```
 
@@ -47,7 +47,11 @@ npm run typecheck
 ### Check-in
 - Members check in and out in the app (`POST /me/check-in`, `/me/check-out`). A member can have at most one open visit, and the database enforces it.
 - Visits left open for 12 hours are closed automatically and recorded as 90 minutes.
-- **Door device:** register the device with `npm run device:create -- "Front door" toggle`, which prints a device key once. The device then sends each scanned QR code to `POST /devices/scan` with the header `X-Device-Key`. The response says whether to open the door, and the visit is recorded as `source: "device"`. The member's QR code holds an opaque `checkInCode`, not their member number.
+- **Door readers:** register each reader with `npm run device:create -- "<name>" <in|out|toggle> <sea-point|gardens>`, which prints a device key once. For a gate, use two readers: one outside set to `in`, one inside set to `out`. Each scan goes to `POST /devices/scan` with the header `X-Device-Key` and a body of either `{ "code": "<QR code>" }` or `{ "credential": { "type": "phone" | "fingerprint" | "face" | "card", "value": "<id>" } }`. The response says whether to open; going in needs a paid-up membership, going out is never blocked. A refusal gives the reason: `unknown_credential`, `no_membership`, `membership_frozen` or `membership_expired`.
+- **Fingerprints and faces:** the reader keeps the fingerprint or face itself. Staff enrol the member on the reader, then link the reader's user number to the member with `POST /staff/members/:id/credentials` (`{ type, externalId, label }`). The backend never stores biometric data, only that number. One number can't belong to two members.
+- **Phone tap:** `POST /me/door-key` gives the app a door key for tapping on a reader. Asking again replaces it, so a lost phone stops working.
+- **Every door attempt is logged** (allowed or refused, which reader, which club): `GET /staff/access-events`.
+- **Staff report:** `GET /staff/report` counts members by status (`prospect`, `active`, `short-term`, `frozen`, `expired`), short-term passes sold this month, who is inside now and visits today, per club. Status is always worked out from the membership itself, never set by hand, so a new paying member can't be counted as a prospect. Staff routes need a staff or admin login.
 
 ### Payments (Paystack)
 1. The app asks for a checkout (`POST /me/checkout`), and the server creates a Paystack transaction and returns Paystack's hosted payment page.

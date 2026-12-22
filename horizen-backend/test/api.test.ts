@@ -137,7 +137,7 @@ describe('door device', () => {
       env.call('POST', '/devices/scan', { headers: { 'X-Device-Key': k }, body: { code } });
 
     expect((await scan(checkInCode, 'wrong')).status).toBe(401);
-    expect((await scan('HZ1.unknown')).json).toMatchObject({ allowed: false, reason: 'unknown_code' });
+    expect((await scan('HZ1.unknown')).json).toMatchObject({ allowed: false, reason: 'unknown_credential' });
 
     const inRes = await scan(checkInCode);
     expect(inRes.json).toMatchObject({ allowed: true, direction: 'in', member: { firstName: 'Sam' } });

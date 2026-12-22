@@ -196,9 +196,20 @@ export const bookings = pgTable('bookings', {
   createdAt: createdAt(),
 }, (t) => [primaryKey({ columns: [t.memberId, t.sessionId] })]);
 
-// ─── Check-ins ──────────────────────────────────────────────────────────────
+// ─── Check-ins & door access ────────────────────────────────────────────────
 
 export const visitSourceEnum = pgEnum('visit_source', ['app', 'device', 'staff']);
+/** The two Horizen clubs. */
+export const clubEnum = pgEnum('club', ['sea-point', 'gardens']);
+/**
+ * Ways a member can identify themselves at a door.
+ *  qr          the code in the app (members.checkInCode)
+ *  phone       tapping the phone on the reader (NFC) – a token the app holds
+ *  fingerprint / face   the reader's own user number; the reader keeps the
+ *              biometric template, this table never stores it (POPIA)
+ *  card        a plain access card, kept as a fallback
+ */
+export const credentialTypeEnum = pgEnum('credential_type', ['qr', 'phone', 'fingerprint', 'face', 'card']);
 
 export const visits = pgTable('visits', {
   id: id(),
@@ -206,6 +217,8 @@ export const visits = pgTable('visits', {
   checkedInAt: timestamp('checked_in_at', { withTimezone: true }).notNull(),
   checkedOutAt: timestamp('checked_out_at', { withTimezone: true }),
   source: visitSourceEnum('source').notNull(),
+  /** Which club the visit was at (null for app check-ins without a location). */
+  club: clubEnum('club'),
   /** True when the system closed a visit the member forgot to check out of. */
   autoClosed: boolean('auto_closed').notNull().default(false),
 }, (t) => [
@@ -221,9 +234,40 @@ export const devices = pgTable('devices', {
   keyHash: text('key_hash').notNull().unique(),
   /** What a scan does when the member has no open visit / an open visit. */
   mode: text('mode').$type<'toggle' | 'in' | 'out'>().notNull().default('toggle'),
+  /** Which club the reader is at, so visits and reports split by club. */
+  club: clubEnum('club'),
   active: boolean('active').notNull().default(true),
   lastSeenAt: timestamp('last_seen_at', { withTimezone: true }),
 });
+
+/** A member's ways in (besides the QR code on members.checkInCode). */
+export const credentials = pgTable('credentials', {
+  id: id(),
+  memberId: uuid('member_id').notNull().references(() => members.id, { onDelete: 'cascade' }),
+  type: credentialTypeEnum('type').notNull(),
+  /** What the reader sends: its user number for biometrics, the token for a phone, the card number. */
+  externalId: text('external_id').notNull(),
+  label: text('label'),
+  active: boolean('active').notNull().default(true),
+  createdAt: createdAt(),
+}, (t) => [
+  uniqueIndex('credentials_type_external').on(t.type, t.externalId),
+  index('credentials_member').on(t.memberId),
+]);
+
+/** Every attempt at a door, allowed or not, so staff can see exactly what happened. */
+export const accessEvents = pgTable('access_events', {
+  id: id(),
+  deviceId: uuid('device_id').references(() => devices.id, { onDelete: 'set null' }),
+  memberId: uuid('member_id').references(() => members.id, { onDelete: 'set null' }),
+  club: clubEnum('club'),
+  credentialType: credentialTypeEnum('credential_type').notNull(),
+  direction: text('direction').$type<'in' | 'out'>(),
+  allowed: boolean('allowed').notNull(),
+  /** Why a scan was refused (or null when allowed). */
+  reason: text('reason'),
+  at: timestamp('at', { withTimezone: true }).notNull(),
+}, (t) => [index('access_events_at').on(t.at), index('access_events_member').on(t.memberId, t.at)]);
 
 // ─── Workouts ───────────────────────────────────────────────────────────────
 

@@ -42,6 +42,27 @@ export function isActive(ctx: Ctx, membership: typeof memberships.$inferSelect |
   return !!membership && !membership.frozen && membership.validUntil >= todayKey(ctx);
 }
 
+/**
+ * A member's status is always worked out from their membership, never typed in
+ * by hand, so a paying member can't end up counted as a prospect.
+ *  prospect    has a profile but has never had a membership
+ *  active      ongoing membership, paid up
+ *  short-term  a once-off pass (day, week, month…) that is still valid
+ *  frozen      paused by staff
+ *  expired     had a membership that has run out
+ */
+export type MemberStatus = 'prospect' | 'active' | 'short-term' | 'frozen' | 'expired';
+
+export function statusOf(
+  ctx: Ctx,
+  row: { membership: typeof memberships.$inferSelect; plan: typeof plans.$inferSelect } | null,
+): MemberStatus {
+  if (!row) return 'prospect';
+  if (row.membership.frozen) return 'frozen';
+  if (row.membership.validUntil < todayKey(ctx)) return 'expired';
+  return row.plan.interval === 'once' ? 'short-term' : 'active';
+}
+
 export async function membershipDto(ctx: Ctx, member: MemberRow) {
   const row = await getMembershipRow(ctx, member.id);
   return {

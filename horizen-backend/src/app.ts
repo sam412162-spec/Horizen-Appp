@@ -13,6 +13,7 @@ import * as classes from './services/classes.js';
 import * as membersSvc from './services/members.js';
 import { mediaUrl, type MemberRow } from './services/members.js';
 import * as progress from './services/progress.js';
+import * as staff from './services/staff.js';
 
 type Env = { Variables: { member: MemberRow; token: string } };
 
@@ -158,13 +159,56 @@ export function createApp(ctx: Ctx) {
     c.json(await checkin.recentVisits(ctx, c.get('member').id, Number(c.req.query('limit') ?? 10) || 10)),
   );
 
+  // The phone's door key: tapping the phone on a reader sends this token.
+  app.post('/me/door-key', async (c) => c.json(await checkin.rotatePhoneKey(ctx, c.get('member').id)));
+
+  // Door readers. Send either { code } (the app's QR code) or
+  // { credential: { type, value } } for phone taps, fingerprints, faces and cards.
   app.post('/devices/scan', async (c) => {
     const key = c.req.header('X-Device-Key');
     if (!key) throw new ApiError(401, 'invalid_device', 'Missing device key.');
     const body = z
-      .object({ code: z.string().min(1), direction: z.enum(['in', 'out']).optional() })
+      .object({
+        code: z.string().min(1).optional(),
+        credential: z
+          .object({ type: z.enum(['qr', 'phone', 'fingerprint', 'face', 'card']), value: z.string().min(1) })
+          .optional(),
+        direction: z.enum(['in', 'out']).optional(),
+      })
+      .refine((b) => b.code || b.credential, 'Send a code or a credential.')
       .parse(await c.req.json());
-    return c.json(await checkin.deviceScan(ctx, key, body.code, body.direction));
+    const scan = body.credential ?? { type: 'qr' as const, value: body.code! };
+    return c.json(await checkin.deviceScan(ctx, key, scan, body.direction));
+  });
+
+  // ─── Staff ────────────────────────────────────────────────────────────────
+  const requireStaff = async (c: Context<Env>, next: () => Promise<void>) => {
+    await requireMember(c, async () => {
+      if (c.get('member').role === 'member') throw new ApiError(403, 'forbidden', 'Staff only.');
+      await next();
+    });
+  };
+  app.use('/staff/*', requireStaff);
+
+  app.get('/staff/report', async (c) => c.json(await staff.report(ctx)));
+  app.get('/staff/access-events', async (c) =>
+    c.json(await checkin.recentAccessEvents(ctx, Number(c.req.query('limit') ?? 50) || 50)),
+  );
+  app.get('/staff/members/:id/credentials', async (c) => c.json(await checkin.listCredentials(ctx, c.req.param('id'))));
+  app.post('/staff/members/:id/credentials', async (c) => {
+    const body = z
+      .object({
+        type: z.enum(['fingerprint', 'face', 'card', 'phone']),
+        externalId: z.string().min(1).max(200),
+        label: z.string().max(80).optional(),
+      })
+      .parse(await c.req.json());
+    const row = await checkin.addCredential(ctx, c.req.param('id'), body);
+    return c.json({ id: row.id, type: row.type, label: row.label ?? undefined }, 201);
+  });
+  app.delete('/staff/members/:id/credentials/:credentialId', async (c) => {
+    await checkin.removeCredential(ctx, c.req.param('id'), c.req.param('credentialId'));
+    return c.body(null, 204);
   });
 
   // ─── Billing ──────────────────────────────────────────────────────────────
